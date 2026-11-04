@@ -378,6 +378,11 @@ Security release: closes a login CAPTCHA bypass and stops the User-Agent whiteli
 
 == Changelog ==
 
+= Version to be confirmed (date to be confirmed) =
+
+* Fix: A previous version-bump pass had accidentally replaced a literal em dash ("—") with the version/date string in several comments and two user-facing strings, including the "no data yet" placeholder on the Performance panel and the `format_ms()` helper. Both now correctly display "—" again.
+* Dev: Removed an unused duplicate brand icon file (`assets/images/logos/kitgenix-white-favixon.svg`, a typo'd duplicate of `kitgenix-white-favicon.svg`) and stray macOS `.DS_Store` files.
+
 = 2.2.0 (30 October 2026) =
 
 * New: Added Turnstile support for Elementor Atomic Forms (the Editor V4 `e-form` element in Elementor Pro 4.x), alongside the existing Elementor Pro Forms integration. The widget is added before the form's submit button, a submission without a solved challenge is blocked before it is sent, and every submission is verified server-side before Elementor stores uploads or runs any after-submit actions (email, webhook, collect submissions). The existing Elementor toggle and its Auto-inject/Shortcode-only, theme, size and language settings apply to both form types.

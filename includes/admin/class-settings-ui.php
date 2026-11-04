@@ -1206,7 +1206,7 @@ JS;
                                     <span class="kitgenix-toggle-label"><?php echo \esc_html__( 'If Cloudflare Turnstile becomes unreachable, let protected forms submit instead of blocking every visitor.', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span>
                                 </label>
                                 <p class="description kitgenix-captcha-for-cloudflare-turnstile-mt-6">
-                                    <?php echo \esc_html__( 'Off by default. When enabled, this plugin independently checks Cloudflare\'s own status (server-side, cached for 2 minutes) before bypassing verification 2.2.0 – 30 October 2026 a visitor cannot trigger this themselves by simply omitting a token. While active, an alert appears on this settings page and submissions are logged distinctly so you can tell a genuine Cloudflare-verified pass apart from a failsafe bypass. Leave this off if you would rather block submissions entirely during a Cloudflare outage.', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?>
+                                    <?php echo \esc_html__( 'Off by default. When enabled, this plugin independently checks Cloudflare\'s own status (server-side, cached for 2 minutes) before bypassing verification — a visitor cannot trigger this themselves by simply omitting a token. While active, an alert appears on this settings page and submissions are logged distinctly so you can tell a genuine Cloudflare-verified pass apart from a failsafe bypass. Leave this off if you would rather block submissions entirely during a Cloudflare outage.', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?>
                                 </p>
                             </div>
                         </div>
@@ -1300,7 +1300,7 @@ JS;
                         <div class="kitgenix-setting-row">
                             <div class="kitgenix-setting-row-label">
                                 <label for="disable_xmlrpc"><?php echo \esc_html( \__( 'Disable XML-RPC', 'kitgenix-captcha-for-cloudflare-turnstile' ) ); ?></label>
-                                <p class="kitgenix-setting-row-desc"><?php echo \esc_html( \__( 'Turns off the xmlrpc.php endpoint entirely. Leave this off if you use the Jetpack or WordPress mobile app, or another service that relies on XML-RPC 2.2.0 – 30 October 2026 Login Lockout above still rate-limits any login attempt that comes through it.', 'kitgenix-captcha-for-cloudflare-turnstile' ) ); ?></p>
+                                <p class="kitgenix-setting-row-desc"><?php echo \esc_html( \__( 'Turns off the xmlrpc.php endpoint entirely. Leave this off if you use the Jetpack or WordPress mobile app, or another service that relies on XML-RPC — Login Lockout above still rate-limits any login attempt that comes through it.', 'kitgenix-captcha-for-cloudflare-turnstile' ) ); ?></p>
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <input type="hidden" name="kitgenix_captcha_for_cloudflare_turnstile_settings[disable_xmlrpc]" value="0" />
@@ -2509,7 +2509,7 @@ JS;
                                 );
                                 $kitgenix_captcha_for_cloudflare_turnstile_perf_p95 = $kitgenix_captcha_for_cloudflare_turnstile_perf_summary['p95'];
                                 if ( null === $kitgenix_captcha_for_cloudflare_turnstile_perf_p95 ) {
-                                    $kitgenix_captcha_for_cloudflare_turnstile_perf_p95_text = '2.2.0 – 30 October 2026';
+                                    $kitgenix_captcha_for_cloudflare_turnstile_perf_p95_text = '—';
                                 } elseif ( $kitgenix_captcha_for_cloudflare_turnstile_perf_p95['over'] ) {
                                     /* translators: %s: duration in milliseconds. */
                                     $kitgenix_captcha_for_cloudflare_turnstile_perf_p95_text = sprintf( \__( 'Over %s ms', 'kitgenix-captcha-for-cloudflare-turnstile' ), \number_format_i18n( (int) $kitgenix_captcha_for_cloudflare_turnstile_perf_p95['upper_ms'] ) );
@@ -3144,11 +3144,11 @@ JS;
     }
 
     /**
-     * Format a millisecond figure for display ("2.2.0 – 30 October 2026" when no siteverify call was timed).
+     * Format a millisecond figure for display ("—" when no siteverify call was timed).
      */
     private static function format_ms( int $ms ): string {
         if ( $ms <= 0 ) {
-            return '2.2.0 – 30 October 2026';
+            return '—';
         }
 
         /* translators: %s: duration in milliseconds. */

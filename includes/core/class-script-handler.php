@@ -231,7 +231,7 @@ class Script_Handler {
                 ? [ 'in_footer' => true, 'strategy' => 'async' ]
                 : true;
 
-            // No $ver: this is Cloudflare's own CDN-hosted script, not a local asset 2.2.0 – 30 October 2026
+            // No $ver: this is Cloudflare's own CDN-hosted script, not a local asset —
             // appending our plugin version as a `&ver=` query param pollutes their URL
             // (Turnstile's own api.js logs "Unknown parameter ... ignoring" for it) and
             // defeats Cloudflare's own cache headers for no benefit.

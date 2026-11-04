@@ -320,7 +320,7 @@
        Detached-form submit
        Some inline controls (e.g. the log retention "Save" button) must
        post to admin-post.php from inside the main settings <form>, but
-       HTML forbids nesting a <form> inside another <form> 2.2.0 – 30 October 2026 the browser
+       HTML forbids nesting a <form> inside another <form> — the browser
        would silently close the outer form early and break the real
        "Save Settings" button. Markup for these controls uses a plain
        <span data-kitgenix-detached-form="..."> instead of <form>; on
