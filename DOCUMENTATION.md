@@ -11,20 +11,20 @@ Read from the main plugin file's docblock (`kitgenix-captcha-for-cloudflare-turn
 | Plugin Name | Kitgenix CAPTCHA for Cloudflare Turnstile |
 | Plugin URI | https://wordpress.org/plugins/kitgenix-captcha-for-cloudflare-turnstile/ |
 | Description | Add Cloudflare Turnstile CAPTCHA to WordPress, WooCommerce, Elementor, and popular form plugins with privacy-first server-side verification. |
-| Version | 2.2.0 |
+| Version | 2.3.0 |
 | Requires at least (WP) | 6.0 |
-| Tested up to (WP) | 7.4 |
+| Tested up to (WP) | 7.2 (declared in `readme.txt` only; removed from the plugin header in 2.3.0 as Plugin Check requires) |
 | Requires PHP | 8.2 |
 | Author | Kitgenix |
 | License | GPLv3 or later |
 | Text Domain | `kitgenix-captcha-for-cloudflare-turnstile` |
 | Domain Path | `/languages` |
 
-Note: `readme.txt`'s `Stable tag` and `CHANGELOG.md`'s latest heading (2.2.0, 22 October 2026) are in sync with the plugin header's `Version` constant (2.2.0). `readme.txt` lists only the current release in its changelog; the full release history is in `CHANGELOG.md`.
+Note: `readme.txt`'s `Stable tag` and `CHANGELOG.md`'s latest heading (2.3.0, 8 December 2026) are in sync with the plugin header's `Version` constant (2.3.0). `readme.txt` lists only the current release in its changelog; the full release history is in `CHANGELOG.md`.
 
 The plugin's activation hook additionally enforces a runtime PHP ≥ 8.2 / WP ≥ 5.0 floor (`kitgenix_captcha_for_cloudflare_turnstile_activate_plugin()`), which is looser on the WP side than the `Requires at least: 6.0` declared in the header.
 
-No Kitgenix-hosted verification proxy is used: the only external service required for CAPTCHA functionality is Cloudflare Turnstile itself. The plugin also talks to `wordpress.org` (via core's `plugins_api()`) to populate the shared "Kitgenix Hub" admin page, and loads Google Fonts (Inter/Manrope) on Kitgenix admin screens — both documented in `readme.txt`'s "External Services" section.
+No Kitgenix-hosted verification proxy is used: the only external service required for CAPTCHA functionality is Cloudflare Turnstile itself. The plugin also talks to `wordpress.org` (via core's `plugins_api()`) to populate the shared "Kitgenix Hub" admin page, and loads Google Fonts (Inter/Manrope) on Kitgenix admin screens. Since 2.3.0 three optional, off-by-default features add their own connections: the Cloudflare API (`api.cloudflare.com/client/v4`, security dashboard + edge rules, only with an admin-supplied token), Have I Been Pwned's Pwned Passwords range API (`api.pwnedpasswords.com`, breached-password checks) and the site's own paired fleet sites (REST, HMAC-signed). All are documented in `readme.txt`'s "External Services" section.
 
 ## Architecture
 
@@ -47,12 +47,30 @@ includes/core/
   class-whitelist.php               Logged-in/IP/User-Agent whitelist evaluation
   class-setup-verification.php      Gates login-sensitive integrations behind a passed end-to-end Cloudflare verification test
   class-settings-overrides.php      wp-config.php constant / environment variable overrides for Site Key & Secret Key
+  class-security-settings.php       2.3.0: the `kitgenix_turnstile_security_settings` option (risk/spam/password/twofactor/fleet groups), per-group sanitizers, libsodium secret encryption
+  class-risk-engine.php             2.3.0: adaptive risk scoring, challenge-mode decision, validator gates, trust cookie, `GET kitgenix-turnstile/v1/risk`
+  class-spam-guard.php              2.3.0: content-spam rules (disposable domains, links, keywords, velocity, blocklist) + comment filter
+  class-breached-passwords.php      2.3.0: Have I Been Pwned range-API checks on login and password change, report, forced reset
+  class-fleet.php                   2.3.0: fleet pairing, signed REST routes, payload build/apply, hub push/refresh, multisite targets
+  two-factor/class-two-factor.php   2.3.0: login interrupt + second step, passkey sign-in, profile UI + AJAX, enforcement, users column
+  two-factor/class-totp.php         2.3.0: RFC 4226/6238 TOTP + base32
+  two-factor/class-qr-code.php      2.3.0: pure-PHP QR encoder (byte mode, level M, versions 1–20) → SVG
+  two-factor/class-webauthn.php     2.3.0: WebAuthn registration/assertion verification (CBOR, COSE→PEM, ES256/RS256/EdDSA)
+  cloudflare/class-cloudflare-api.php       2.3.0: Cloudflare API v4 client (token storage, zone discovery, GraphQL)
+  cloudflare/class-security-dashboard.php   2.3.0: GraphQL firewall-events query + reduction for the dashboard
+  cloudflare/class-edge-rules.php           2.3.0: rule catalogue, deploy/rollback/sync via the Rulesets API
+
+includes/data/
+  disposable-domains.php            2.3.0: bundled disposable-email domain list (returns an array)
+
+includes/functions-public-api.php   2.3.0: global `kitgenix_turnstile_*()` functions for other plugins
 
 includes/admin/
   class-admin-options.php           Registers the settings option + sanitizes the entire settings payload
   class-settings-ui.php             The full tabbed settings page (~2,945 lines): rendering, AJAX handlers, CSV export, sidebar
   class-settings-transfer.php       JSON export/import of settings (admin-post handlers)
   class-site-health.php             WP Site Health test + "Protection Health" state computation
+  class-feature-ui.php              2.3.0: Cloudflare / Adaptive Risk / Content Spam / Two-Factor & Passwords / Agency & Fleet tabs, their admin-post handler and the dashboard AJAX
 
 includes/integrations/
   wordpress/class-wp-core.php               WP login/register/lost-password/reset-password/comments (+ wp_login_form())
@@ -81,6 +99,8 @@ assets/js/
   public.js                    Frontend widget renderer + per-plugin render/reset glue (1,406 lines)
   elementor.js                 Elementor container-ensure bridge (does NOT call turnstile.render)
   admin.js                     Settings page behaviour (reveal/copy secret, setup verification AJAX, unsaved-changes bar, import preview)
+  security-admin.js            2.3.0: lazy-loads the Cloudflare dashboard over AJAX, range/refresh controls, data-kitgenix-confirm prompts
+  two-factor.js                2.3.0: profile enrolment (TOTP/passkeys/backup codes), second-step passkey button, password-free passkey sign-in
   kitgenix-admin-tabs.js       Shared Kitgenix topbar/tabs/search controller (identical across Kitgenix plugins)
   kitgenix-admin-components.js Shared modal/collapsible/copy/table-search/table-filter/table-pagination/toast library
 
@@ -111,7 +131,8 @@ assets/images/                 Banners, icons, screenshots, brand logos, social-
 
 2. **`Turnstile_Loader::init()`** (on `plugins_loaded`):
    - `load_core()` — always runs: requires `class-client-ip.php`, `class-cloudflare-health.php`, `class-turnstile-validator.php`, `class-script-handler.php`, `class-turnstile-shortcode.php`, `class-whitelist.php`; calls `Script_Handler::init()` and `Whitelist::init()`; registers the `kitgenix_turnstile_prune_event_log` cron callback unconditionally (not gated on `is_admin()`) so the scheduled event has something to run even outside wp-admin.
-   - `load_admin()` — only when `is_admin()`: requires `class-admin-options.php`, `class-settings-ui.php`, `class-site-health.php`; calls `Site_Health::init()` (the other two classes were already `init()`'d by the main file).
+   - Since 2.3.0, `load_core()` also requires `class-security-settings.php`, `class-risk-engine.php`, `class-spam-guard.php`, `class-breached-passwords.php`, the `two-factor/` and `cloudflare/` classes and `class-fleet.php`, and calls `Risk_Engine::init()`, `Spam_Guard::init()`, `Breached_Passwords::init()`, `TwoFactor\Two_Factor::init()` and `Fleet::init()`. Each `init()` returns early when its feature is switched off (the risk and fleet REST routes are still registered so a browser or hub gets a well-formed answer). `class-security-settings.php` and `includes/functions-public-api.php` are also required directly by the main file so the public functions exist from file load.
+   - `load_admin()` — only when `is_admin()`: requires `class-admin-options.php`, `class-settings-ui.php`, `class-site-health.php`, `class-feature-ui.php`; calls `Site_Health::init()` and `Feature_UI::init()` (the other two classes were already `init()`'d by the main file).
    - `load_integrations()` — reads the stored settings array once, then for each integration checks **both** the matching `enable_*` setting **and** presence of the third-party plugin (class/function/constant existence checks specific to each plugin) before `require_once`-ing and initializing that integration file. Integration files fall into two patterns: classes with an explicit static `::init()` call from the loader (WP Core, WooCommerce, EDD, MailPoet, Paid Memberships Pro, Ultimate Member, MemberPress, wpDiscuz, BuddyPress, bbPress), and files that self-initialize at the bottom of the file with a bare `ClassName::init();` call once `require_once`d (Elementor, WPForms, Fluent Forms, Gravity Forms, Contact Form 7, Formidable Forms, Forminator, Jetpack Forms, Kadence Forms, JetFormBuilder, Ninja Forms).
 
 ### Autoloading / class-loading approach
@@ -137,6 +158,14 @@ No PSR-4 autoloader or Composer — every class file is `require_once`d explicit
 | `Admin\Settings_UI` | The entire tabbed settings screen, AJAX handlers, CSV export, sidebar |
 | `Admin\Settings_Transfer` | JSON export/import (`admin-post.php` actions) |
 | `Admin\Site_Health` | WP Site Health "Cloudflare Turnstile readiness" test + discrete Protection Health states used on the Log tab |
+| `Core\Security_Settings` | 2.3.0 settings store (`kitgenix_turnstile_security_settings`): defaults, per-group `sanitize_group()`/`save_section()`, `apply_groups()` for fleet, `encrypt()`/`decrypt()` (libsodium secretbox, `kgx1:` prefix, key from `wp_salt('auth')`) |
+| `Core\Risk_Engine` | Scores requests, decides `skip`/`invisible`/`managed`/`stepup`/`block`, gates the validator before/after siteverify, learns from `kitgenix_turnstile_verification_outcome`/`wp_login_failed`, issues the trust cookie and signed render stamp |
+| `Core\Spam_Guard` | Evaluates submitted fields against the spam rules; validator post-gate and `pre_comment_approved` filter |
+| `Core\Breached_Passwords` | HIBP range lookups, `authenticate` (priority 60) check, password-change validators, report, forced reset |
+| `Core\TwoFactor\Two_Factor` (+ `Totp`, `Qr_Code`, `Webauthn`) | Second-factor login flow, passkey sign-in, enrolment UI/AJAX, enforcement |
+| `Core\Cloudflare\Cloudflare_Api` / `Security_Dashboard` / `Edge_Rules` | Cloudflare API client, dashboard data, edge-rule lifecycle |
+| `Core\Fleet` | Fleet pairing, signing, push/apply and status |
+| `Admin\Feature_UI` | Renders the 2.3.0 tabs and handles every 2.3.0 admin action (`admin-post.php?action=kitgenix_turnstile_feature&op=…`) |
 
 ## Features
 
@@ -166,6 +195,8 @@ No PSR-4 autoloader or Composer — every class file is `require_once`d explicit
 - **Login Lockout** (`Settings → Security → Account & Login Security`, off by default) — after a configurable number of failed login attempts (wrong password or failed Turnstile) from one IP address or against one username within a rolling window, further attempts are blocked for a configurable duration. Implemented as a single `authenticate` filter at priority 9999 so it always has the final say, plus `wp_login_failed`/`wp_login` bookkeeping; see `Core\Login_Lockout`.
 - **Disable XML-RPC** (`Settings → Security → Account & Login Security`, off by default) — a one-line `add_filter('xmlrpc_enabled', '__return_false')`, for sites that don't need the endpoint. Login Lockout above still rate-limits any XML-RPC login attempt even with this left off.
 - **Block User Enumeration** (`Settings → Security → Account & Login Security`, off by default) — blocks logged-out access to the REST API's `/wp/v2/users` collection/item routes and the legacy numeric `?author=` enumeration redirect; see `Core\Enumeration_Guard`.
+- **Adaptive risk-based challenges (2.3.0, off by default)** — see [2.3.0 protection features](#230-protection-features).
+- **Content spam layer, breached-password checks, two-factor authentication and passkeys, Cloudflare security dashboard, Cloudflare edge rules, fleet management and the shared public API (2.3.0)** — see [2.3.0 protection features](#230-protection-features).
 - **Challenge performance reporting** — `Turnstile_Validator::record_performance()` (called at the end of `record_metrics()`, so it inherits that method's once-per-token de-duplication) adds each check to a per-day, per-integration aggregate in the `kitgenix_turnstile_performance` option: `checks`/`passed`/`failed`/`retries`, Siteverify response-time sum/count/max, and up to 10 distinct Cloudflare error-code tallies, plus a site-wide response-time histogram (buckets ≤250/≤500/≤1000/≤2000/≤5000 ms and slower). A response time is only recorded when `verify_with_site()` actually called Cloudflare (`$last_latency_ms > 0`), so honeypot/nonce/missing-token short-circuits and failsafe passes count as checks without skewing timings. Day keys use the site timezone (`wp_date('Y-m-d')`). `get_performance_report( 7|14|30 )` returns summary figures (average, 95th-percentile bucket bound, slow responses over `PERFORMANCE_SLOW_MS` = 2000 ms, slowest), a daily series and per-integration rows with an unsuccessful rate ((failed + retries) / checks) compared with the previous period of equal length (`worse`/`better`/`steady` at a 5-percentage-point threshold, `new` when there is no earlier data). 60 days are retained (pruned on write and by the daily cron) so the 30-day view always has a comparison period. No tokens, token hashes, IPs, user agents, URLs or form values are stored.
 
 ## Admin Interface
@@ -177,7 +208,7 @@ No PSR-4 autoloader or Composer — every class file is `require_once`d explicit
 
 ### Settings page tabs
 
-The settings page (`Settings_UI::render_page()`) uses a single `<form method="post" action="options.php">` wrapping the Site Keys, Display, Advanced (Developer Mode + Reliability), Security, and Integrations tab panels (all stored under one option via the WordPress Settings API), plus three panels **outside** that form that use their own `admin-post.php` actions: Log, Support, and Portability.
+The settings page (`Settings_UI::render_page()`) uses a single `<form method="post" action="options.php">` wrapping the Site Keys, Display, Advanced (Developer Mode + Reliability), Security, and Integrations tab panels (all stored under one option via the WordPress Settings API), plus panels **outside** that form that use their own `admin-post.php` actions: Log, Support, Portability and (since 2.3.0) Cloudflare, Adaptive Risk, Content Spam, Two-Factor & Passwords and Agency & Fleet. The 2.3.0 panels are rendered by `Feature_UI::render_panels()` immediately after the main form closes, and each has its own small `<form>` posting to `admin-post.php?action=kitgenix_turnstile_feature` with an `op` field and a per-op nonce (`kitgenix_turnstile_feature_{op}`); fields are posted as `kgx[...]`. Menu entries: "Cloudflare" (top level), "Protection" dropdown (Adaptive Risk, Content Spam, Two-Factor & Passwords) and "Agency & Fleet" inside the Advanced dropdown.
 
 #### Site Keys tab
 
@@ -254,7 +285,89 @@ Rendered on every tab via `Settings_UI::render_sidebar()`: "Need Help?" (documen
 
 ### Option storage
 
-All of the above (except `kitgenix_turnstile_log_retention_days` and a handful of diagnostic/transient options — see [Data Storage](#data-storage)) is stored as **one** serialized array option: `kitgenix_captcha_for_cloudflare_turnstile_settings`, registered via `register_setting('kitgenix_captcha_for_cloudflare_turnstile_settings_group', ...)` with `Admin_Options::sanitize()` as its `sanitize_callback`.
+All of the above (except `kitgenix_turnstile_log_retention_days`, a handful of diagnostic/transient options, and the 2.3.0 tabs, which use `kitgenix_turnstile_security_settings`, `kitgenix_turnstile_cloudflare` and `kitgenix_turnstile_fleet` — see [Data Storage](#data-storage)) is stored as **one** serialized array option: `kitgenix_captcha_for_cloudflare_turnstile_settings`, registered via `register_setting('kitgenix_captcha_for_cloudflare_turnstile_settings_group', ...)` with `Admin_Options::sanitize()` as its `sanitize_callback`.
+
+## 2.3.0 protection features
+
+All 2.3.0 settings live in the `kitgenix_turnstile_security_settings` option (`Core\Security_Settings`, not autoloaded), split into five groups that are saved independently. Everything is off by default except the sub-options noted.
+
+### Adaptive risk (`risk` group, Protection → Adaptive Risk)
+
+| Key | Default | Notes |
+|---|---|---|
+| `risk_enabled` | 0 | Master switch (`kitgenix_turnstile_risk_engine_enabled`) |
+| `risk_invisible_low` | 1 | Low risk renders the widget with `data-appearance="interaction-only"` |
+| `risk_low_threshold` / `risk_high_threshold` | 20 / 60 | Score bands; high is forced above low |
+| `risk_block_enabled` / `risk_block_threshold` | 0 / 90 (50–100) | Hard block before siteverify (`risk_blocked`) |
+| `risk_trust_enabled` / `risk_trust_passes` / `risk_trust_days` | 0 / 3 / 30 | Trusted-visitor cookie |
+| `risk_min_submit_seconds` | 3 | Faster submissions add the `too_fast` signal |
+| `risk_high_risk_countries` / `risk_trusted_countries` | '' | ISO-3166 codes, comma-separated |
+| `risk_stepup_site_key` / `risk_stepup_secret_key` | '' | Optional second Turnstile widget; the secret is stored encrypted and only kept while a step-up site key is set |
+
+**Signals** (points; `kitgenix_turnstile_risk_signals` can add/remove/re-weight): `ip_failures` 8 each (max 40), `honeypot_trips` 25 each (max 50), `recent_passes` −5 each (min −15), `network_failures` 2 each (max 20, from the /24 or /48), `velocity` 15–30 (10+ checks in 10 minutes), `tor_exit` 30 (`CF-IPCountry: T1`), `high_risk_country` 25, `trusted_country` −10, `no_user_agent` 20, `automation_user_agent` 30, `no_accept_language` 10, `render_stamp_tampered` 15, `too_fast` 30, `trusted_visitor` −20. Score is clamped to 0–100. Country/Tor signals require `Client_IP::headers_trusted()` (Trust Cloudflare/Proxy Headers + `REMOTE_ADDR` in the trusted proxy list).
+
+**Modes** (`Risk_Engine::decide()`, filter `kitgenix_turnstile_risk_mode`): `skip` (trusted cookie, never for `Risk_Engine::is_never_skip()` integrations — login/registration/password/membership/EDD account), `invisible`, `managed`, `stepup` (only when both step-up keys are set; otherwise `managed`), `block`.
+
+**Flow.** `public.js` calls `GET kitgenix-turnstile/v1/risk` (no-store) before rendering and receives `{mode, rt, sitekey, variant}`; it adds hidden `kitgenix_ts_rt` (signed render timestamp) and `kitgenix_ts_variant` fields, rewrites `data-sitekey`/`data-appearance` on this plugin's own containers, and wraps `turnstile.render()` once so explicit renders get the same treatment. Skip mode collapses the container (`.kitgenix-ts-risk-skip`) and inserts a marker. If the endpoint doesn't answer within `timeout_ms` (2000) the page renders normally. Server side, `Turnstile_Validator` calls `Risk_Engine::gate_before()` after the nonce/honeypot checks (block, or allow a trusted skip with code `risk_trusted_skip`) and `gate_after()` after a successful siteverify (a high-risk request that solved the normal widget fails with `risk_stepup_required`). When `kitgenix_ts_variant=stepup` is posted, `kitgenix_turnstile_verify_secret` swaps in the step-up secret. Outcomes are learned from `kitgenix_turnstile_verification_outcome` and `wp_login_failed`; per-IP and per-network rows are transients `kitgenix_turnstile_risk_{hmac}` (24 h). The trust cookie `kitgenix_ts_trust` is `base64url(JSON{passes, issued, expires, network hash, User-Agent hash}).hmac` (HMAC-SHA256 keyed with `wp_salt('secure_auth')`), so it only validates from the same /24 (IPv4) or /48 (IPv6) network and browser; any failure deletes it.
+
+### Content spam (`spam` group, Protection → Content Spam)
+
+| Key | Default | Notes |
+|---|---|---|
+| `spam_mode` | `off` | `off` / `log` / `block` |
+| `spam_disposable` | 1 | Bundled list (`includes/data/disposable-domains.php`, 144 domains, `kitgenix_turnstile_disposable_domains`), parent-domain matching |
+| `spam_custom_disposable` / `spam_allowed_domains` | '' | One domain per line; allowlist wins |
+| `spam_max_links` | 3 (0–100) | `http(s)://` and `www.` links across all fields; 0 = off |
+| `spam_keywords` | '' | One per line, whole-word/phrase, case-insensitive |
+| `spam_use_wp_disallowed` | 0 | Also use core's `disallowed_keys` |
+| `spam_velocity_max` / `spam_velocity_minutes` | 5 / 10 | Per-IP (HMAC-keyed transient `kitgenix_turnstile_spamv_*`); 0 = off |
+| `spam_blocklist` | '' | IPs, IPv4/IPv6 CIDRs, emails, `@domain` (`kitgenix_turnstile_spam_blocklist`) |
+| `spam_comment_action` | `spam` | `spam` / `hold` / `reject` for WordPress comments |
+
+`Spam_Guard::gate_after()` runs inside the validator after Cloudflare succeeds and before the token is marked used, for every integration except those with no free text (`Spam_Guard::NO_CONTENT`: sign-in, lost/reset password, WooCommerce login and pay-for-order, EDD checkout, setup check) and comment-style ones (WordPress comments, WooCommerce reviews, wpDiscuz), which go through `pre_comment_approved` instead (skipping pingbacks/trackbacks and users who can `moderate_comments`). Registration forms are scored, so disposable-email sign-ups are caught. Fields whose names look like passwords, tokens, nonces, secrets or card details are never scored; `kitgenix_turnstile_spam_check_integration` can switch scoring off per integration. In `log` mode matches are recorded as `spam-logged` events and the submission passes. Reason codes: `spam_blocklist_ip`, `spam_blocklist_email`, `spam_disposable_email`, `spam_too_many_links`, `spam_keyword`, `spam_velocity` (`kitgenix_turnstile_spam_reasons` filter). The block message is filterable via `kitgenix_turnstile_spam_message`.
+
+### Breached passwords (`password` group, Protection → Two-Factor & Passwords)
+
+| Key | Default | Notes |
+|---|---|---|
+| `pwned_mode` | `off` | `off` / `notify` / `require` |
+| `pwned_check_on_change` | 1 | Validate new passwords on profile, reset, WooCommerce account details and registration |
+| `pwned_min_count` | 1 (1–1000) | Minimum breach count to count as breached |
+
+Lookups: `GET https://api.pwnedpasswords.com/range/{5-char SHA-1 prefix}` with `Add-Padding: true`, 5 s timeout (`kitgenix_turnstile_pwned_api_url`, `kitgenix_turnstile_pwned_timeout`). On `authenticate` (priority 60, after core's password check; skipped for Application Passwords), the result is cached in user meta `kitgenix_ts_pwned_checked` (`{m: hmac(user_pass), t}`) for 30 days and `kitgenix_ts_pwned` holds the flag timestamp. `require` returns `WP_Error('kitgenix_breached_password')` and calls `retrieve_password()` at most hourly. API failure → allow. The admin report and "Force reset" (`pwned_force_reset` op) live on the same tab.
+
+### Two-factor authentication (`twofactor` group, Protection → Two-Factor & Passwords)
+
+| Key | Default | Notes |
+|---|---|---|
+| `tfa_enabled` | 0 | Master switch |
+| `tfa_totp` / `tfa_passkeys` | 1 / 1 | Methods offered (at least one stays on) |
+| `tfa_required_roles` | `['administrator']` | Roles that must enrol (`kitgenix_turnstile_2fa_required`) |
+| `tfa_grace_days` | 7 (0–90) | From first admin visit (`kitgenix_ts_2fa_grace_start`) |
+| `tfa_passkey_login` | 0 | "Sign in with a passkey" button on wp-login.php |
+| `tfa_block_xmlrpc` | 1 | Refuse XML-RPC password logins for enrolled users |
+| `tfa_remember_days` | 0 (0–90) | "Remember this device" cookie lifetime |
+
+**Login flow.** `capture_session_token()` (on `set_logged_in_cookie`) records the session tokens WordPress issues; `maybe_interrupt_login()` (on `wp_login`, priority `PHP_INT_MAX`) destroys them, clears the auth cookies, stores a login session in `kitgenix_ts_2fa_login` (`hash = hmac(token)`, 10-minute expiry, attempts, remember, redirect, WebAuthn challenge) and either renders the second step directly (wp-login.php) or sets the HttpOnly `kitgenix_ts_2fa_pending` cookie and redirects to `wp-login.php?action=kitgenix_2fa` (other sign-in forms). The second step accepts a TOTP code (`Totp::verify()`, ±1 step, last-used step stored in `kitgenix_ts_2fa_totp_last`), a backup code (HMAC-hashed, single-use) or a passkey assertion; after 5 failures the session is deleted. REST/AJAX/XML-RPC logins for enrolled users have their sessions refused. **Passkey sign-in** (`action=kitgenix_passkey`) uses a 5-minute challenge transient `kitgenix_turnstile_pk_{state}` from the `kitgenix_ts_passkey_login_options` AJAX action, looks the user up by `kitgenix_ts_2fa_handle`, and requires user verification. **Enrolment** AJAX actions (`kitgenix_ts_2fa_{totp_setup,totp_enable,totp_disable,backup_generate,passkey_options,passkey_register,passkey_delete,reset_user}`) use nonce `kitgenix_ts_2fa_{user_id}`; setup actions are restricted to the account owner, removal/reset to users who can `edit_user` (reset also needs `promote_users` for others). The RP ID is the site host (`kitgenix_turnstile_webauthn_rp_id`); allowed origins come from the site, home and admin URLs (`kitgenix_turnstile_webauthn_origins`).
+
+### Cloudflare dashboard and edge rules (Cloudflare tab)
+
+State lives in `kitgenix_turnstile_cloudflare` (`token` encrypted, `zone_id`, `zone_name`, `account_id`, `plan`, `connected_at`, `edge_rules`). The token comes from `KITGENIX_TURNSTILE_CF_API_TOKEN` (constant, then environment), else the option. Zone discovery walks up the home URL's host labels (IP addresses and single-label hosts are refused with a clear message). Requests: `GET /zones?name=`, `POST /graphql` (dashboard), `GET|PUT /zones/{id}/rulesets/phases/{phase}/entrypoint`, `POST|PATCH|DELETE /zones/{id}/rulesets/{ruleset}/rules[/{rule}]`; timeout 15 s (`kitgenix_turnstile_cf_api_timeout`).
+
+Edge rule catalogue (`Edge_Rules::definitions()`, `kitgenix_turnstile_edge_rule_definitions`): `kitgenix_ts_xmlrpc`, `kitgenix_ts_rest_users`, `kitgenix_ts_author_enum`, `kitgenix_ts_login_ratelimit` (5 POSTs / 10 s per IP and colo, 10 s block — Free-plan values) and `kitgenix_ts_login_challenge` (off by default). Every expression is scoped to the site host (and home host for front-end rules) plus any subdirectory path. Deploy creates the phase entrypoint only on 404, otherwise POSTs new rules or PATCHes rules whose `ref` already exists; rollback DELETEs by stored rule ID (404 counts as removed); "Refresh status" reconciles with the live rulesets (adopts live `kitgenix_ts_*` rules, forgets missing ones, and reports `unknown` without changing records when a phase can't be read).
+
+### Fleet (`fleet` group + `kitgenix_turnstile_fleet` option, Advanced → Agency & Fleet)
+
+| Key | Default | Notes |
+|---|---|---|
+| `fleet_child_enabled` | 0 | Accept pairing and signed requests from a hub |
+| `fleet_allow_keys` | 1 | Accept Site Key/Secret Key from the hub |
+
+The fleet option holds this site's `uuid`, `sites` (hub side: per-site URL, REST base, encrypted secret, last status, overrides) and `hub` (child side: hub UUID, name, URL, encrypted secret). Pushable groups (`Fleet::group_labels()`): `keys`, `display`, `integrations`, `security`, `risk`, `spam`, `password`, `twofactor`; main-settings keys are mapped to groups by `Fleet::main_key_group()`. Apply on the child goes through `Admin_Options::sanitize_imported_settings()` + `save_trusted()` and `Security_Settings::apply_groups()`; boolean keys missing from a pushed group are set to off. Signing: `X-Kitgenix-Fleet` (hub UUID), `X-Kitgenix-Timestamp`, `X-Kitgenix-Nonce`, `X-Kitgenix-Signature = hmac_sha256(secret, METHOD\nroute\ntimestamp\nnonce\nsha256(body))`; ±300 s window; nonces remembered for 600 s (`kitgenix_turnstile_fleet_n_*`). Pairing code: hash in `kitgenix_turnstile_fleet_code` (10 min); the plain code is also kept for 10 minutes in `kitgenix_turnstile_fleet_code_plain_{user_id}` only so the generating admin can see it after the redirect. Hub requests try the stored REST base, `/wp-json/`, then `?rest_route=`.
+
+### Public API (`includes/functions-public-api.php`)
+
+`kitgenix_turnstile_api_version()`, `kitgenix_turnstile_is_ready()`, `kitgenix_turnstile_get_client_ip()`, `kitgenix_turnstile_get_country()`, `kitgenix_turnstile_assess_request( array $context = [] )`, `kitgenix_turnstile_is_request_risky( ?int $threshold = null )`, `kitgenix_turnstile_verify( ?string $token = null, string $context = 'kitgenix-ecosystem' )` (runs the full validator including risk/spam gates and logs under `$context`), `kitgenix_turnstile_last_error()`, `kitgenix_turnstile_render_widget( string $context )` (container + honeypot + nonce + public assets), `kitgenix_turnstile_check_spam( array $fields )`. All are guarded with `function_exists()` at definition so they can't fatally collide.
 
 ## Turnstile Integration
 
@@ -387,6 +500,18 @@ The tables above list every third-party action/filter each integration hooks int
 | `rest_pre_dispatch` | filter | `Enumeration_Guard::block_rest_users_route()` — blocks logged-out access to `/wp/v2/users` |
 | `template_redirect` | action | `Enumeration_Guard::block_legacy_author_param()` — blocks the logged-out `?author=<id>` enumeration redirect |
 | `xmlrpc_enabled` | filter | Forced to `false` when the "Disable XML-RPC" setting is on (`Turnstile_Loader::load_core()`) |
+| `rest_api_init` | action | `Risk_Engine::register_routes()`, `Fleet::register_routes()` (2.3.0) |
+| `wp_login_failed` | action | `Risk_Engine::on_login_failed()` — feeds failures into the risk score (2.3.0) |
+| `pre_comment_approved` | filter | `Spam_Guard::filter_comment()` (2.3.0, when spam mode is not off) |
+| `authenticate` (priority 60) | filter | `Breached_Passwords::on_authenticate()` (2.3.0) |
+| `authenticate` (priority 99990) | filter | `Two_Factor::block_xmlrpc_for_2fa_users()` (2.3.0) |
+| `user_profile_update_errors`, `validate_password_reset`, `woocommerce_save_account_details_errors`, `woocommerce_registration_errors` | action/filter | Breached-password checks on password change (2.3.0) |
+| `profile_update`, `after_password_reset` | action | Clear the breached-password flag when the password changes (2.3.0) |
+| `set_logged_in_cookie`, `wp_login` (priority `PHP_INT_MAX`) | action | Two-factor login interrupt (2.3.0) |
+| `login_form_kitgenix_2fa`, `login_form_kitgenix_passkey`, `login_form`, `wp_login_errors` | action/filter | Two-factor second step, passkey sign-in button and messages (2.3.0) |
+| `show_user_profile`, `edit_user_profile`, `manage_users_columns`, `manage_users_custom_column` | action/filter | Two-factor profile section and Users-list column (2.3.0) |
+| `admin_init` (priority 1) | action | `Two_Factor::enforce_enrollment()` (2.3.0) |
+| `admin_post_kitgenix_turnstile_feature`, `wp_ajax_kitgenix_ts_cf_dashboard` | action | `Feature_UI` (2.3.0) |
 
 ### Custom actions/filters this plugin fires (for other developers)
 
@@ -431,13 +556,35 @@ The tables above list every third-party action/filter each integration hooks int
 | `kitgenix_turnstile_replay_storage_available` | filter | `$available` (default: whether an external object cache is in use) | Force replay-protection transient storage on/off |
 | `kitgenix_turnstile_login_lockout_max_attempts` | filter | `$n` (default from settings, 5) | Override the Login Lockout failure threshold |
 | `kitgenix_turnstile_login_lockout_minutes` | filter | `$minutes` (default from settings, 15) | Override the Login Lockout duration/counting window |
+| `kitgenix_turnstile_verification_outcome` | action | `$integration, $passed, $codes` | 2.3.0: fires for every recorded verification outcome (before flood-guard throttling) and for comment-spam decisions |
+| `kitgenix_turnstile_verify_secret` | filter | `$secret, $integration` | 2.3.0: secret key sent to siteverify (used for the step-up widget) |
+| `kitgenix_turnstile_risk_engine_enabled` | filter | `$enabled` | 2.3.0 |
+| `kitgenix_turnstile_risk_signals` | filter | `$signals, $ip, $context` | 2.3.0: signal name → points |
+| `kitgenix_turnstile_risk_mode` | filter | `$mode, $assessment, $integration` | 2.3.0: `skip`/`invisible`/`managed`/`stepup`/`block` |
+| `kitgenix_turnstile_risk_never_skip_integrations` | filter | `$integrations` | 2.3.0: integrations a trusted visitor may never skip |
+| `kitgenix_turnstile_client_country` / `kitgenix_turnstile_client_asn` | filter | `$value, $ip` | 2.3.0 |
+| `kitgenix_turnstile_spam_reasons` | filter | `$reasons, $fields, $context` | 2.3.0 |
+| `kitgenix_turnstile_spam_check_integration` | filter | `$check, $integration` | 2.3.0 |
+| `kitgenix_turnstile_spam_message` | filter | `$message` | 2.3.0: message shown when a submission is blocked as spam |
+| `kitgenix_turnstile_disposable_domains` / `kitgenix_turnstile_spam_blocklist` | filter | `$list` | 2.3.0 |
+| `kitgenix_turnstile_pwned_api_url` | filter | `$url, $prefix` | 2.3.0 |
+| `kitgenix_turnstile_pwned_timeout` | filter | `$seconds` (5) | 2.3.0 |
+| `kitgenix_turnstile_breached_password_login` | action | `$user, $mode` | 2.3.0 |
+| `kitgenix_turnstile_2fa_required` | filter | `$required, $user` | 2.3.0 |
+| `kitgenix_turnstile_2fa_login` | action | `$user` | 2.3.0: after a successful second step |
+| `kitgenix_turnstile_totp_issuer` | filter | `$issuer` | 2.3.0 |
+| `kitgenix_turnstile_webauthn_rp_id` / `kitgenix_turnstile_webauthn_origins` | filter | `$rp_id` / `$origins` | 2.3.0 |
+| `kitgenix_turnstile_cf_api_timeout` | filter | `$seconds` (15) | 2.3.0 |
+| `kitgenix_turnstile_edge_rule_definitions` | filter | `$definitions, $scope` | 2.3.0 |
+| `kitgenix_turnstile_fleet_require_https` | filter | `$require` (true) | 2.3.0 |
+| `kitgenix_turnstile_fleet_applied` | action | `$groups, $payload` | 2.3.0: on a site receiving a push |
 
 ## Shortcodes / Blocks / Widgets
 
 - **Shortcode**: `[kitgenix_turnstile]` — registered on `init` by `Turnstile_Shortcode::register_shortcode()`. Renders the same nonce + hidden input + `.cf-turnstile[data-kitgenix-shortcode="1"]` markup used by every auto-inject integration, so it is interchangeable/detectable. Accepts arbitrary shortcode attributes, which are echoed verbatim as additional HTML attributes on the container `<div>` (`esc_attr()`-escaped). Returns an empty string when no Site Key is configured.
 - No Gutenberg blocks are registered.
 - No WordPress widgets (`WP_Widget`) are registered.
-- No REST routes are registered (`register_rest_route()` is never called anywhere in the codebase) — WooCommerce Blocks validation instead hooks the generic `rest_request_before_callbacks` filter, scoped in PHP to matching routes, and (when "Block User Enumeration" is on) `Enumeration_Guard` hooks `rest_pre_dispatch` to block logged-out access to core's existing `/wp/v2/users` route rather than registering anything new.
+- REST routes: since 2.3.0, `kitgenix-turnstile/v1/risk` and the `kitgenix-turnstile/v1/fleet/*` routes (see [AJAX / REST Endpoints](#ajax--rest-endpoints)). WooCommerce Blocks validation still hooks the generic `rest_request_before_callbacks` filter, scoped in PHP to matching routes, and (when "Block User Enumeration" is on) `Enumeration_Guard` hooks `rest_pre_dispatch` to block logged-out access to core's existing `/wp/v2/users` route.
 
 ## Data Storage
 
@@ -453,6 +600,9 @@ No custom database tables are created (no `dbDelta()`/`CREATE TABLE` anywhere in
 | `kitgenix_turnstile_recent_event_log` | `false` | Array of up to 50 recent events: `time`, `integration`, `outcome`, `codes`, `latency_ms` |
 | `kitgenix_turnstile_log_retention_days` | default | Integer, one of `[7, 14, 30]`, default `30` |
 | `kitgenix_turnstile_performance` | `false` | Challenge performance aggregates keyed by site-timezone date (`Y-m-d`), last 60 days: `buckets` (site-wide response-time histogram counts) and `integrations` → `{checks, passed, failed, retries, lat_sum, lat_n, lat_max, codes}`. No personal data |
+| `kitgenix_turnstile_security_settings` | `false` | 2.3.0 risk/spam/password/twofactor/fleet settings (see [2.3.0 protection features](#230-protection-features)); `risk_stepup_secret_key` encrypted |
+| `kitgenix_turnstile_cloudflare` | `false` | 2.3.0 Cloudflare connection (encrypted token, zone) + `edge_rules` record |
+| `kitgenix_turnstile_fleet` | `false` | 2.3.0 fleet UUID, paired sites or hub, encrypted secrets |
 | `kitgenix_turnstile_setup_verification` | `false` | `Setup_Verification`'s gate state: `verified`, `checked_at`, `message`, `codes`, `keys_hash` (SHA-256 of `site_key|secret_key|wp_salt('auth')`), `outbound_http_ok`, `secret_valid` |
 
 ### Transients
@@ -466,19 +616,28 @@ No custom database tables are created (no `dbDelta()`/`CREATE TABLE` anywhere in
 | `kitgenix_turnstile_lockout_ip_{hash}`, `kitgenix_turnstile_lockout_user_{hash}` | Lockout duration (default 15 min, filterable) | `Login_Lockout`'s per-IP/per-username failed-attempt counters and lockout state, via the plain WP Transients API (correctness-critical, so always used rather than branching on object-cache presence — like any transient, this still avoids a `wp_options` row entirely when an external object cache is active, since the Transients API itself is object-cache-aware) |
 | `kitgenix_turnstile_flood_{hash}_{minute}` | 90 seconds | `flood_guard_allow()`'s per-integration failed-check write-rate counter — explicitly uses `wp_cache_add()`/`wp_cache_incr()` in the `kitgenix_turnstile` cache group when `wp_using_ext_object_cache()` is true, falling back to a transient (capped at the same per-minute limit) otherwise |
 | `kitgenix_hub_wporg_active_installs_v1`, `kitgenix_hub_wporg_ratings_v1`, `kitgenix_hub_wporg_media_v1` | 1 day | Cached `plugins_api()` lookups for the Kitgenix Hub page |
+| `kitgenix_turnstile_risk_{hmac}` | 24 hours | 2.3.0 per-IP / per-network risk rows (fails, honeypot trips, passes, recent timestamps) |
+| `kitgenix_turnstile_spamv_{hmac}` | spam velocity window | 2.3.0 per-IP submission timestamps |
+| `kitgenix_turnstile_cf_dash_24h`, `kitgenix_turnstile_cf_dash_7d` | 5 minutes | 2.3.0 Cloudflare dashboard data (also cleared on deactivation) |
+| `kitgenix_turnstile_pk_{state}` | 5 minutes | 2.3.0 password-free passkey sign-in challenge |
+| `kitgenix_turnstile_pwned_mail_{user_id}` | 1 hour | 2.3.0 throttle for breached-password reset emails |
+| `kitgenix_turnstile_fleet_code`, `kitgenix_turnstile_fleet_code_plain_{user_id}` | 10 minutes | 2.3.0 pairing code hash / display copy |
+| `kitgenix_turnstile_fleet_rl_{md5(ip)}`, `kitgenix_turnstile_fleet_n_{md5}` | 10 minutes | 2.3.0 pairing rate limit / signed-request nonce replay guard |
+| `kitgenix_turnstile_notice_{user_id}` | 2 minutes | 2.3.0 flash notice carried across a `kitgenix_turnstile_feature` redirect |
 
 ### Postmeta / usermeta
 
 - **WooCommerce order meta**: `_kitgenix_turnstile_verified` — a GMT timestamp string written by `WooCommerce::annotate_blocks_order()` on orders created through Checkout Blocks, exclusively via `WC_Order::update_meta_data()` + `save()` (HPOS-compatible, no direct `$wpdb`/postmeta queries).
-- No usermeta keys are used anywhere in the codebase.
+- **Usermeta (2.3.0):** `kitgenix_ts_2fa_totp` (encrypted TOTP seed), `kitgenix_ts_2fa_totp_pending`, `kitgenix_ts_2fa_totp_last`, `kitgenix_ts_2fa_backup` (HMAC hashes), `kitgenix_ts_2fa_passkeys` (credential ID → public key PEM, algorithm, sign count, name, dates), `kitgenix_ts_2fa_handle`, `kitgenix_ts_2fa_challenge`, `kitgenix_ts_2fa_login`, `kitgenix_ts_2fa_grace_start`, `kitgenix_ts_pwned`, `kitgenix_ts_pwned_checked`.
+- **Cookies (2.3.0):** `kitgenix_ts_trust` (signed trusted-visitor level, up to `risk_trust_days`), `kitgenix_ts_2fa_pending` (10 min, HttpOnly, SameSite=Lax), `kitgenix_ts_2fa_device` (signed, `tfa_remember_days`).
 
 ### Uninstall cleanup
 
-`kitgenix_captcha_for_cloudflare_turnstile_remove_plugin_data()` (in `uninstall.php`) deletes every option above (both `delete_option()` and `delete_site_option()`), clears the `kitgenix_turnstile_prune_event_log` cron event, and deletes every transient matching the `kitgenix_captcha_for_cloudflare_turnstile_` and `kitgenix_turnstile_` prefixes (via a direct `$wpdb->get_col()` `SELECT` on `option_name LIKE`, then removed one-by-one through `delete_transient()`/`delete_option()` for proper cache invalidation — the direct query is explicitly justified in a code comment as the only way to discover dynamic replay-protection transient names). On multisite, this entire routine is additionally repeated per-site via `get_sites()` + `switch_to_blog()`/`restore_current_blog()`.
+`kitgenix_captcha_for_cloudflare_turnstile_remove_plugin_data()` (in `uninstall.php`) deletes every option above (both `delete_option()` and `delete_site_option()`), clears the `kitgenix_turnstile_prune_event_log` cron event, and deletes every transient matching the `kitgenix_captcha_for_cloudflare_turnstile_` and `kitgenix_turnstile_` prefixes (via a direct `$wpdb->get_col()` `SELECT` on `option_name LIKE`, then removed one-by-one through `delete_transient()`/`delete_option()` for proper cache invalidation — the direct query is explicitly justified in a code comment as the only way to discover dynamic replay-protection transient names). On multisite, this entire routine is additionally repeated per-site via `get_sites()` + `switch_to_blog()`/`restore_current_blog()`. Since 2.3.0 it also deletes the `kitgenix_turnstile_security_settings`, `kitgenix_turnstile_cloudflare` and `kitgenix_turnstile_fleet` options (per site) and every 2.3.0 usermeta key above (`delete_metadata( 'user', 0, $key, '', true )`). Edge rules already deployed to Cloudflare are **not** removed, as that would need the API token and a network call during uninstall.
 
 ## AJAX / REST Endpoints
 
-No REST API routes are registered. Three `admin-ajax.php` actions and five `admin-post.php` actions exist, all admin-only:
+Before 2.3.0 the plugin had no REST routes; the 2.3.0 additions are listed after this table. The original admin-only actions:
 
 | Action | Type | Permission | Nonce | Handler | Purpose |
 |---|---|---|---|---|---|
@@ -490,6 +649,19 @@ No REST API routes are registered. Three `admin-ajax.php` actions and five `admi
 | `kitgenix_turnstile_clear_event_log` | `admin_post_` | `current_user_can('manage_options')` | `kitgenix_turnstile_clear_event_log` | `Settings_UI::handle_clear_event_log()` | Deletes the `kitgenix_turnstile_recent_event_log` option entirely |
 | `kitgenix_turnstile_clear_performance` | `admin_post_` | `current_user_can('manage_options')` | `kitgenix_turnstile_clear_performance` | `Settings_UI::handle_clear_performance()` | Deletes the `kitgenix_turnstile_performance` option entirely |
 | `kitgenix_turnstile_save_log_retention` | `admin_post_` | `current_user_can('manage_options')` | `kitgenix_turnstile_save_log_retention` | `Settings_UI::handle_save_log_retention()` | Saves the log auto-delete window (clamped to 7/14/30) |
+
+2.3.0 additions:
+
+| Endpoint | Type | Permission | Nonce / auth | Handler | Purpose |
+|---|---|---|---|---|---|
+| `GET kitgenix-turnstile/v1/risk` | REST | public | none (read-only, `Cache-Control: no-store`) | `Risk_Engine::rest_risk()` | `{mode, rt, sitekey, variant}` for the current visitor; never exposes the score or signals |
+| `POST kitgenix-turnstile/v1/fleet/pair` | REST | public, but refused unless `fleet_child_enabled`; HTTPS; 15 attempts / 10 min / IP | single-use pairing code | `Fleet::rest_pair()` | Stores the hub and shared secret, returns status |
+| `GET fleet/status`, `POST fleet/apply`, `POST fleet/unpair` | REST | `Fleet::verify_signed_request()` | HMAC signature + timestamp + nonce | `Fleet::rest_*()` | Status, apply a pushed payload, forget the hub |
+| `kitgenix_turnstile_feature` | `admin_post_` | `manage_options` | `kitgenix_turnstile_feature_{op}` (rollback reuses `edge_deploy`) | `Feature_UI::handle()` | Every 2.3.0 save/connect/deploy/rollback/sync/pairing/push/override operation (`op` field) |
+| `kitgenix_ts_cf_dashboard` | `wp_ajax_` | `manage_options` | `kitgenix_ts_cf_dashboard` | `Feature_UI::ajax_dashboard()` | Dashboard HTML for 24h/7d, optional refresh |
+| `kitgenix_ts_2fa_*` (8 actions) | `wp_ajax_` | `edit_user` (+ account owner for enrolment) | `kitgenix_ts_2fa_{user_id}` | `Two_Factor::ajax_*()` | Enrolment and removal |
+| `kitgenix_ts_passkey_login_options` | `wp_ajax_` + `wp_ajax_nopriv_` | public | none (issues a 5-minute single-use challenge) | `Two_Factor::ajax_passkey_login_options()` | Password-free passkey sign-in options |
+| `wp-login.php?action=kitgenix_2fa` / `?action=kitgenix_passkey` | login action | public | single-use login token / challenge state | `Two_Factor::handle_second_step()` / `::handle_passkey_login()` | Second step / passkey sign-in |
 
 Additionally, `Script_Handler::handle_dup_notice_dismiss()` (hooked on `admin_init`, keyed off `$_GET['kitgenix_captcha_for_cloudflare_turnstile_ts_dismiss_dupe']`) is a nonce-protected (`kitgenix_captcha_for_cloudflare_turnstile_ts_dismiss`), `manage_options`-gated GET action that clears the duplicate-loader transient and redirects.
 
@@ -504,7 +676,7 @@ The event is scheduled only from an admin request but registered to run correctl
 ## Frontend Behavior
 
 - **Public assets** (`Script_Handler::enqueue_public_assets()`, hooked to `wp_enqueue_scripts` and `login_enqueue_scripts`) load: the Cloudflare `api.js` script (only when a Site Key is configured, the request isn't whitelisted, and the outage failsafe isn't currently bypassing verification — loading a script from a service just confirmed unreachable would only strand widgets in a broken loading state), `assets/css/public.css`, and `assets/js/public.js` (jQuery dependency), each versioned by `filemtime()` for cache-busting. A `window.KitgenixCaptchaForCloudflareTurnstileConfig` object is inlined before `public.js` with site key, disable_submit, appearance, size, theme, extra_message, debug flag, dev_mode/annotate_dev flags, replay message, freshness_ms, per-integration `modes` (currently just `woocommerce_blocks`), and effective WooCommerce Blocks widget attributes.
-- A small inline script patches `window.fetch` to attach `X-Turnstile-Token` and a JSON `extensions.kitgenix_captcha_for_cloudflare_turnstile_turnstile.token` field to any `fetch()` call whose URL matches `/wc/store/` + `checkout|cart` — the WooCommerce Blocks Store API bridge.
+- A small inline script patches `window.fetch` to attach `X-Turnstile-Token` and a JSON `extensions.kitgenix_captcha_for_cloudflare_turnstile_turnstile.token` field to any `fetch()` call whose URL matches `/wc/store/` + `checkout|cart` — the WooCommerce Blocks Store API bridge. Once any `POST` to a checkout route completes (success, error or network failure), the bridge calls `KitgenixCaptchaForCloudflareTurnstile.resetWooBlocksWidgets()`. This silently resets the checkout's widgets so a retry, for example after a declined card, carries a fresh single-use token. Server-side, `WooCommerce::blocks_rest_validate()` (on `rest_request_before_callbacks`) enforces it for every `POST` to a Store API checkout route. The route is matched in lower case because WordPress routes REST requests case-insensitively. The filter also fires once per sub-request of a `/wc/store/v1/batch` request, so a per-request ledger lets each token authorise only one checkout, and every checkout in a batch needs its own verified token.
 - Widgets render wherever a `.cf-turnstile` container exists in the DOM, across every enabled integration (see [Turnstile Integration](#turnstile-integration) above for the full render/reset lifecycle).
 - **wp-login.php / wp-admin centering CSS** is force-applied late (priority 99) on `login_enqueue_scripts`/`admin_enqueue_scripts` via `wp_add_inline_style()` on a dummy registered style handle (`kitgenix-captcha-for-cloudflare-turnstile-login-align` / `-admin-align`), so it wins the CSS cascade regardless of theme/plugin ordering.
 - **Admin assets** (`Script_Handler::enqueue_admin_assets()`) load only on screens whose hook suffix contains `kitgenix-captcha-for-cloudflare-turnstile`: `assets/css/admin.css` (depends on the shared `kitgenix-admin-ui.css`), `assets/js/kitgenix-admin-tabs.js`, `assets/js/admin.js` (jQuery dependency, localized as `KitgenixTurnstileAdmin` with `ajax_url`, reveal-secret action/nonce, setup-verify action/nonce).
@@ -518,6 +690,8 @@ The event is scheduled only from an admin request but registered to run correctl
 | `assets/js/public.js` | Every frontend page + all `wp-login.php` screens | Central Turnstile widget renderer/reset engine for every integration; WooCommerce Blocks self-healing container logic; global submit guard for Interaction-Only appearance; per-plugin AJAX/DOM-event listeners (CF7, WPForms, Gravity Forms, Forminator, Fluent Forms, Elementor, WooCommerce checkout fragments, bfcache `pageshow` restore) |
 | `assets/js/elementor.js` | Frontend pages only, and only when a global `$post` context exists (guards against Elementor's own null-post PHP warnings in REST/AJAX/cron) | Ensures a hidden input + `.cf-turnstile` container exist in Elementor forms/popups and Elementor Atomic Forms (`e-form`); bridges the token into Atomic Forms' `fetch()` submission (does not itself render — rendering is centralized in `public.js`); clears/collapses the widget after a *confirmed successful* AJAX submission only (reads the JSON response body, never infers success from "request completed") |
 | `assets/js/admin.js` | Only the plugin's own settings screen | Reveal/copy secret key (with on-demand AJAX fetch of the stored secret), setup-verification AJAX handler + status rendering, "Copy recent log" clipboard action, unsaved-changes floating bar, shortcode-copy button, client-side JSON import preview (never submits the file, just parses it locally), Challenge Performance period switcher |
+| `assets/js/security-admin.js` | Only the plugin's own settings screen (2.3.0) | Lazy-loads the Cloudflare dashboard over AJAX when its tab is visible, range switch and refresh, `data-kitgenix-confirm` prompts for destructive actions; localized as `KitgenixTurnstileSecurityAdmin` |
+| `assets/js/two-factor.js` | `profile.php`/`user-edit.php`, the 2FA second step and (with passkey sign-in on) `wp-login.php` (2.3.0) | WebAuthn create/get calls, TOTP/backup-code enrolment UI; localized as `KitgenixTurnstile2FA` with a `mode` of `profile`, `second-step` or `login` |
 | `assets/js/kitgenix-admin-tabs.js` | Only the plugin's own settings screen | Shared, cross-plugin Kitgenix topbar/tab/search controller (URL hash + `?tab=` sync, `_wp_http_referer` rewriting so a tab is preserved across a settings save) — explicitly documented in-file as "keep identical between plugins" |
 | `assets/js/kitgenix-admin-components.js` | Only the plugin's own settings screen | Shared, cross-plugin component library: toast notifications, modal open/close, collapsible sections, copy-to-clipboard, live table search/filter/pagination — also documented as kept identical across Kitgenix plugins |
 
@@ -535,7 +709,7 @@ The event is scheduled only from an admin request but registered to run correctl
 - **Text domain**: `kitgenix-captcha-for-cloudflare-turnstile` (matches the plugin slug; `Domain Path: /languages`).
 - Translations are loaded automatically by WordPress.org's language-pack system — the main file explicitly notes "Translations are loaded automatically by WordPress.org; no manual call required" (no `load_plugin_textdomain()` call in the codebase).
 - `wp_set_script_translations()` is called for both the public script (`kitgenix-captcha-for-cloudflare-turnstile-public`) and the admin script (`kitgenix-captcha-for-cloudflare-turnstile-admin`), pointing at the `languages/` directory, so JS-side strings can be translated via WordPress.org language packs too.
-- **Translation files present**: only `languages/kitgenix-captcha-for-cloudflare-turnstile.pot` (73,132 bytes, `Project-Id-Version: ... 2.2.0`, `POT-Creation-Date: 2026-10-22`, generated by `WP-CLI 2.12.0`). No `.po`/`.mo` files are bundled in the plugin directory — translations rely entirely on WordPress.org-hosted language packs at runtime.
+- **Translation files present**: only `languages/kitgenix-captcha-for-cloudflare-turnstile.pot` (123,762 bytes, 962 strings, `Project-Id-Version: ... 2.3.0`, `POT-Creation-Date: 2026-12-07`, generated by `WP-CLI 2.12.0`). The 2.3.0 scripts (`two-factor.js`, `security-admin.js`) receive their strings from PHP via `wp_localize_script()`, so they are covered by the PHP extraction. No `.po`/`.mo` files are bundled in the plugin directory — translations rely entirely on WordPress.org-hosted language packs at runtime.
 - All user-facing strings throughout the codebase consistently use `__()`/`_e()`/`esc_html__()`/`esc_attr__()`/`_n()` with the correct text domain and translator comments on strings containing placeholders.
 
 ## Security
@@ -548,6 +722,10 @@ The event is scheduled only from an admin request but registered to run correctl
 - **Request-method gating removed as a security boundary**: several integrations (CF7, Elementor) deliberately do *not* gate validation on `$_SERVER['REQUEST_METHOD']`, since that value is attacker-controlled and using it to skip validation would be a fail-open bypass; validation instead runs unconditionally whenever the host plugin's own hook fires.
 - **Secret key never printed to HTML** by default — the settings page renders an empty `<input type="password">` with a "Saved (hidden)" placeholder; the actual value is fetched only on demand via the authenticated, nonced `kitgenix_turnstile_get_secret` AJAX action.
 - **Trusted-proxy hardening**: `Client_IP` only trusts forwarded-IP headers when `REMOTE_ADDR` itself matches a configured trusted proxy IP/CIDR, and further requires header-supplied IPs to be public/routable (`FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`), preventing a spoofed header from an untrusted source or a private/reserved address from being accepted as the "real" client IP.
+- **2.3.0 secrets at rest**: the step-up secret key, Cloudflare API token, TOTP seeds and fleet secrets are encrypted with libsodium `crypto_secretbox` (`kgx1:` prefix, key derived with SHA-256 from `wp_salt('auth')`), so a database dump alone doesn't reveal them; rotating the auth salt makes them unreadable (users would re-enrol 2FA, the token and fleet pairings would need re-entering). The main Turnstile Secret Key keeps its existing storage.
+- **2.3.0 risk/trust tokens**: the render stamp is HMAC-signed with `wp_salt('nonce')` and the trust cookie with `wp_salt('secure_auth')`; the trust cookie is bound to the visitor's network and User-Agent, expires, and is revoked by any failure; account-security integrations can never be skipped.
+- **2.3.0 two-factor**: the second step is keyed to a random 256-bit token stored only as an HMAC, valid 10 minutes, single-use, 5 attempts; sessions issued by the password step are destroyed before the second step is shown; backup codes are stored as HMACs; WebAuthn checks type, challenge, origin, RP ID hash, user presence/verification flags, signature and sign-counter regression.
+- **2.3.0 fleet**: pairing needs an opt-in on the child, a single-use 10-minute code (stored hashed) and HTTPS; signed requests are bound to method, route, timestamp, nonce and body, with a 5-minute window and nonce replay protection; children can refuse key changes; unsigned or replayed requests get 401.
 - **CSV injection**: the changelog notes diagnostic/analytics CSV exports were confirmed not to introduce spreadsheet formula/DDE injection, since exported fields are plugin-generated labels/counters rather than raw user-submitted values.
 
 ## Uninstall / Cleanup
@@ -564,4 +742,10 @@ The event is scheduled only from an admin request but registered to run correctl
 - **Login Lockout's invisible/execute Turnstile rendering is not implemented**: the roadmap's "lazy render" item shipped (`IntersectionObserver`-deferred rendering); an invisible, execute-on-submit widget mode (Cloudflare's `execution: 'execute'`) is explicitly deferred to a later release rather than shipped half-wired, since it requires calling `turnstile.execute()` at submit time and holding the form until the callback fires.
 - **Login Lockout's counters are transient-based, not atomic**: two requests racing to increment the same bucket in the same instant could both read the same `count` before either writes it back, undercounting by one in that narrow window. Acceptable for a brute-force deterrent (the next request still trips it), but not a hard guarantee under extremely concurrent load the way a dedicated rate-limiter/table with atomic increments would be.
 - **Ninja Forms honeypot field is rendered but non-functional**: the integration's own comment explains the honeypot `<input>` it appends to the DOM is never actually submitted (Ninja Forms posts a JSON blob assembled from its own Backbone field model, not the raw DOM form), so `Turnstile_Validator`'s honeypot check can never trip for Ninja Forms submissions specifically — the code leaves the field rendered anyway ("harmless either way to a real visitor") rather than removing it, relying on the primary Turnstile check for actual protection on this integration.
-- **No Gutenberg block, widget, or REST API surface** — despite the plugin's scope, integration with block-based custom forms or headless/REST-driven form submissions outside the specifically-supported plugins above would require a developer to call the shortcode-rendered widget manually and wire up their own server-side `Turnstile_Validator::validate_token()` call; the readme explicitly states rendering the shortcode alone is "not sufficient security" for a custom handler.
+- **No Gutenberg block or widget** — custom forms outside the supported plugins need a developer to render the widget (shortcode or `kitgenix_turnstile_render_widget()`) and verify server-side (`kitgenix_turnstile_verify()` since 2.3.0); rendering alone is "not sufficient security" for a custom handler.
+- **Edge rules survive uninstall** (2.3.0) — roll them back from the Cloudflare tab first; the plugin can't reach the zone during uninstall.
+- **Risk engine without trusted proxy headers** (2.3.0) — country and Tor signals need Cloudflare's `CF-IPCountry` from a trusted proxy; without them the engine still works from failures, velocity, headers and timing.
+- **Passkeys use attestation `none`** (2.3.0) — the authenticator's make/model isn't verified, which is the norm for consumer passkeys; the public key, origin, RP ID, flags and counter are verified.
+- **Encrypted secrets depend on `AUTH_SALT`/`AUTH_KEY`** (2.3.0) — changing them invalidates stored TOTP seeds, the Cloudflare token, fleet secrets and the step-up secret.
+- **Settings export/import covers the main settings only** — the 2.3.0 `kitgenix_turnstile_security_settings`, Cloudflare and fleet options aren't included in the Portability JSON (use fleet push to copy protection settings between sites).
+- **Cloudflare dashboard history depends on the plan** — the 7-day view may be refused on plans with shorter security-event retention (the UI suggests the 24-hour view).

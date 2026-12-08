@@ -76,9 +76,18 @@ class WooCommerce {
             add_action('woocommerce_resetpassword_form',     [__CLASS__, 'render_widget']);
             add_action('woocommerce_reset_password_form',    [__CLASS__, 'render_widget']);
 
-            // Validation hook (server-side) when the NEW password is submitted (2nd step).
-            // Pass 2 args so we receive the WP_Error object and can add errors to it directly.
+            // Validation when the NEW password is submitted (2nd step).
+            // WC_Form_Handler::process_reset_password() fires WordPress core's shared
+            // `validate_password_reset` action (WooCommerce has no reset-specific hook of
+            // its own; `woocommerce_reset_password_validation` is kept for older/forked
+            // versions). When the WordPress Core → Lost password toggle is on, its own
+            // validate_password_reset handler already covers this form (it carries our
+            // Turnstile fields), so only register here when it isn't, to avoid validating
+            // the same token twice.
             add_action('woocommerce_reset_password_validation', [__CLASS__, 'validate_wc_reset_password'], 10, 2);
+            if ( empty( $settings['enable_wordpress'] ) || empty( $settings['wp_lostpassword_form'] ) ) {
+                add_action( 'validate_password_reset', [ __CLASS__, 'validate_wc_reset_password_core_hook' ], 10, 2 );
+            }
 
             // The "request a reset email" step (1st step) does not have a WooCommerce-specific
             // validation hook: WC_Form_Handler::process_lost_password() delegates straight to
@@ -186,20 +195,75 @@ class WooCommerce {
     }
 
     /**
+     * Turnstile outcome per checkout context for the current PHP request, so the token
+     * is sent to Cloudflare once while a failure is still re-asserted on every pass.
+     *
+     * @var array<string,bool>
+     */
+    private static $checkout_results = [];
+
+    /**
+     * Tokens that have already authorized a Store API checkout during this PHP request.
+     * One token authorizes one checkout: a Store API batch request (/wc/store/v1/batch)
+     * runs up to 25 checkouts in a single PHP request, and without this ledger every
+     * one of them would ride on the first checkout's (memoized) siteverify result.
+     *
+     * @var array<string,true>
+     */
+    private static $blocks_checkout_tokens = [];
+
+    /**
+     * Verify the submitted token once per request for $context and remember the outcome.
+     */
+    private static function checkout_check_passed( string $context, bool $check_replay ): bool {
+        if ( ! array_key_exists( $context, self::$checkout_results ) ) {
+            self::$checkout_results[ $context ] = Turnstile_Validator::is_valid_submission( true, $context, $check_replay );
+        }
+        return self::$checkout_results[ $context ];
+    }
+
+    /**
+     * Add the Turnstile error as a WooCommerce error notice unless it is already queued.
+     */
+    private static function add_checkout_error_notice( string $message ): void {
+        if ( function_exists( 'wc_has_notice' ) && wc_has_notice( $message, 'error' ) ) {
+            return;
+        }
+        wc_add_notice( $message, 'error' );
+    }
+
+    /**
      * Classic checkout validation (runs for non-Blocks checkout).
      * Skip replay protection here to allow retries due to payment/shipping validation.
      * Mark token as used after successful order creation via woocommerce_thankyou hook.
+     *
+     * Hooked to woocommerce_checkout_process (no args) and
+     * woocommerce_after_checkout_validation ($data, $errors). The token is only verified
+     * once per request, but a failed result is re-asserted on every call – including when
+     * checkout validation is run again in the same request, or the notice queued by an
+     * earlier pass has been cleared – so the order stays blocked.
+     *
+     * @param array|null     $data   Posted checkout data (after_checkout_validation only).
+     * @param \WP_Error|null $errors Checkout validation errors (after_checkout_validation only).
      */
-    public static function validate_turnstile() {
-        static $validated = false; // ensure one validation pass per request
-        if ( $validated ) {
+    public static function validate_turnstile( $data = null, $errors = null ) {
+        if ( self::checkout_check_passed( 'woocommerce-checkout', false ) ) {
             return;
         }
-        $validated = true;
 
-        if ( ! Turnstile_Validator::is_valid_submission( true, 'woocommerce-checkout', false ) ) {
-            wc_add_notice( Turnstile_Validator::get_error_message('woocommerce'), 'error' );
+        $message = Turnstile_Validator::get_error_message( 'woocommerce' );
+
+        // WooCommerce converts $errors into notices after this hook, so only add it there
+        // when the same message is not already queued (avoids showing it twice).
+        if ( $errors instanceof \WP_Error ) {
+            if ( ! ( function_exists( 'wc_has_notice' ) && wc_has_notice( $message, 'error' ) )
+                && ! in_array( $message, $errors->get_error_messages( 'turnstile_error' ), true ) ) {
+                $errors->add( 'turnstile_error', $message );
+            }
+            return;
         }
+
+        self::add_checkout_error_notice( $message );
     }
 
     /**
@@ -216,14 +280,9 @@ class WooCommerce {
      * @param \WC_Order $order
      */
     public static function validate_pay_order( $order ) {
-        static $validated = false;
-        if ( $validated ) {
-            return;
-        }
-        $validated = true;
-
-        if ( ! Turnstile_Validator::is_valid_submission( true, 'woocommerce-pay-order' ) ) {
-            wc_add_notice( Turnstile_Validator::get_error_message( 'woocommerce' ), 'error' );
+        // Verified once per request; a failure is re-asserted if the hook fires again.
+        if ( ! self::checkout_check_passed( 'woocommerce-pay-order', true ) ) {
+            self::add_checkout_error_notice( Turnstile_Validator::get_error_message( 'woocommerce' ) );
         }
     }
 
@@ -273,6 +332,29 @@ class WooCommerce {
                 wc_add_notice( Turnstile_Validator::get_error_message( 'woocommerce' ), 'error' );
             }
         }
+    }
+
+    /**
+     * Validate WooCommerce's "set a new password" step via WordPress core's
+     * `validate_password_reset` action, which WC_Form_Handler::process_reset_password()
+     * fires. Scoped to WooCommerce's own reset form (it posts the `wc_reset_password`
+     * marker and `reset_key`), so wp-login.php's reset screen is left to the
+     * WordPress Core integration.
+     *
+     * @param \WP_Error        $errors
+     * @param \WP_User|mixed   $user
+     */
+    public static function validate_wc_reset_password_core_hook( $errors, $user ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- presence check only, scopes this handler to WooCommerce's form; nonces are verified by WC_Form_Handler and is_valid_submission().
+        if ( ! isset( $_POST['wc_reset_password'], $_POST['reset_key'] ) ) {
+            return;
+        }
+        static $validated = false;
+        if ( $validated ) {
+            return;
+        }
+        $validated = true;
+        self::validate_wc_reset_password( $errors, $user );
     }
 
     /**
@@ -452,8 +534,16 @@ class WooCommerce {
         if ( ! ( $request instanceof \WP_REST_Request ) || $request->get_method() !== 'POST' ) {
             return $response;
         }
-        $route = $request->get_route();
+        // WordPress matches REST routes case-insensitively, so /wc/store/v1/CHECKOUT still
+        // reaches the checkout endpoint – compare in lower case so it can't slip past.
+        $route = strtolower( (string) $request->get_route() );
         if ( strpos($route, '/wc/store') === false || strpos($route, 'checkout') === false ) {
+            return $response;
+        }
+
+        // The request already failed core's parameter validation and will not run, so
+        // don't spend the visitor's single-use token on it.
+        if ( is_wp_error( $response ) ) {
             return $response;
         }
 
@@ -471,6 +561,17 @@ class WooCommerce {
             return $response;
         }
 
+        // One token, one checkout. A Store API batch request runs every sub-request in
+        // this same PHP request (rest_request_before_callbacks fires for each), so a token
+        // that already authorized a checkout here must not authorize another one.
+        if ( $token !== '' && isset( self::$blocks_checkout_tokens[ $token ] ) ) {
+            return new \WP_Error(
+                'turnstile_failed',
+                Turnstile_Validator::get_error_message('woocommerce'),
+                [ 'status' => 403 ]
+            );
+        }
+
         // Otherwise, require a valid token (skip replay check here, mark after order creation).
         if ( ! $token || ! Turnstile_Validator::validate_token($token, 'woocommerce-blocks-checkout', false) ) {
             return new \WP_Error(
@@ -479,6 +580,8 @@ class WooCommerce {
                 [ 'status' => 403 ]
             );
         }
+
+        self::$blocks_checkout_tokens[ $token ] = true;
 
         return $response;
     }

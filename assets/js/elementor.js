@@ -67,7 +67,7 @@
     if (cfg.theme)      container.setAttribute('data-theme', String(cfg.theme));
     if (cfg.size)       container.setAttribute('data-size', String(cfg.size));
     if (cfg.appearance) container.setAttribute('data-appearance', String(cfg.appearance));
-    container.setAttribute('data-KitgenixCaptchaForCloudflareTurnstile-owner', 'elementor');
+    container.setAttribute('data-kitgenix-captcha-for-cloudflare-turnstile-owner', 'elementor');
 
     if (submitGroup && submitGroup.parentNode) {
       submitGroup.parentNode.insertBefore(container, submitGroup);

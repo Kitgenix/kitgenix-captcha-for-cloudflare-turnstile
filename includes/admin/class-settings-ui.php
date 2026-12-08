@@ -764,27 +764,25 @@ JS;
                 <div class="kitgenix-topbar-center">
                     <ul class="kitgenix-topbar-menu" role="tablist">
                         <li class="kitgenix-menu-item kitgenix-active"><a class="kitgenix-menu-link kitgenix-tab-trigger kitgenix-active" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=site-keys#kitgenix-tab-site-keys" data-kitgenix-tab="site-keys"><?php echo \esc_html__( 'Site Keys', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
-                        <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=display#kitgenix-tab-display" data-kitgenix-tab="display"><?php echo \esc_html__( 'Display', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
-                        <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=integrations#kitgenix-tab-integrations" data-kitgenix-tab="integrations"><?php echo \esc_html__( 'Integrations', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
+                        <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=integrations#kitgenix-tab-integrations" data-kitgenix-tab="integrations"><?php echo \esc_html__( 'Forms', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
+                        <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=display#kitgenix-tab-display" data-kitgenix-tab="display"><?php echo \esc_html__( 'Appearance', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
+                        <?php if ( class_exists( Feature_UI::class ) ) { Feature_UI::render_menu_items(); } ?>
                         <li class="kitgenix-menu-item kitgenix-has-dropdown">
-                            <button type="button" class="kitgenix-menu-link kitgenix-menu-toggle" aria-haspopup="true" aria-expanded="false"><?php echo \esc_html__( 'Advanced', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?><span class="kitgenix-menu-caret"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.99999 10.879L13.7125 7.1665L14.773 8.227L9.99999 13L5.22699 8.227L6.28749 7.1665L9.99999 10.879Z" fill="currentColor"></path></svg></span></button>
+                            <button type="button" class="kitgenix-menu-link kitgenix-menu-toggle" aria-haspopup="true" aria-expanded="false"><?php echo \esc_html__( 'Tools', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?><span class="kitgenix-menu-caret"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.99999 10.879L13.7125 7.1665L14.773 8.227L9.99999 13L5.22699 8.227L6.28749 7.1665L9.99999 10.879Z" fill="currentColor"></path></svg></span></button>
                             <div class="kitgenix-submenu">
-                                <a class="kitgenix-submenu-item kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=security#kitgenix-tab-security" data-kitgenix-tab="security">
-                                    <span class="kitgenix-submenu-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2.5 16.5 5.5v4c0 4-2.7 6.9-6.5 8-3.8-1.1-6.5-4-6.5-8v-4L10 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M7.5 10 9.3 11.8 12.5 8.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-                                    <span class="kitgenix-submenu-text"><span class="kitgenix-submenu-title"><?php echo \esc_html__( 'Security', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span><span class="kitgenix-submenu-desc"><?php echo \esc_html__( 'Rate limiting, IP handling and failure behaviour', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span></span>
-                                </a>
                                 <a class="kitgenix-submenu-item kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=advanced#kitgenix-tab-advanced" data-kitgenix-tab="advanced">
                                     <span class="kitgenix-submenu-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 10h3l1.5-4 2.5 8 2-6 1.5 2h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
                                     <span class="kitgenix-submenu-text"><span class="kitgenix-submenu-title"><?php echo \esc_html__( 'Advanced', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span><span class="kitgenix-submenu-desc"><?php echo \esc_html__( 'Script loading, caching and developer options', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span></span>
                                 </a>
                                 <a class="kitgenix-submenu-item kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=portability#kitgenix-tab-portability" data-kitgenix-tab="portability">
                                     <span class="kitgenix-submenu-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 13.5 3 10l3.5-3.5M13.5 6.5 17 10l-3.5 3.5M11.5 3.5 8.5 16.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-                                    <span class="kitgenix-submenu-text"><span class="kitgenix-submenu-title"><?php echo \esc_html__( 'Portability', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span><span class="kitgenix-submenu-desc"><?php echo \esc_html__( 'Import and export your settings between sites', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span></span>
+                                    <span class="kitgenix-submenu-text"><span class="kitgenix-submenu-title"><?php echo \esc_html__( 'Import & Export', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span><span class="kitgenix-submenu-desc"><?php echo \esc_html__( 'Import and export your settings between sites', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></span></span>
                                 </a>
+                                <?php if ( class_exists( Feature_UI::class ) ) { Feature_UI::render_advanced_menu_items(); } ?>
                             </div>
                         </li>
                         <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=log#kitgenix-tab-log" data-kitgenix-tab="log"><?php echo \esc_html__( 'Log', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
-                        <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=support#kitgenix-tab-support" data-kitgenix-tab="support"><?php echo \esc_html__( 'Support', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
+                        <li class="kitgenix-menu-item"><a class="kitgenix-menu-link kitgenix-tab-trigger" href="admin.php?page=kitgenix-captcha-for-cloudflare-turnstile&tab=support#kitgenix-tab-support" data-kitgenix-tab="support"><?php echo \esc_html__( 'Help', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></a></li>
                     </ul>
                 </div>
                 <div class="kitgenix-topbar-right" aria-label="Topbar actions">
@@ -1431,7 +1429,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_wordpress" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_wordpress]" value="1" <?php checked( ! empty( $settings['enable_wordpress'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_wordpress" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_wordpress]" value="1" <?php checked( ! empty( $settings['enable_wordpress'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1523,7 +1521,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_buddypress" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_buddypress]" value="1" <?php checked( ! empty( $settings['enable_buddypress'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_buddypress" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_buddypress]" value="1" <?php checked( ! empty( $settings['enable_buddypress'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1559,7 +1557,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_bbpress" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_bbpress]" value="1" <?php checked( ! empty( $settings['enable_bbpress'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_bbpress" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_bbpress]" value="1" <?php checked( ! empty( $settings['enable_bbpress'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1594,7 +1592,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_edd" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_edd]" value="1" <?php checked( ! empty( $settings['enable_edd'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_edd" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_edd]" value="1" <?php checked( ! empty( $settings['enable_edd'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1691,7 +1689,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_woocommerce" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_woocommerce]" value="1" <?php checked( ! empty( $settings['enable_woocommerce'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_woocommerce" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_woocommerce]" value="1" <?php checked( ! empty( $settings['enable_woocommerce'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1822,7 +1820,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_elementor" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_elementor]" value="1" <?php checked( ! empty( $settings['enable_elementor'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_elementor" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_elementor]" value="1" <?php checked( ! empty( $settings['enable_elementor'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1857,7 +1855,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_wpforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_wpforms]" value="1" <?php checked( ! empty( $settings['enable_wpforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_wpforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_wpforms]" value="1" <?php checked( ! empty( $settings['enable_wpforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1891,7 +1889,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_fluentforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_fluentforms]" value="1" <?php checked( ! empty( $settings['enable_fluentforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_fluentforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_fluentforms]" value="1" <?php checked( ! empty( $settings['enable_fluentforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1925,7 +1923,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_gravityforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_gravityforms]" value="1" <?php checked( ! empty( $settings['enable_gravityforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_gravityforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_gravityforms]" value="1" <?php checked( ! empty( $settings['enable_gravityforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1959,7 +1957,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_formidableforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_formidableforms]" value="1" <?php checked( ! empty( $settings['enable_formidableforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_formidableforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_formidableforms]" value="1" <?php checked( ! empty( $settings['enable_formidableforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -1993,7 +1991,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_cf7" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_cf7]" value="1" <?php checked( ! empty( $settings['enable_cf7'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_cf7" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_cf7]" value="1" <?php checked( ! empty( $settings['enable_cf7'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2027,7 +2025,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_forminator" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_forminator]" value="1" <?php checked( ! empty( $settings['enable_forminator'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_forminator" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_forminator]" value="1" <?php checked( ! empty( $settings['enable_forminator'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2061,7 +2059,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_jetpackforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_jetpackforms]" value="1" <?php checked( ! empty( $settings['enable_jetpackforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_jetpackforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_jetpackforms]" value="1" <?php checked( ! empty( $settings['enable_jetpackforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2095,7 +2093,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_kadenceforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_kadenceforms]" value="1" <?php checked( ! empty( $settings['enable_kadenceforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_kadenceforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_kadenceforms]" value="1" <?php checked( ! empty( $settings['enable_kadenceforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2130,7 +2128,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_jetformbuilder" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_jetformbuilder]" value="1" <?php checked( ! empty( $settings['enable_jetformbuilder'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_jetformbuilder" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_jetformbuilder]" value="1" <?php checked( ! empty( $settings['enable_jetformbuilder'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2164,7 +2162,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_ninjaforms" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_ninjaforms]" value="1" <?php checked( ! empty( $settings['enable_ninjaforms'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_ninjaforms" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_ninjaforms]" value="1" <?php checked( ! empty( $settings['enable_ninjaforms'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2198,7 +2196,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_mailpoet" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_mailpoet]" value="1" <?php checked( ! empty( $settings['enable_mailpoet'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_mailpoet" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_mailpoet]" value="1" <?php checked( ! empty( $settings['enable_mailpoet'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2227,7 +2225,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_ultimatemember" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_ultimatemember]" value="1" <?php checked( ! empty( $settings['enable_ultimatemember'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_ultimatemember" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_ultimatemember]" value="1" <?php checked( ! empty( $settings['enable_ultimatemember'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2257,7 +2255,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_memberpress" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_memberpress]" value="1" <?php checked( ! empty( $settings['enable_memberpress'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_memberpress" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_memberpress]" value="1" <?php checked( ! empty( $settings['enable_memberpress'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2286,7 +2284,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_paidmembershipspro" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_paidmembershipspro]" value="1" <?php checked( ! empty( $settings['enable_paidmembershipspro'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_paidmembershipspro" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_paidmembershipspro]" value="1" <?php checked( ! empty( $settings['enable_paidmembershipspro'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2315,7 +2313,7 @@ JS;
                             </div>
                             <div class="kitgenix-setting-row-control">
                                 <label class="kitgenix-toggle">
-                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_wpdiscuz" name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_wpdiscuz]" value="1" <?php checked( ! empty( $settings['enable_wpdiscuz'] ) ); ?> />
+                                    <input type="checkbox" class="kitgenix-toggle-input" id="enable_wpdiscuz" data-kitgenix-master-toggle name="kitgenix_captcha_for_cloudflare_turnstile_settings[enable_wpdiscuz]" value="1" <?php checked( ! empty( $settings['enable_wpdiscuz'] ) ); ?> />
                                     <span class="kitgenix-toggle-track"><span class="kitgenix-toggle-thumb"></span></span>
                                 </label>
                             </div>
@@ -2985,10 +2983,19 @@ JS;
                 </div>
 
                 <!-- Save (end of main settings form) -->
-                <div class="kitgenix-captcha-for-cloudflare-turnstile-save-row" id="section-save" data-section data-kitgenix-tab-hide-on="portability,support,log" aria-hidden="false">
+                <div class="kitgenix-captcha-for-cloudflare-turnstile-save-row" id="section-save" data-section data-kitgenix-tab-hide-on="portability,support,log,cloudflare,risk,spam,account,fleet" aria-hidden="false">
                     <?php submit_button( \__( 'Save Settings', 'kitgenix-captcha-for-cloudflare-turnstile' ), 'primary', 'submit', false ); ?>
                 </div>
             </form>
+
+            <?php
+            // 2.3.0 feature panels (Cloudflare, Adaptive Risk, Content Spam, Two-Factor &
+            // Passwords, Agency & Fleet). Each card is its own admin-post form, so they
+            // must sit outside the main options.php form above.
+            if ( class_exists( Feature_UI::class ) ) {
+                Feature_UI::render_panels();
+            }
+            ?>
 
             <div class="kitgenix-card" id="section-portability-export" data-section data-kitgenix-tab-panel="portability">
                     <div class="kitgenix-card-head">
@@ -3057,13 +3064,11 @@ JS;
                 </div>
             </div>
 
-            <!-- Unsaved changes floating bar (progressive enhancement via JS) -->
-            <div id="kitgenix-captcha-for-cloudflare-turnstile-unsaved-bar" class="kitgenix-captcha-for-cloudflare-turnstile-unsaved-bar" aria-hidden="true">
-                <strong><?php echo \esc_html__( 'Unsaved changes', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></strong>
-                <button type="button" id="kitgenix-captcha-for-cloudflare-turnstile-unsaved-save" class="button button-secondary"><?php echo \esc_html__( 'Save now', 'kitgenix-captcha-for-cloudflare-turnstile' ); ?></button>
+            <!-- Help, community and follow links: shown on the Help tab only. -->
+            <div class="kitgenix-help-links" data-kitgenix-tab-show-on="support" hidden="hidden">
+                <?php self::render_sidebar(); ?>
             </div>
             </div><!-- /.kitgenix-settings-content -->
-            <?php self::render_sidebar(); ?>
         </div><!-- /.kitgenix-settings-layout -->
         </div>
         <?php

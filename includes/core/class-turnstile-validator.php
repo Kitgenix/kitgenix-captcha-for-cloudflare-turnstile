@@ -237,6 +237,17 @@ class Turnstile_Validator {
      * Successful checks are never rate-limited.
      */
     private static function record_outcome(string $integration, bool $ok, array $codes = [], string $token = ''): void {
+        /**
+         * Fires for every verification outcome, before flood-guard sampling, so
+         * listeners (the adaptive risk engine's feedback loop, sister plugins)
+         * see every failure even when it isn't persisted to the log.
+         *
+         * @param string   $integration Normalized integration key.
+         * @param bool     $ok          Whether the submission was accepted.
+         * @param string[] $codes       Error / notice codes.
+         */
+        do_action('kitgenix_turnstile_verification_outcome', self::normalize_integration($integration), $ok, $codes);
+
         if ( ! $ok ) {
             $bucket = in_array('honeypot_tripped', $codes, true) ? 'honeypot:' . $integration : 'fail:' . $integration;
             $cap    = in_array('honeypot_tripped', $codes, true)
@@ -840,6 +851,77 @@ class Turnstile_Validator {
         return $value !== '';
     }
 
+    /** @var string[] Non-blocking codes added by the post-verification gates (log-only spam hits). */
+    private static $gate_notice_codes = [];
+
+    /**
+     * Adaptive-risk gate that runs before the token is checked.
+     *
+     * @return bool|null null to continue normal verification; otherwise the value
+     *                   is_valid_submission()/validate_token() should return.
+     */
+    private static function run_pre_gate(string $integration): ?bool {
+        self::$gate_notice_codes = [];
+        if ( ! class_exists(Risk_Engine::class) ) {
+            return null;
+        }
+        $gate = Risk_Engine::gate_before($integration);
+        if ( 'allow' === $gate['action'] ) {
+            self::record_outcome($integration, true, ['risk_trusted_skip']);
+            return true;
+        }
+        if ( 'block' === $gate['action'] ) {
+            self::$last_error_codes = [ (string) $gate['code'] ];
+            self::$last_error_msg   = (string) ($gate['message'] ?? '');
+            self::log_dev('risk_blocked', ['score' => $gate['score'] ?? null]);
+            self::record_outcome($integration, false, self::$last_error_codes);
+            return self::dev_mode_enabled($integration);
+        }
+        return null;
+    }
+
+    /**
+     * Step-up enforcement + content-spam layer, after Cloudflare accepted the token.
+     *
+     * @return bool|null null to continue; otherwise the caller's return value.
+     */
+    private static function run_post_gates(string $integration, string $token): ?bool {
+        if ( class_exists(Risk_Engine::class) ) {
+            $gate = Risk_Engine::gate_after($integration);
+            if ( 'block' === $gate['action'] ) {
+                self::$last_error_codes = [ (string) $gate['code'] ];
+                self::$last_error_msg   = (string) ($gate['message'] ?? '');
+                self::record_outcome($integration, false, self::$last_error_codes, $token);
+                return self::dev_mode_enabled($integration);
+            }
+        }
+        if ( class_exists(Spam_Guard::class) ) {
+            $gate = Spam_Guard::gate_after($integration);
+            if ( 'block' === $gate['action'] ) {
+                self::$last_error_codes = $gate['codes'];
+                self::$last_error_msg   = (string) ($gate['message'] ?? '');
+                self::log_dev('spam_blocked', ['codes' => $gate['codes']]);
+                self::record_outcome($integration, false, self::$last_error_codes, $token);
+                return self::dev_mode_enabled($integration);
+            }
+            if ( 'log' === $gate['action'] ) {
+                self::$gate_notice_codes = array_merge(self::$gate_notice_codes, $gate['codes']);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Write an entry to the recent event log only (no metrics, no performance
+     * aggregates). For outcomes decided outside a Turnstile verification, such as
+     * comment spam scoring.
+     *
+     * @param string[] $codes
+     */
+    public static function log_event(string $integration, bool $ok, array $codes = []): void {
+        self::record_recent_event($integration, $ok, $codes);
+    }
+
     /* =========================
      * Public API
      * ========================= */
@@ -887,7 +969,7 @@ class Turnstile_Validator {
             $nonce = isset($_POST['kitgenix_captcha_for_cloudflare_turnstile_nonce'])
                 ? sanitize_text_field( wp_unslash( $_POST['kitgenix_captcha_for_cloudflare_turnstile_nonce'] ) )
                 : '';
-            $nonce_ok = '' !== $nonce && wp_verify_nonce( $nonce, 'kitgenix_captcha_for_cloudflare_turnstile_action' );
+            $nonce_ok = '' !== $nonce && self::verify_form_nonce( $nonce );
 
             if ( ! $nonce_ok ) {
                 if ( ! $nonce_soft ) {
@@ -902,6 +984,13 @@ class Turnstile_Validator {
                 // and fall through to let the Turnstile token stand on its own.
                 self::log_dev('nonce_invalid_soft_bypass', ['integration' => $integration]);
             }
+        }
+
+        // Adaptive risk (roadmap §3): block very high risk outright, or let a trusted
+        // returning visitor through on a non-sensitive form without a token.
+        $pre_gate = self::run_pre_gate($integration);
+        if ( null !== $pre_gate ) {
+            return $pre_gate;
         }
 
         // Token - get directly from POST since nonce was already verified above
@@ -942,6 +1031,13 @@ class Turnstile_Validator {
             return self::dev_mode_enabled($integration);
         }
 
+        // Step-up enforcement and the content-spam layer (roadmap §3/§4) run only
+        // once Cloudflare has accepted the token.
+        $post_gate = self::run_post_gates($integration, $response);
+        if ( null !== $post_gate ) {
+            return $post_gate;
+        }
+
         // Only mark token as used if we're checking replay protection
         // For checkout (check_replay=false), token will be marked after successful order creation
         if ( $check_replay ) {
@@ -949,6 +1045,7 @@ class Turnstile_Validator {
         }
 
         $notice_codes = $nonce_soft && ! $nonce_ok ? array_merge(self::$last_notice_codes, ['nonce_invalid_soft_bypass']) : self::$last_notice_codes;
+        $notice_codes = array_merge($notice_codes, self::$gate_notice_codes);
         self::record_outcome($integration, true, $notice_codes, $response);
         return true;
     }
@@ -984,6 +1081,11 @@ class Turnstile_Validator {
             return self::dev_mode_enabled($integration);
         }
 
+        $pre_gate = self::run_pre_gate($integration);
+        if ( null !== $pre_gate ) {
+            return $pre_gate;
+        }
+
         $token = sanitize_text_field( (string) $token );
         if ($token === '') {
             self::$last_error_codes = ['missing-input-response'];
@@ -1010,12 +1112,17 @@ class Turnstile_Validator {
             return self::dev_mode_enabled($integration);
         }
 
+        $post_gate = self::run_post_gates($integration, $token);
+        if ( null !== $post_gate ) {
+            return $post_gate;
+        }
+
         // Only mark token as used if we're checking replay protection
         if ( $check_replay ) {
             self::mark_used( $token );
         }
 
-        self::record_outcome($integration, true, self::$last_notice_codes, $token);
+        self::record_outcome($integration, true, array_merge(self::$last_notice_codes, self::$gate_notice_codes), $token);
         return true;
     }
 
@@ -1707,6 +1814,20 @@ class Turnstile_Validator {
                     'note'     => __( 'Passed Cloudflare verification, but the action or hostname Cloudflare echoed back did not match what this form should have sent. Currently logged only (not blocked) – see "Harden verification" in the roadmap.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
                 ];
             }
+            if ( in_array( 'risk_trusted_skip', $codes, true ) ) {
+                return [
+                    'category' => 'risk-trusted-skip',
+                    'note'     => __( 'Adaptive risk: a trusted returning visitor with a low risk score was let through without a challenge.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+                ];
+            }
+            foreach ( $codes as $code ) {
+                if ( strpos( (string) $code, 'spam_' ) === 0 ) {
+                    return [
+                        'category' => 'spam-logged',
+                        'note'     => __( 'Passed Turnstile, but the content-spam layer flagged it. Content Spam is in "Log only" mode, so it was accepted.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+                    ];
+                }
+            }
             if ( in_array( 'nonce_invalid_soft_bypass', $codes, true ) ) {
                 return [
                     'category' => 'nonce-soft-bypass',
@@ -1770,6 +1891,42 @@ class Turnstile_Validator {
             'missing-input-response' => [
                 'category' => 'widget-not-loaded',
                 'note'     => __( 'Cloudflare received no response token. Widget may not have rendered before submit, or JS was disabled/blocked.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+
+            // Adaptive risk engine (roadmap §3)
+            'risk_blocked' => [
+                'category' => 'risk-blocked',
+                'note'     => __( 'Adaptive risk: the visitor\'s risk score was above the hard-block threshold, so the submission was rejected before Turnstile was checked.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+            'risk_stepup_required' => [
+                'category' => 'risk-step-up',
+                'note'     => __( 'Adaptive risk: this visitor needed the step-up challenge, but the token came from the normal widget.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+
+            // Content-spam layer (roadmap §4)
+            'spam_blocklist_ip' => [
+                'category' => 'spam-blocked',
+                'note'     => __( 'Content spam: the visitor\'s IP address is on the spam blocklist.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+            'spam_blocklist_email' => [
+                'category' => 'spam-blocked',
+                'note'     => __( 'Content spam: the email address or its domain is on the spam blocklist.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+            'spam_disposable_email' => [
+                'category' => 'spam-blocked',
+                'note'     => __( 'Content spam: the submission used a disposable (throwaway) email address.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+            'spam_too_many_links' => [
+                'category' => 'spam-blocked',
+                'note'     => __( 'Content spam: the submission contained more links than allowed.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+            'spam_keyword' => [
+                'category' => 'spam-blocked',
+                'note'     => __( 'Content spam: the submission matched one of your spam keyword rules.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
+            ],
+            'spam_velocity' => [
+                'category' => 'spam-blocked',
+                'note'     => __( 'Content spam: too many submissions from this visitor in a short time.', 'kitgenix-captcha-for-cloudflare-turnstile' ),
             ],
 
             // Genuine security blocks
@@ -1855,6 +2012,46 @@ class Turnstile_Validator {
     /**
      * Pull token from POST or a custom header (helps fetch/Blocks flows).
      */
+    /**
+     * Verify the plugin's form nonce.
+     *
+     * Some form plugins send their submissions to the REST API without WordPress's
+     * X-WP-Nonce header (Contact Form 7 deliberately strips it). WordPress then runs the
+     * request as a logged-out visitor, even though the browser sent the login cookie, so
+     * a nonce printed for a logged-in visitor never matches and every logged-in
+     * submission fails with "Security check failed". In that case the nonce is checked
+     * against the user in the valid login cookie, which is the user it was made for. The
+     * request itself stays logged out: this only changes which user the nonce is checked
+     * against, through core's nonce_user_logged_out filter.
+     */
+    private static function verify_form_nonce( string $nonce ): bool {
+        $action = 'kitgenix_captcha_for_cloudflare_turnstile_action';
+        if ( wp_verify_nonce( $nonce, $action ) ) {
+            return true;
+        }
+
+        $is_rest = function_exists( 'wp_is_serving_rest_request' )
+            ? wp_is_serving_rest_request()
+            : ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+        if ( ! $is_rest || is_user_logged_in() || ! function_exists( 'wp_validate_auth_cookie' ) ) {
+            return false;
+        }
+
+        $cookie_user = (int) wp_validate_auth_cookie( '', 'logged_in' );
+        if ( $cookie_user <= 0 ) {
+            return false;
+        }
+
+        $as_cookie_user = static function ( $uid, $nonce_action ) use ( $cookie_user, $action ) {
+            return $nonce_action === $action ? $cookie_user : $uid;
+        };
+        add_filter( 'nonce_user_logged_out', $as_cookie_user, 10, 2 );
+        $valid = wp_verify_nonce( $nonce, $action );
+        remove_filter( 'nonce_user_logged_out', $as_cookie_user, 10 );
+
+        return (bool) $valid;
+    }
+
     private static function get_token_from_request(): string {
         // Prefer an explicit header token (used by fetch/Blocks flows).
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- header token is allowed for fetch/Blocks flows; nonce verification occurs in caller when required.
@@ -1876,7 +2073,7 @@ class Turnstile_Validator {
                     self::$last_error_msg     = __('Security check failed. Please refresh and try again.', 'kitgenix-captcha-for-cloudflare-turnstile');
                     return '';
                 }
-                if ( ! wp_verify_nonce( $nonce, 'kitgenix_captcha_for_cloudflare_turnstile_action' ) ) {
+                if ( ! self::verify_form_nonce( $nonce ) ) {
                     self::$last_error_codes[] = 'nonce_invalid';
                     self::$last_error_msg     = __('Security check failed. Please refresh and try again.', 'kitgenix-captcha-for-cloudflare-turnstile');
                     return '';
@@ -1905,6 +2102,15 @@ class Turnstile_Validator {
 
         $settings = get_option('kitgenix_captcha_for_cloudflare_turnstile_settings', []);
         $secret   = $settings['secret_key'] ?? '';
+
+        /**
+         * Filter the secret used for this verification (the risk engine swaps in
+         * the step-up widget's secret when the browser rendered the step-up key).
+         *
+         * @param string $secret
+         * @param string $integration
+         */
+        $secret = (string) apply_filters('kitgenix_turnstile_verify_secret', (string) $secret, $integration);
 
         if ($secret === '') {
             self::$last_error_codes = ['missing-input-secret'];
@@ -1935,7 +2141,7 @@ class Turnstile_Validator {
         $args = [
             'timeout'   => (int) apply_filters('kitgenix_turnstile_siteverify_timeout', 10),
             'headers'   => [
-                'User-Agent' => 'kitgenix-captcha-for-cloudflare-turnstile/' . ( defined( 'KitgenixCaptchaForCloudflareTurnstile_Version' ) ? (string) constant( 'KitgenixCaptchaForCloudflareTurnstile_Version' ) : '2.2.0' ),
+                'User-Agent' => 'kitgenix-captcha-for-cloudflare-turnstile/' . ( defined( 'KitgenixCaptchaForCloudflareTurnstile_Version' ) ? (string) constant( 'KitgenixCaptchaForCloudflareTurnstile_Version' ) : '2.3.0' ),
                 'Accept'     => 'application/json',
             ],
             'body'      => $body,
@@ -2096,6 +2302,8 @@ class Turnstile_Validator {
             'nonce_invalid'           => __('Security check failed. Please try again.', 'kitgenix-captcha-for-cloudflare-turnstile'),
             'token_missing'           => __('Please complete the Turnstile challenge.', 'kitgenix-captcha-for-cloudflare-turnstile'),
             'replay_detected'         => __('Verification expired. Please try again.', 'kitgenix-captcha-for-cloudflare-turnstile'),
+            'risk_blocked'            => __('Your request was blocked because it looks automated. Please try again later.', 'kitgenix-captcha-for-cloudflare-turnstile'),
+            'risk_stepup_required'    => __('Additional verification is required. Please complete the challenge again.', 'kitgenix-captcha-for-cloudflare-turnstile'),
         ];
 
         // First known code wins

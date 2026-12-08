@@ -352,37 +352,7 @@
       $form.get(0).submit();
     });
 
-    /* ------------------------------------------------------------------
-       Unsaved changes bar
-    ------------------------------------------------------------------ */
-    const $form = $('#kitgenix-settings-content form[action="options.php"]').first();
-    const $unsaved = $('#kitgenix-captcha-for-cloudflare-turnstile-unsaved-bar');
-    const initialSerialized = $form.length ? $form.serialize() : '';
-    function checkUnsaved(){
-      if(!$form.length) return;
-      const current = $form.serialize();
-      const changed = current !== initialSerialized;
-      $('body').toggleClass('kitgenix-captcha-for-cloudflare-turnstile-unsaved', changed);
-      if($unsaved.length){ $unsaved.attr('aria-hidden', changed ? 'false':'true').toggle(changed); }
-    }
-    $form.on('input change', 'input, select, textarea', function(){ checkUnsaved(); });
-    $('#kitgenix-captcha-for-cloudflare-turnstile-unsaved-save').on('click', function(){
-      try {
-        if (!$form.length) return;
-        const formEl = $form.get(0);
-        // Prefer requestSubmit (runs native validation and submit handlers), fall back to submit.
-        if (formEl && typeof formEl.requestSubmit === 'function') {
-          formEl.requestSubmit();
-        } else if (formEl && typeof formEl.submit === 'function') {
-          formEl.submit();
-        } else {
-          // Last resort: click the first submit control.
-          const $submit = $form.find('button[type=submit], input[type=submit]').first();
-          if ($submit.length) $submit.trigger('click');
-        }
-      } catch(_e) {}
-    });
-    checkUnsaved();
+    // Unsaved changes + save bar are handled by the shared kitgenix-admin-tabs.js.
 
     /* ------------------------------------------------------------------
        Copy shortcode button

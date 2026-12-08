@@ -274,12 +274,15 @@ class Script_Handler {
             [],
             $css_ver
         );
+        // Deferred: init() waits for Turnstile and the DOM itself. WordPress
+        // loads it normally instead on pages where an integration attaches
+        // an inline script after it.
         \wp_register_script(
             'kitgenix-captcha-for-cloudflare-turnstile-public',
             $base_url . 'js/public.js',
             [ 'jquery' ],
             $js_ver,
-            true
+            \version_compare( \get_bloginfo( 'version' ), '6.3', '>=' ) ? [ 'in_footer' => true, 'strategy' => 'defer' ] : true
         );
 
         // Register script translations for JS strings (if available)
@@ -329,6 +332,15 @@ class Script_Handler {
                 'appearance'  => self::get_effective_appearance(),
                 'language'    => self::get_effective_language_override( 'woocommerce_blocks' ),
             ],
+            // Adaptive risk engine (roadmap §3). The page may be served from a full-page
+            // cache, so the browser asks an uncached REST route which challenge mode to
+            // render instead of the decision being baked into the HTML.
+            'risk'           => ( class_exists( Risk_Engine::class ) && Risk_Engine::enabled() ) ? [
+                'endpoint'      => \esc_url_raw( \rest_url( 'kitgenix-turnstile/v1/risk' ) ),
+                'rt_field'      => Risk_Engine::RT_FIELD,
+                'variant_field' => Risk_Engine::VARIANT_FIELD,
+                'timeout_ms'    => (int) \apply_filters( 'kitgenix_turnstile_risk_timeout_ms', 2000 ),
+            ] : null,
         ];
         \wp_add_inline_script(
             'kitgenix-captcha-for-cloudflare-turnstile-public',
@@ -352,6 +364,7 @@ class Script_Handler {
                 }
                 var _fetch=window.fetch;
                 window.fetch=function(input, init){
+                    var isCheckoutPost = false;
                     try{
                         var url = (typeof input==='string') ? input : (input && input.url) || '';
                         if(url && url.indexOf('/wc/store/')!==-1 && /(checkout|cart)/.test(url)){
@@ -366,12 +379,20 @@ class Script_Handler {
                                 }catch(e){}
                             }
                             if(h && init){ init.headers = h; }
+                            var m = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+                            isCheckoutPost = (m === 'POST' && /\/checkout/i.test(url));
                         }
                     }catch(e){}
-                    return _fetch(input, init);
+                    var p = _fetch(input, init);
+                    if(isCheckoutPost){
+                        /* The token was spent on this attempt: get a fresh one so a retry (e.g. after a declined card) isn't rejected. */
+                        var fresh = function(){ try{ var K = window.KitgenixCaptchaForCloudflareTurnstile; if(K && typeof K.resetWooBlocksWidgets==='function'){ K.resetWooBlocksWidgets(); } }catch(e){} };
+                        p.then(fresh, fresh);
+                    }
+                    return p;
                 };
             }catch(e){}})();",
-            'after'
+            'before' // Looks the module up at request time, so it can run before public.js (which stays deferrable).
         );
 
         \wp_enqueue_style(  'kitgenix-captcha-for-cloudflare-turnstile-public' );

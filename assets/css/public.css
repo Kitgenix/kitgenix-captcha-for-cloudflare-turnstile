@@ -374,3 +374,13 @@ form .cf-turnstile:last-child { margin-bottom: 24px; }
   margin: 0 !important;
   padding: 0 !important;
 }
+
+/* Adaptive risk (2.3.0): a trusted returning visitor on a non-sensitive form
+   gets no widget at all – collapse the placeholder so no gap is left behind. */
+.cf-turnstile.kitgenix-ts-risk-skip {
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}

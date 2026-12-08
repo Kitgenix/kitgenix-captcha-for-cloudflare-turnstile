@@ -90,8 +90,8 @@ class Enumeration_Guard {
             return;
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of a GET query var, not a form action.
-        $author = wp_unslash( $_GET['author'] );
-        if ( ! is_string( $author ) || ! ctype_digit( $author ) ) {
+        $author = is_string( $_GET['author'] ) ? sanitize_text_field( wp_unslash( $_GET['author'] ) ) : '';
+        if ( '' === $author || ! ctype_digit( $author ) ) {
             return;
         }
 

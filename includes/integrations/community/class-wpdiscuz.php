@@ -18,6 +18,12 @@ final class WpDiscuz {
         }
 
         \add_action( 'wpdiscuz_submit_button_before', [ __CLASS__, 'render_widget' ], 10, 3 );
+
+        // wpDiscuz posts comments to admin-ajax (action wpdAddComment) and fires
+        // `wpdiscuz_before_wp_new_comment` just before it inserts the comment
+        // (wpDiscuz 7.x). `wpdiscuz_before_comment_post` is kept for older
+        // releases; validate_submission() only runs once per request either way.
+        \add_action( 'wpdiscuz_before_wp_new_comment', [ __CLASS__, 'validate_submission' ], 10 );
         \add_action( 'wpdiscuz_before_comment_post', [ __CLASS__, 'validate_submission' ], 10 );
     }
 
@@ -44,12 +50,27 @@ final class WpDiscuz {
     }
 
     public static function validate_submission(): void {
+        static $validated = false;
+        if ( $validated ) {
+            return;
+        }
+        $validated = true;
+
         if ( self::request_method() !== 'POST' || Whitelist::is_whitelisted() ) {
             return;
         }
 
         if ( Turnstile_Validator::is_valid_submission( true, 'wpdiscuz' ) ) {
             return;
+        }
+
+        // wpDiscuz submits over AJAX and shows `data.error` from a JSON error
+        // response in its own comment-form message area.
+        if ( \function_exists( 'wp_doing_ajax' ) && \wp_doing_ajax() ) {
+            \wp_send_json_error( [
+                'errorCode' => 'kitgenix_turnstile_failed',
+                'error'     => Turnstile_Validator::get_error_message( 'wpdiscuz' ),
+            ] );
         }
 
         \wp_die(

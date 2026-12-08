@@ -69,6 +69,15 @@ final class Ultimate_Member {
             return;
         }
 
+        // Ultimate Member only prints errors next to the form field they belong to, and
+        // the Turnstile error has no field of its own, so show it here, above the widget,
+        // when the form is redrawn after a failed check.
+        if ( function_exists( 'UM' ) && is_object( \UM() ) && method_exists( \UM()->form(), 'has_error' ) && \UM()->form()->has_error( 'turnstile_failed' ) ) {
+            echo '<div class="um-field-error kitgenix-captcha-for-cloudflare-turnstile-um-error" role="alert"><span class="um-field-arrow"><i class="um-faicon-caret-up"></i></span>'
+                . \esc_html( Turnstile_Validator::get_error_message( 'ultimate_member' ) )
+                . '</div>';
+        }
+
         \wp_nonce_field(
             'kitgenix_captcha_for_cloudflare_turnstile_action',
             'kitgenix_captcha_for_cloudflare_turnstile_nonce'

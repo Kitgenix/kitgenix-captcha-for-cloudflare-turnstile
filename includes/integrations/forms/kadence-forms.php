@@ -47,7 +47,11 @@ class KadenceForms {
             // its submit-button markup, so the widget is injected via a small footer script
             // (mirroring the same safe fallback pattern used by other page-builder-style
             // integrations in this plugin) rather than guessing at a PHP render filter.
-            add_action( 'wp_footer', [ __CLASS__, 'enqueue_fallback_injector' ], 20 );
+            // Priority 5: the script is enqueued from here, so this must run before
+            // WordPress prints footer scripts (wp_print_footer_scripts, wp_footer priority
+            // 20). At priority 20 it ran after that point and the injector was never output,
+            // so the form never got a widget and every submission was rejected.
+            add_action( 'wp_footer', [ __CLASS__, 'enqueue_fallback_injector' ], 5 );
         }
 
         // Validate submission server-side, before Kadence runs the form's actions

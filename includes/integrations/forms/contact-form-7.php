@@ -16,6 +16,14 @@ use function wp_nonce_field;
 
 class ContactForm7 {
 
+    /**
+     * Name the Turnstile error is reported under. CF7 only records an error against
+     * a valid form-tag name (WPCF7_Validation::invalidate() silently ignores anything
+     * else), so this must match CF7's name rules: a letter, then letters, digits,
+     * "-", "_", ":" or ".".
+     */
+    const ERROR_FIELD = 'kitgenix-turnstile';
+
     public static function init() {
         if ( ! defined('WPCF7_VERSION') || Whitelist::is_whitelisted() ) {
             return;
@@ -110,10 +118,14 @@ class ContactForm7 {
         // Zero-JS honeypot trap (empty markup when the setting is off)
         echo \KitgenixCaptchaForCloudflareTurnstile\Core\Script_Handler::render_honeypot_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped markup from Script_Handler.
 
-        // Container only; global renderer loads/handles the Turnstile widget.
+        // Container only; global renderer loads/handles the Turnstile widget. Wrapped the
+        // way CF7 wraps its own fields so CF7's script shows the Turnstile error right
+        // under the widget (see validate_turnstile()).
+        echo '<span class="wpcf7-form-control-wrap kitgenix-captcha-for-cloudflare-turnstile-cf7-wrap" data-name="' . esc_attr( self::ERROR_FIELD ) . '" style="display:block">';
         echo '<div class="cf-turnstile"'
            . \KitgenixCaptchaForCloudflareTurnstile\Core\Script_Handler::get_widget_data_attributes( 'cf7', $site_key ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped markup from Script_Handler.
            . ' data-kitgenix-captcha-for-cloudflare-turnstile-owner="cf7"></div>';
+        echo '</span>';
 
         $injection = ob_get_clean();
 
@@ -160,8 +172,16 @@ class ContactForm7 {
         // handler still accepted would be a fail-open bypass. Validate unconditionally
         // whenever CF7 invokes this filter.
         if ( ! Turnstile_Validator::is_valid_submission( true, 'cf7' ) ) {
-            // Use a generic form-level error (no specific tag).
-            $result->invalidate( 'form', Turnstile_Validator::get_error_message('cf7') );
+            // Report the error against a synthetic hidden tag. A plain string context
+            // such as 'form' is looked up among the form's own tags and, when no tag
+            // has that name, WPCF7_Validation::invalidate() returns without recording
+            // anything – which let every submission through.
+            $result->invalidate(
+                [ 'type' => 'hidden', 'basetype' => 'hidden', 'name' => self::ERROR_FIELD ],
+                // CF7's script inserts messages as plain text, so pass readable text
+                // rather than the HTML-escaped string (an apostrophe would show as &#039;).
+                wp_specialchars_decode( Turnstile_Validator::get_error_message( 'cf7' ), ENT_QUOTES )
+            );
         }
 
         return $result;

@@ -91,14 +91,57 @@
     }
   }
 
+  var FOCUSABLE_SELECTOR = 'input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+
   function getFocusable(container) {
     if (!container) return null;
     try {
-      return container.querySelector(
-        'input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-      );
+      return container.querySelector(FOCUSABLE_SELECTOR);
     } catch (_e) {
       return null;
+    }
+  }
+
+  function getFocusableList(container) {
+    if (!container) return [];
+    try {
+      return toArray(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(function (el) {
+        // offsetParent is null for display:none elements (and, incidentally, for
+        // fixed-position ones – not a concern for anything inside a modal dialog).
+        return el.offsetParent !== null;
+      });
+    } catch (_e) {
+      return [];
+    }
+  }
+
+  /**
+   * Keep keyboard focus inside the top-most open modal's dialog while Tab/Shift+Tab
+   * is pressed, so aria-modal="true" (set in markup) actually holds true for assistive
+   * tech and keyboard users instead of leaking focus into the page behind the modal.
+   */
+  function trapModalTab(e) {
+    if (!openModalStack.length) return;
+
+    var modal = openModalStack[openModalStack.length - 1];
+    var dialog = modal.querySelector('.kitgenix-modal-dialog') || modal;
+    var focusable = getFocusableList(dialog);
+    if (!focusable.length) return;
+
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    var active = document.activeElement;
+
+    if (e.shiftKey) {
+      if (active === first || !dialog.contains(active)) {
+        e.preventDefault();
+        try { last.focus(); } catch (_e) {}
+      }
+    } else {
+      if (active === last || !dialog.contains(active)) {
+        e.preventDefault();
+        try { first.focus(); } catch (_e) {}
+      }
     }
   }
 
@@ -578,6 +621,11 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.key === 'Esc') {
           closeTopModal();
+          return;
+        }
+
+        if (e.key === 'Tab') {
+          trapModalTab(e);
         }
       });
     } catch (_e2) {}

@@ -40,6 +40,138 @@
     // Remember the most recently set token so other scripts (e.g., Woo Blocks bridge)
     // can access it without DOM lookups.
     _lastToken: '',
+
+    // Adaptive risk (roadmap §3): the challenge mode the server picked for this
+    // visitor ({ mode: skip|invisible|managed|stepup, rt, sitekey, variant }).
+    risk: null,
+    _riskState: 'idle',
+    _riskStarted: 0,
+
+    _loadRisk() {
+      const cfg = this.config.risk;
+      if (!cfg || !cfg.endpoint || !window.fetch || this._riskState !== 'idle') {
+        if (this._riskState === 'idle') this._riskState = 'done';
+        return;
+      }
+      this._riskState = 'pending';
+      this._riskStarted = Date.now();
+      let controller = null;
+      try { controller = new AbortController(); } catch (e) { controller = null; }
+      const timer = setTimeout(() => { try { if (controller) controller.abort(); } catch (e) {} }, parseInt(cfg.timeout_ms || 2000, 10));
+      fetch(cfg.endpoint, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: controller ? controller.signal : undefined })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && typeof data.mode === 'string') {
+            this.risk = data;
+            this._applyRiskToDom(document);
+          }
+        })
+        .catch(() => {})
+        .then(() => { clearTimeout(timer); this._riskState = 'done'; });
+    },
+
+    // Account-security forms are never skipped (the server refuses to skip them too).
+    _isCriticalContainer(node) {
+      try {
+        const action = (node.getAttribute('data-action') || '').toLowerCase();
+        if (['memberpress', 'paidmembershipspro', 'ultimatemember', 'buddypress'].indexOf(action) !== -1) return true;
+        const form = node.closest ? node.closest('form') : null;
+        if (!form) return true; // can't carry our hidden fields – keep the normal widget
+        if (form.querySelector('input[type=password]')) return true;
+        const sig = [form.id || '', form.className || '', form.getAttribute('action') || '', form.getAttribute('name') || ''].join(' ');
+        return /login|log-in|signin|register|registration|signup|sign-up|lost|reset|password|account/i.test(sig);
+      } catch (e) { return true; }
+    },
+
+    _isOurContainer(node, sitekey) {
+      const ours = this.config.site_key || '';
+      const key = sitekey || (node && node.getAttribute ? node.getAttribute('data-sitekey') : '') || '';
+      return !ours || key === ours || (this.risk && this.risk.sitekey && key === this.risk.sitekey);
+    },
+
+    // Add the signed render stamp (time-to-submit) and step-up variant to the form.
+    _decorateRiskForm(node, variant) {
+      const r = this.risk;
+      const cfg = this.config.risk || {};
+      if (!r || !node || !node.closest) return;
+      const form = node.closest('form');
+      if (!form) return;
+      const put = (name, value) => {
+        if (!name) return;
+        let input = form.querySelector('input[name="' + name + '"]');
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          form.appendChild(input);
+        }
+        input.value = value || '';
+      };
+      if (r.rt) put(cfg.rt_field, r.rt);
+      put(cfg.variant_field, variant || '');
+    },
+
+    _isRiskSkipped(el) {
+      return !!(el && el.getAttribute && el.getAttribute('data-kitgenix-risk') === 'skip');
+    },
+
+    // Rewrite data-* attributes before any render path reads them, so every
+    // integration-specific renderer picks up the risk decision.
+    _applyRiskToDom(scope) {
+      const r = this.risk;
+      if (!r) return;
+      try {
+        (scope || document).querySelectorAll('.cf-turnstile').forEach((el) => {
+          if (!this._isOurContainer(el) || el.getAttribute('data-kitgenix-risk-applied') === '1') return;
+          el.setAttribute('data-kitgenix-risk-applied', '1');
+          const canCarry = !!(el.closest && el.closest('form'));
+          if (r.mode === 'invisible') {
+            el.setAttribute('data-appearance', 'interaction-only');
+          } else if (r.mode === 'stepup') {
+            el.setAttribute('data-appearance', 'always');
+            if (r.sitekey && canCarry) el.setAttribute('data-sitekey', r.sitekey);
+          }
+          this._decorateRiskForm(el, (r.mode === 'stepup' && r.sitekey && canCarry) ? r.variant : '');
+        });
+      } catch (e) { /* ignore */ }
+    },
+
+    // Safety net for render paths that build params themselves: wrap
+    // turnstile.render() once so the risk decision applies to our widgets only.
+    _patchTurnstile() {
+      if (typeof turnstile === 'undefined' || !turnstile || turnstile.__kitgenixRiskPatched || !this.config.risk) return;
+      const original = turnstile.render.bind(turnstile);
+      const self = this;
+      turnstile.render = function (target, params) {
+        try {
+          const node = typeof target === 'string' ? document.querySelector(target) : target;
+          const r = self.risk;
+          if (r && node && params && self._isOurContainer(node, params.sitekey)) {
+            const canCarry = !!(node.closest && node.closest('form'));
+            if (r.mode === 'skip' && !self._isCriticalContainer(node)) {
+              node.setAttribute('data-kitgenix-risk', 'skip');
+              node.classList.add('kitgenix-ts-risk-skip');
+              const marker = document.createElement('span');
+              marker.className = 'kitgenix-ts-risk-skip-marker';
+              marker.hidden = true;
+              node.appendChild(marker);
+              self._decorateRiskForm(node, '');
+              self.enableSubmit(node);
+              return undefined;
+            }
+            params = Object.assign({}, params);
+            if (r.mode === 'invisible') params.appearance = 'interaction-only';
+            if (r.mode === 'stepup') {
+              params.appearance = 'always';
+              if (r.sitekey && canCarry) params.sitekey = r.sitekey;
+            }
+            self._decorateRiskForm(node, (r.mode === 'stepup' && r.sitekey && canCarry) ? r.variant : '');
+          }
+        } catch (e) { /* fall through to the original render */ }
+        return original(target, params);
+      };
+      turnstile.__kitgenixRiskPatched = true;
+    },
     getLastToken() {
       return this._lastToken || '';
     },
@@ -117,6 +249,7 @@
 
     // Freshness: if user never solves, reset after X ms
     _scheduleIdleReset(el) {
+      if (this._isRiskSkipped(el)) return;
       const t = this._getTimers(el);
       if (t.idle) clearTimeout(t.idle);
       const ms = parseInt(this.config.freshness_ms || 150000, 10);
@@ -436,8 +569,10 @@
       } catch (e) { /* ignore: nothing registered for this container yet */ }
     },
 
-    // Reset a widget, clear token, disable submit, and show a small inline message.
+    // Reset a widget, clear token, disable submit, and show a small inline message
+    // (no message when reason is 'silent').
     resetWidget(el, reason) {
+      if (this._isRiskSkipped(el)) return; // trusted visitor: no widget to reset
       try {
         if (typeof turnstile !== 'undefined' && el.dataset.rendered) {
           turnstile.reset(el);
@@ -455,14 +590,37 @@
         this.disableSubmit(el);
       }
 
-      const messages = (this.config && this.config.messages) || {};
-      const msg = reason === 'error'
-        ? (messages.error || 'Verification failed. Please try again.')
-        : (messages.expired || this.config.replay_message || 'Verification expired. Please verify to continue.');
-      this._showInlineMsg(el, msg, reason === 'error' ? 'error' : 'expired');
+      if (reason !== 'silent') {
+        const messages = (this.config && this.config.messages) || {};
+        const msg = reason === 'error'
+          ? (messages.error || 'Verification failed. Please try again.')
+          : (messages.expired || this.config.replay_message || 'Verification expired. Please verify to continue.');
+        this._showInlineMsg(el, msg, reason === 'error' ? 'error' : 'expired');
+      }
 
       // After reset, restart idle timer so it won’t sit forever if the user pauses
       this._scheduleIdleReset(el);
+    },
+
+    /**
+     * GUIDE: WooCommerce Blocks – fresh token after every Place Order attempt.
+     * Called by the Store API fetch bridge (Script_Handler) once a checkout POST has
+     * completed. Cloudflare accepts each token only once and the server has already
+     * verified it, so a shopper whose card was declined (or whose checkout failed for any
+     * other reason) would otherwise resend the used token and get a Turnstile error on
+     * their retry. Silent: WooCommerce Blocks already shows the checkout's own error notice.
+     */
+    resetWooBlocksWidgets() {
+      const roots = document.querySelectorAll('.wp-block-woocommerce-checkout, .wc-block-checkout, form.wc-block-checkout__form');
+      const seen = new Set();
+      roots.forEach((root) => {
+        root.querySelectorAll('.cf-turnstile').forEach((el) => {
+          if (seen.has(el)) return;
+          seen.add(el);
+          this.resetWidget(el, 'silent');
+        });
+      });
+      this._lastToken = '';
     },
 
     /**
@@ -761,6 +919,13 @@
      * - Once ready, render all widgets on the page.
      */
     init: function retry(attempt = 0) {
+      // Wait (briefly) for the adaptive-risk decision before mounting anything.
+      if (this._riskState === 'idle') this._loadRisk();
+      if (this._riskState === 'pending' && (Date.now() - this._riskStarted) < parseInt((this.config.risk && this.config.risk.timeout_ms) || 2000, 10) + 200) {
+        return setTimeout(() => {
+          try { KitgenixCaptchaForCloudflareTurnstile.init(attempt); } catch (e) { if (window.console) console.error(e); }
+        }, 80);
+      }
       if (typeof turnstile === 'undefined') {
         if (attempt >= this.retryLimit) {
           if (window.console && window.console.error) {
@@ -781,6 +946,8 @@
           try { KitgenixCaptchaForCloudflareTurnstile.init(attempt + 1); } catch (e) { if (window.console) console.error(e); }
         }, 300);
       }
+      this._patchTurnstile();
+      this._applyRiskToDom(document);
       this.renderWidgets();
     },
 
@@ -804,6 +971,7 @@
     },
 
     disableSubmit: function (el) {
+      if (this._isRiskSkipped(el)) return; // trusted visitor: nothing to solve
       const $form = $(el).closest('form');
       $form.find('button[type=submit], input[type=submit]').prop('disabled', true).addClass('kitgenix-captcha-for-cloudflare-turnstile-disabled');
     },
@@ -1287,6 +1455,120 @@
       KitgenixCaptchaForCloudflareTurnstile.resetWidget(this, 'error');
     });
   }
+
+  // GUIDE: CF7 – the form stays on the page after a successful send, and a
+  // Turnstile token is single-use, so get a fresh one for the next message.
+  document.addEventListener('wpcf7mailsent', function (e) {
+    const form = e.target && e.target.closest ? e.target.closest('form') : null;
+    if (!form) return;
+    $(form).find('.cf-turnstile').each(function () {
+      KitgenixCaptchaForCloudflareTurnstile.resetWidget(this, 'silent');
+    });
+  }, true);
+
+  // GUIDE: wpDiscuz – comments post over AJAX and the form stays on the page,
+  // so reset after every attempt (silently on success, with a hint on error).
+  $(document.body).on('wpdiscuz_comment_post_success wpdiscuz_comment_post_error wpdiscuz_comment_post_failed', function (e, wcForm) {
+    const reason = e.type === 'wpdiscuz_comment_post_success' ? 'silent' : 'error';
+    $(wcForm).find('.cf-turnstile').each(function () {
+      KitgenixCaptchaForCloudflareTurnstile.resetWidget(this, reason);
+    });
+  });
+
+  // GUIDE: BuddyPress activity "Post Update" – BuddyPress posts the update to
+  // admin-ajax (action=post_update) with only its own fields, so add the Turnstile
+  // token and nonce to that request (validated server-side by BuddyPress::validate_activity_update),
+  // then get a fresh token for the next update, since a token is single-use.
+  var isBpPostUpdate = function (data) {
+    return typeof data === 'string' && /(^|&)action=post_update(&|$)/.test(data);
+  };
+  $.ajaxPrefilter(function (options) {
+    if (!isBpPostUpdate(options.data)) return;
+    var el = document.querySelector('.cf-turnstile[data-placement="buddypress-post-update"]');
+    if (!el) return;
+    var token = '';
+    try { if (typeof turnstile !== 'undefined') token = turnstile.getResponse(el) || ''; } catch (e) {}
+    if (!token) {
+      var scope = (el.closest && el.closest('form')) || el.parentNode || document;
+      var input = scope.querySelector('input[name="cf-turnstile-response"]');
+      token = input ? input.value : '';
+    }
+    var nonce = document.querySelector('input[name="kitgenix_captcha_for_cloudflare_turnstile_nonce"]');
+    options.data += '&cf-turnstile-response=' + encodeURIComponent(token)
+      + (nonce ? '&kitgenix_captcha_for_cloudflare_turnstile_nonce=' + encodeURIComponent(nonce.value) : '');
+  });
+  $(document).ajaxComplete(function (_e, _xhr, settings) {
+    if (!settings || !isBpPostUpdate(settings.data)) return;
+    document.querySelectorAll('.cf-turnstile[data-placement="buddypress-post-update"]').forEach(function (el) {
+      KitgenixCaptchaForCloudflareTurnstile.resetWidget(el, 'silent');
+    });
+  });
+
+  // GUIDE: BuddyPress activity replies. Each activity's reply form holds an inert
+  // placeholder (BuddyPress::render_comment_widget); turn it into a widget only when the
+  // member opens that form, rather than one Cloudflare iframe per activity in the stream.
+  // Both template packs move a single reply form under whichever comment "Reply" was
+  // clicked on, and moving an iframe reloads it, so a widget whose form has moved is
+  // removed and rendered again in its new place.
+  var BP_COMMENT_SLOT = '.kitgenix-captcha-for-cloudflare-turnstile-bp-comment';
+  var bpCommentWidget = function (form) {
+    if (!form) return null;
+    return form.querySelector(BP_COMMENT_SLOT);
+  };
+  var activateBpComment = function (form) {
+    var el = bpCommentWidget(form);
+    if (!el || typeof turnstile === 'undefined') return;
+    var T = KitgenixCaptchaForCloudflareTurnstile;
+    var parent = form.parentNode;
+    if (el.classList.contains('cf-turnstile')) {
+      if (el.__kitgenixBpParent === parent) return; // already live where the form is now
+      try { T._safeRemoveWidget(el); } catch (e) {}
+      try { el.innerHTML = ''; } catch (e) {}
+      delete el.dataset.rendered;
+      delete el.dataset.kitgenixRenderedAt;
+      el.removeAttribute('data-rendered');
+      try { T.setResponseInput(el, ''); } catch (e) {}
+    } else {
+      // Show it just above the Post button.
+      var submit = form.querySelector('[name="ac_form_submit"]');
+      if (submit && submit.parentNode) submit.parentNode.insertBefore(el, submit);
+      el.classList.add('cf-turnstile');
+    }
+    el.__kitgenixBpParent = parent;
+    try { T.renderWidgets(); } catch (e) { if (window.console) console.error(e); }
+  };
+  // BuddyPress focuses the reply box once it has shown (and, if needed, moved) the form.
+  $(document).on('focusin', 'form.ac-form', function () { activateBpComment(this); });
+
+  var bpCommentFormOf = function (data) {
+    if (typeof data !== 'string' || !/(^|&)action=new_activity_comment(&|$)/.test(data)) return null;
+    var m = /(^|&)form_id=(\d+)(&|$)/.exec(data);
+    return m ? document.getElementById('ac-form-' + m[2]) : null;
+  };
+  $.ajaxPrefilter(function (options) {
+    var form = bpCommentFormOf(options.data);
+    if (!form) return;
+    var el = bpCommentWidget(form);
+    var token = '';
+    try { if (el && el.dataset.rendered && typeof turnstile !== 'undefined') token = turnstile.getResponse(el) || ''; } catch (e) {}
+    if (!token) {
+      var input = form.querySelector('input[name="cf-turnstile-response"]');
+      token = input ? input.value : '';
+    }
+    var nonce = form.querySelector('input[name="kitgenix_captcha_for_cloudflare_turnstile_nonce"]')
+      || document.querySelector('input[name="kitgenix_captcha_for_cloudflare_turnstile_nonce"]');
+    options.data += '&cf-turnstile-response=' + encodeURIComponent(token)
+      + (nonce ? '&kitgenix_captcha_for_cloudflare_turnstile_nonce=' + encodeURIComponent(nonce.value) : '');
+  });
+  // A token is single-use: get a fresh one after every reply attempt. Silent, because
+  // BuddyPress shows its own error in the form.
+  $(document).ajaxComplete(function (_e, _xhr, settings) {
+    var form = settings && bpCommentFormOf(settings.data);
+    var el = bpCommentWidget(form);
+    if (el && el.dataset.rendered) {
+      KitgenixCaptchaForCloudflareTurnstile.resetWidget(el, 'silent');
+    }
+  });
 
   // GUIDE: WPForms ajax error (if using AJAX)
   $(document).on('wpformsAjaxSubmitError', function(e, details){

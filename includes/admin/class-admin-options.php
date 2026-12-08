@@ -44,7 +44,33 @@ class Admin_Options {
      * @param array $settings Raw settings array from the form (may be slashed).
      * @return array Clean settings to be stored.
      */
+    /** @var bool Set while save_trusted() writes an already-sanitized payload. */
+    private static $trusted_save = false;
+
+    /**
+     * Persist an already-sanitized settings array from a code path that did its own
+     * capability/nonce (or signature) check – settings import, fleet sync.
+     *
+     * Without this, update_option() runs the registered sanitize callback below,
+     * which (correctly) refuses anything that didn't come from the main settings
+     * form's nonce and silently keeps the old value.
+     *
+     * @param array $clean Output of sanitize_imported_settings().
+     */
+    public static function save_trusted( array $clean ): bool {
+        self::$trusted_save = true;
+        try {
+            return \update_option( self::OPTION_NAME, $clean, false );
+        } finally {
+            self::$trusted_save = false;
+        }
+    }
+
     public static function sanitize($settings): array {
+        if ( self::$trusted_save && \is_array( $settings ) ) {
+            return $settings;
+        }
+
         // Verify nonce (do not wipe options on failure)
         $nonce = '';
         if (isset($_POST['kitgenix_captcha_for_cloudflare_turnstile_settings_nonce'])) {

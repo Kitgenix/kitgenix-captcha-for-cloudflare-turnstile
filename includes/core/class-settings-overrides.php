@@ -30,6 +30,14 @@ class Settings_Overrides {
 
     public static function filter_pre_option( $pre_value, $option, $default_value ) {
         $overrides = self::get_override_values();
+
+        // No stored row yet and nothing to inject: let core answer normally.
+        // Short-circuiting with an array here made update_option() believe the
+        // row existed, so the very first save on a fresh install silently did nothing.
+        if ( ! \is_array( $pre_value ) && empty( $overrides ) && ! self::stored_row_exists() ) {
+            return $pre_value;
+        }
+
         $settings = \is_array( $pre_value ) ? $pre_value : self::get_stored_settings();
         if ( ! empty( $overrides ) ) {
             $settings = self::merge_settings( $settings, $overrides );
@@ -55,7 +63,38 @@ class Settings_Overrides {
             $value['secret_key'] = (string) ( $stored_value['secret_key'] ?? '' );
         }
 
+        // Keys come from wp-config/env, so get_option() reports a value even when no
+        // row exists; core would then UPDATE a missing row. Create the row first.
+        if ( ! self::stored_row_exists() ) {
+            \remove_filter( 'pre_option_' . self::OPTION_NAME, [ __CLASS__, 'filter_pre_option' ], 10 );
+            try {
+                \add_option( self::OPTION_NAME, $value );
+            } finally {
+                \add_filter( 'pre_option_' . self::OPTION_NAME, [ __CLASS__, 'filter_pre_option' ], 10, 3 );
+            }
+        }
+
         return $value;
+    }
+
+    /**
+     * Whether the settings row exists in the options table (ignores our own filter).
+     */
+    private static function stored_row_exists(): bool {
+        if ( ! \function_exists( 'get_option' ) ) {
+            return false;
+        }
+
+        \remove_filter( 'pre_option_' . self::OPTION_NAME, [ __CLASS__, 'filter_pre_option' ], 10 );
+
+        try {
+            $marker = new \stdClass();
+            $raw    = \get_option( self::OPTION_NAME, $marker );
+        } finally {
+            \add_filter( 'pre_option_' . self::OPTION_NAME, [ __CLASS__, 'filter_pre_option' ], 10, 3 );
+        }
+
+        return $raw !== $marker;
     }
 
     public static function get_settings(): array {

@@ -26,11 +26,29 @@ class Turnstile_Loader {
         require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-whitelist.php';
         require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-login-lockout.php';
         require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-enumeration-guard.php';
+        // 2.3.0 protection features (see ROADMAP.md §1–§7).
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-security-settings.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-risk-engine.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-spam-guard.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-breached-passwords.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/two-factor/class-totp.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/two-factor/class-qr-code.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/two-factor/class-webauthn.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/two-factor/class-two-factor.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/cloudflare/class-cloudflare-api.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/cloudflare/class-security-dashboard.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/cloudflare/class-edge-rules.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'core/class-fleet.php';
 
         \KitgenixCaptchaForCloudflareTurnstile\Core\Script_Handler::init();
         \KitgenixCaptchaForCloudflareTurnstile\Core\Whitelist::init();
         \KitgenixCaptchaForCloudflareTurnstile\Core\Login_Lockout::init();
         \KitgenixCaptchaForCloudflareTurnstile\Core\Enumeration_Guard::init();
+        \KitgenixCaptchaForCloudflareTurnstile\Core\Risk_Engine::init();
+        \KitgenixCaptchaForCloudflareTurnstile\Core\Spam_Guard::init();
+        \KitgenixCaptchaForCloudflareTurnstile\Core\Breached_Passwords::init();
+        \KitgenixCaptchaForCloudflareTurnstile\Core\TwoFactor\Two_Factor::init();
+        \KitgenixCaptchaForCloudflareTurnstile\Core\Fleet::init();
 
         // XML-RPC brute-force / amplification hardening (roadmap §3): disables the
         // xmlrpc.php endpoint entirely, gated by its own opt-in setting since some
@@ -65,6 +83,8 @@ class Turnstile_Loader {
         require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'admin/class-admin-options.php';
         require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'admin/class-settings-ui.php';
         require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'admin/class-site-health.php';
+        require_once KitgenixCaptchaForCloudflareTurnstile_Includes_Path . 'admin/class-feature-ui.php';
+        \KitgenixCaptchaForCloudflareTurnstile\Admin\Feature_UI::init();
 
         // Main file already inits Admin_Options & Settings_UI.
 

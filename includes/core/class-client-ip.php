@@ -66,6 +66,97 @@ class Client_IP {
     }
 
     /**
+     * Whether proxy/CDN request headers (CF-Connecting-IP, CF-IPCountry, …) can be
+     * believed for the current request: proxy trust is switched on AND the direct
+     * peer (REMOTE_ADDR) is one of the configured trusted proxies. Anything else
+     * could be a client forging Cloudflare headers by hand.
+     */
+    public static function headers_trusted(): bool {
+        $remote = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        if (!filter_var($remote, FILTER_VALIDATE_IP)) {
+            return false;
+        }
+        $settings   = function_exists('get_option') ? (array) \get_option('kitgenix_captcha_for_cloudflare_turnstile_settings', []) : [];
+        $trust_flag = !empty($settings['trust_proxy']) || !empty($settings['respect_proxy_headers']);
+        $trust_flag = (bool) \apply_filters('kitgenix_turnstile_trust_headers', $trust_flag, $settings);
+        return $trust_flag && self::is_trusted_proxy($remote, $settings);
+    }
+
+    /**
+     * Visitor country (ISO 3166-1 alpha-2, upper case) from Cloudflare's
+     * CF-IPCountry header – only when headers_trusted(). Returns '' when unknown.
+     * Cloudflare uses "XX" for unknown and "T1" for Tor; both are passed through
+     * as-is so the risk engine can score Tor explicitly.
+     *
+     * Filter: kitgenix_turnstile_client_country( string $country, string $ip ).
+     */
+    public static function get_country(): string {
+        $country = '';
+        if (self::headers_trusted() && isset($_SERVER['HTTP_CF_IPCOUNTRY'])) {
+            $raw = strtoupper(sanitize_text_field(wp_unslash($_SERVER['HTTP_CF_IPCOUNTRY'])));
+            if (preg_match('/^[A-Z0-9]{2}$/', $raw)) {
+                $country = $raw;
+            }
+        }
+        $country = (string) \apply_filters('kitgenix_turnstile_client_country', $country, self::get());
+        return preg_match('/^[A-Z0-9]{2}$/', $country) ? $country : '';
+    }
+
+    /**
+     * Visitor ASN, when known. Cloudflare doesn't send an ASN header by default,
+     * but a Transform Rule can add one (we read CF-IPASN or X-ASN); hosts can
+     * also supply it through the filter. Returns 0 when unknown.
+     *
+     * Filter: kitgenix_turnstile_client_asn( int $asn, string $ip ).
+     */
+    public static function get_asn(): int {
+        $asn = 0;
+        if (self::headers_trusted()) {
+            foreach (['HTTP_CF_IPASN', 'HTTP_X_ASN'] as $header) {
+                if (isset($_SERVER[$header])) {
+                    $raw = preg_replace('/[^0-9]/', '', sanitize_text_field(wp_unslash($_SERVER[$header])));
+                    if ($raw !== '') {
+                        $asn = (int) $raw;
+                        break;
+                    }
+                }
+            }
+        }
+        return max(0, (int) \apply_filters('kitgenix_turnstile_client_asn', $asn, self::get()));
+    }
+
+    /**
+     * The network an IP belongs to, used as a cheap stand-in for "same ISP /
+     * same attacker" when no ASN is available: /24 for IPv4, /48 for IPv6.
+     */
+    public static function network_of(string $ip): string {
+        $bin = @inet_pton($ip);
+        if ($bin === false || $bin === null) {
+            return '';
+        }
+        if (strlen($bin) === 4) {
+            return inet_ntop(substr($bin, 0, 3) . "\0") . '/24';
+        }
+        return inet_ntop(substr($bin, 0, 6) . str_repeat("\0", 10)) . '/48';
+    }
+
+    /**
+     * Does $ip match $pattern (exact IP or CIDR)?
+     */
+    public static function matches(string $ip, string $pattern): bool {
+        $pattern = trim($pattern);
+        if ($pattern === '' || !filter_var($ip, FILTER_VALIDATE_IP)) {
+            return false;
+        }
+        if (strpos($pattern, '/') !== false) {
+            return self::is_valid_cidr($pattern) && self::ip_in_cidr($ip, $pattern);
+        }
+        $a = @inet_pton($ip);
+        $b = @inet_pton($pattern);
+        return $a !== false && $b !== false && $a === $b;
+    }
+
+    /**
      * Is REMOTE_ADDR in the trusted proxy list?
      */
     private static function is_trusted_proxy(string $remote, array $settings): bool {

@@ -82,6 +82,33 @@ function kitgenix_captcha_for_cloudflare_turnstile_remove_plugin_data() {
     delete_option('kitgenix_turnstile_setup_verification');
     delete_site_option('kitgenix_turnstile_setup_verification');
 
+    // 2.3.0: protection-feature settings, Cloudflare API connection (encrypted
+    // token + record of deployed edge rules) and fleet pairing state.
+    // NOTE: edge rules already deployed to Cloudflare are NOT removed by uninstall
+    // (that needs the API token and a network call) – roll them back from the
+    // Cloudflare tab before uninstalling if you no longer want them.
+    foreach ( array( 'kitgenix_turnstile_security_settings', 'kitgenix_turnstile_cloudflare', 'kitgenix_turnstile_fleet' ) as $kitgenix_turnstile_option ) {
+        delete_option( $kitgenix_turnstile_option );
+        delete_site_option( $kitgenix_turnstile_option );
+    }
+
+    // Per-user two-factor / breached-password data (users table is network-wide).
+    foreach ( array(
+        'kitgenix_ts_2fa_totp',
+        'kitgenix_ts_2fa_totp_pending',
+        'kitgenix_ts_2fa_totp_last',
+        'kitgenix_ts_2fa_backup',
+        'kitgenix_ts_2fa_passkeys',
+        'kitgenix_ts_2fa_handle',
+        'kitgenix_ts_2fa_challenge',
+        'kitgenix_ts_2fa_login',
+        'kitgenix_ts_2fa_grace_start',
+        'kitgenix_ts_pwned',
+        'kitgenix_ts_pwned_checked',
+    ) as $kitgenix_turnstile_meta_key ) {
+        delete_metadata( 'user', 0, $kitgenix_turnstile_meta_key, '', true );
+    }
+
     // Remove the daily log-pruning cron event.
     wp_clear_scheduled_hook('kitgenix_turnstile_prune_event_log');
 
@@ -103,6 +130,9 @@ function kitgenix_captcha_for_cloudflare_turnstile_remove_plugin_data() {
             delete_option('kitgenix_turnstile_log_retention_days');
             delete_option('kitgenix_turnstile_performance');
             delete_option('kitgenix_turnstile_setup_verification');
+            delete_option('kitgenix_turnstile_security_settings');
+            delete_option('kitgenix_turnstile_cloudflare');
+            delete_option('kitgenix_turnstile_fleet');
             kitgenix_captcha_for_cloudflare_turnstile_delete_transients_by_prefix( 'kitgenix_captcha_for_cloudflare_turnstile_' );
             kitgenix_captcha_for_cloudflare_turnstile_delete_transients_by_prefix( 'kitgenix_turnstile_' );
 

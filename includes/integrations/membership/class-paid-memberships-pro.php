@@ -18,7 +18,7 @@ final class Paid_Memberships_Pro {
         }
 
         \add_action( 'pmpro_checkout_before_submit_button', [ __CLASS__, 'render_widget' ], 10 );
-        \add_filter( 'pmpro_registration_checks', [ __CLASS__, 'validate_checkout' ] );
+        \add_filter( 'pmpro_registration_checks', [ __CLASS__, 'validate_checkout' ], 10, 1 );
         // Mark token as used after successful membership creation
         \add_action( 'pmpro_after_change_membership_level', [ __CLASS__, 'mark_token_used_after_membership' ], 10, 2 );
     }
@@ -45,7 +45,20 @@ final class Paid_Memberships_Pro {
             . ' data-kitgenix-captcha-for-cloudflare-turnstile-owner="paid-memberships-pro"></div>';
     }
 
-    public static function validate_checkout() {
+    /**
+     * Filter: pmpro_registration_checks. Receives whether checkout may continue so far
+     * (false when PMPro or another plugin already found a problem) and must pass that on:
+     * returning true unconditionally would let a checkout with other errors go through.
+     *
+     * @param bool $continue_registration
+     * @return bool
+     */
+    public static function validate_checkout( $continue_registration = true ) {
+        if ( ! $continue_registration ) {
+            // Already stopped; don't spend the visitor's single-use token.
+            return false;
+        }
+
         if ( self::request_method() !== 'POST' || Whitelist::is_whitelisted() ) {
             return true;
         }

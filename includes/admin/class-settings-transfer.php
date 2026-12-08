@@ -126,7 +126,7 @@ class Settings_Transfer {
         }
 
         $sanitized = Admin_Options::sanitize_imported_settings( $settings_to_save );
-        $updated   = \update_option( self::OPTION_NAME, $sanitized, false );
+        $updated   = Admin_Options::save_trusted( $sanitized );
 
         \wp_safe_redirect(
             \add_query_arg(

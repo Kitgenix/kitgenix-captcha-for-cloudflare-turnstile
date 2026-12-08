@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kitgenix CAPTCHA for Cloudflare Turnstile 2.2.0\n"
+"Project-Id-Version: Kitgenix CAPTCHA for Cloudflare Turnstile 2.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kitgenix-captcha-for-cloudflare-turnstile\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T10:24:49+00:00\n"
+"POT-Creation-Date: 2026-12-08T16:07:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kitgenix-captcha-for-cloudflare-turnstile\n"
@@ -32,12 +32,12 @@ msgstr ""
 
 #. Author of the plugin
 #: kitgenix-captcha-for-cloudflare-turnstile.php
-#: kitgenix-captcha-for-cloudflare-turnstile.php:75
-#: kitgenix-captcha-for-cloudflare-turnstile.php:76
-#: kitgenix-captcha-for-cloudflare-turnstile.php:112
-#: kitgenix-captcha-for-cloudflare-turnstile.php:123
-#: kitgenix-captcha-for-cloudflare-turnstile.php:496
-#: kitgenix-captcha-for-cloudflare-turnstile.php:500
+#: includes/kitgenix-hub-core.php:82
+#: includes/kitgenix-hub-core.php:83
+#: includes/kitgenix-hub-core.php:477
+#: includes/kitgenix-hub-core.php:480
+#: kitgenix-captcha-for-cloudflare-turnstile.php:52
+#: kitgenix-captcha-for-cloudflare-turnstile.php:63
 msgid "Kitgenix"
 msgstr ""
 
@@ -48,6 +48,1029 @@ msgstr ""
 
 #: includes/admin/class-admin-options.php:33
 msgid "Kitgenix CAPTCHA for Cloudflare Turnstile Settings"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:62
+msgid "Loading Cloudflare security data…"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:63
+msgid "Could not load the Cloudflare dashboard."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:64
+#: includes/core/two-factor/class-two-factor.php:696
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:108
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:125
+msgid "Settings saved."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:131
+msgid "Risk counters for your IP address were reset."
+msgstr ""
+
+#. translators: %s: Cloudflare zone name
+#: includes/admin/class-feature-ui.php:144
+#, php-format
+msgid "Connected to Cloudflare zone %s."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:153
+msgid "Cloudflare API token removed. Rules already deployed stay on the zone until you roll them back."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:165
+msgid "Cloudflare could not be reached for some rules, so their status was left unchanged. Try again shortly."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:167
+msgid "Edge rule status refreshed from Cloudflare."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:173
+msgid "Select at least one rule."
+msgstr ""
+
+#. translators: %d: number of rules
+#: includes/admin/class-feature-ui.php:182
+#, php-format
+msgid "%d rule deployed to Cloudflare."
+msgid_plural "%d rules deployed to Cloudflare."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rules
+#: includes/admin/class-feature-ui.php:191
+#, php-format
+msgid "%d rule removed from Cloudflare."
+msgid_plural "%d rules removed from Cloudflare."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-feature-ui.php:198
+msgid "Change your own password from your profile instead."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:200
+msgid "Password reset forced: the old password no longer works, the user was signed out everywhere and emailed a reset link."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:202
+msgid "Could not reset that user."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:209
+msgid "Turn on \"Allow a fleet hub to manage this site\" first."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:218
+msgid "This site is no longer managed by a hub."
+msgstr ""
+
+#. translators: %s: site name
+#: includes/admin/class-feature-ui.php:226
+#, php-format
+msgid "Paired with %s."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:228
+msgid "Pairing failed:"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:235
+msgid "Site removed from the fleet."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:243
+msgid "Choose at least one site and one settings group."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:252
+msgid "applied"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:252
+msgid "failed"
+msgstr ""
+
+#. translators: 1: successful sites, 2: total sites
+#: includes/admin/class-feature-ui.php:255
+#, php-format
+msgid "Pushed to %1$d of %2$d sites."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:268
+msgid "Fleet status refreshed."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:279
+msgid "Site overrides saved."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:283
+msgid "Unknown action."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:393
+#: includes/admin/class-settings-ui.php:2687
+msgid "Protection"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:396
+msgid "Login & Access"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:396
+msgid "Login protection, rate limiting, allowlists and proxy IPs"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:397
+msgid "Adaptive Risk"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:397
+msgid "Challenge only when risk signals call for it"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:398
+msgid "Content Spam"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:398
+msgid "Disposable emails, links, keywords, blocklist"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:399
+msgid "Two-Factor & Passwords"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:399
+msgid "2FA, passkeys and breached-password checks"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:407
+msgid "Cloudflare"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:417
+msgid "Agency & Fleet"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:417
+msgid "Manage many sites from one place"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:439
+msgid "Cloudflare API Connection"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:439
+msgid "Connect a Cloudflare API token to see your zone's security events here and to deploy edge rules. The token is stored encrypted and is never included in settings exports."
+msgstr ""
+
+#. translators: 1: zone name, 2: plan name
+#: includes/admin/class-feature-ui.php:444
+#, php-format
+msgid "Connected to zone %1$s (%2$s plan)."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:446
+msgid "Token supplied by the KITGENIX_TURNSTILE_CF_API_TOKEN constant/environment variable."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:451
+msgid "API Token"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:451
+msgid "Create a custom token at dash.cloudflare.com → My Profile → API Tokens with: Zone → Zone → Read, Zone → Analytics → Read, and (only for edge rules) Zone → Zone WAF → Edit, limited to this site's zone."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:453
+msgid "Set in wp-config.php / environment."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:456
+msgid "•••••••• (saved – paste a new token to replace it)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:458
+msgid "Open Cloudflare API Tokens"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:459
+msgid "Reconnect"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:459
+msgid "Connect"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:464
+msgid "Disconnect"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:471
+msgid "Cloudflare Security Dashboard"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:471
+msgid "What Cloudflare stopped at the edge before it ever reached WordPress: challenges, blocks, WAF and rate-limit hits, where attacks come from and what they target. Data is cached for 5 minutes."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:473
+msgid "Connect an API token above to see this dashboard."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:475
+msgid "Time range"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:476
+#: includes/admin/class-settings-ui.php:2827
+msgid "Last 24 hours"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:476
+#: includes/admin/class-settings-ui.php:2828
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:479
+msgid "Refresh"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:481
+msgid "Open this tab to load the dashboard."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:486
+msgid "Cloudflare Edge Rules"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:486
+msgid "Deploy the recommended WordPress hardening rules straight onto your Cloudflare zone, so attacks are stopped before they reach your server. Every rule is limited to this site's hostname, only rules created here are ever changed, and you can roll back at any time."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:490
+msgid "Rule"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:490
+#: includes/admin/class-feature-ui.php:563
+msgid "Action"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:490
+#: includes/admin/class-feature-ui.php:923
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:495
+msgid "Expression"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:496
+msgid "rate limit"
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/class-feature-ui.php:500
+#, php-format
+msgid "Deployed %s"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:501
+msgid "Not deployed"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:504
+msgid "Cloudflare Free allows 5 custom rules and 1 rate-limiting rule per zone; if a limit is reached, Cloudflare's error is shown and nothing else on the zone is changed."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:507
+msgid "Deploy selected rules"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:508
+msgid "Roll back selected"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:510
+msgid "Connect an API token with Zone WAF → Edit to deploy rules."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:516
+msgid "Check status on Cloudflare"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:520
+msgid "Roll back all rules"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:532
+msgid "Could not load data."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:537
+msgid "Security events"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:538
+msgid "Blocked"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:539
+msgid "Challenges issued"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:540
+msgid "Challenges solved"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:541
+msgid "Challenges failed"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:552
+msgid "Top countries"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:553
+msgid "Top networks (ASN)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:554
+msgid "Most targeted paths"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:555
+msgid "Triggered by"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:556
+msgid "Actions taken"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:559
+msgid "Latest events"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:561
+msgid "No security events in this period."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:563
+#: includes/admin/class-settings-ui.php:2837
+msgid "Time"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:563
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:563
+msgid "IP / country"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:563
+msgid "Request"
+msgstr ""
+
+#. translators: %s: date/time
+#: includes/admin/class-feature-ui.php:572
+#, php-format
+msgid "Fetched %s from Cloudflare."
+msgstr ""
+
+#. translators: %s: date/time
+#: includes/admin/class-feature-ui.php:572
+msgid "(cached)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:598
+#: includes/admin/class-feature-ui.php:599
+msgid "Security events per hour"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:646
+msgid "Adaptive Risk-Based Challenges"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:646
+msgid "Instead of the same challenge for everyone, score each visitor from signals this plugin already sees – failed checks from the IP or its network, honeypot trips, country, how fast the form was submitted, submission velocity and request hygiene – then render Turnstile invisibly for low risk, skip it for trusted returning visitors, and step up to a visible (or stricter) challenge only when risk is high. Every outcome feeds back into the score."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:649
+msgid "Enable Adaptive Risk"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:649
+msgid "Works with full-page caching: the browser asks an uncached endpoint which challenge to show."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:652
+msgid "Invisible for Low Risk"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:652
+msgid "Low-risk visitors get the widget in \"interaction-only\" mode – nothing is shown unless Cloudflare needs the visitor to interact."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:655
+msgid "Low-Risk Threshold"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:655
+msgid "Scores below this (0–100) count as low risk."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:658
+msgid "High-Risk Threshold"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:658
+msgid "Scores at or above this get the step-up challenge."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:661
+msgid "Skip for Trusted Returning Visitors"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:661
+msgid "After a visitor passes several challenges, a signed cookie (tied to their network and browser) lets them submit non-sensitive forms without a widget while their score stays low. Login, registration, password and membership forms are always challenged."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:664
+msgid "Passes Before Trusted"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:667
+msgid "Trust Lasts (days)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:670
+msgid "Minimum Time to Submit (seconds)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:670
+msgid "Forms submitted faster than this after the page loaded add to the score. 0 turns the signal off."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:673
+msgid "High-Risk Countries"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:673
+msgid "Two-letter country codes (e.g. RU, CN) that add to the score. Needs Cloudflare's CF-IPCountry header and \"Trust proxy headers\" switched on under Security. Tor exits (T1) always add to it."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:676
+msgid "Trusted Countries"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:676
+msgid "Country codes where most of your real visitors are; they lower the score slightly."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:679
+msgid "Step-Up Site Key (optional)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:679
+msgid "A second Turnstile widget (for example one set to \"Managed\" while your main one is \"Invisible\") used only for high-risk visitors. Leave empty to step up with your normal key shown as always-visible."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:682
+msgid "Step-Up Secret Key"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:682
+msgid "Saved. Leave blank to keep it."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:685
+msgid "Hard-Block Very High Risk"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:685
+msgid "Reject submissions outright (before Turnstile) when the score reaches the block threshold. Off by default – step-up is usually enough."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:688
+msgid "Block Threshold"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:692
+msgid "Save Adaptive Risk"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:698
+msgid "Your Current Risk Score"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:698
+msgid "How the engine sees your own browser right now – useful for checking the signals work behind your proxy/CDN."
+msgstr ""
+
+#. translators: 1: score, 2: level
+#: includes/admin/class-feature-ui.php:700
+#, php-format
+msgid "Score %1$d / 100 (%2$s)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:701
+msgid "IP"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:702
+msgid "Country"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:703
+msgid "ASN"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:711
+msgid "No risk signals."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:714
+msgid "No country detected: either the site isn't behind Cloudflare, or \"Trust proxy headers\" (Security tab) isn't on with Cloudflare's IP ranges as trusted proxies."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:717
+msgid "Reset counters for my IP"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:726
+msgid "Content Spam Filter"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:726
+msgid "Turnstile proves a submission didn't come from a script; it can't tell whether a human typed spam. This layer scores the content of forms and comments after Turnstile passes. Nothing is sent to an external service."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:729
+#: includes/admin/class-feature-ui.php:829
+#: includes/admin/class-settings-ui.php:2688
+msgid "Mode"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:729
+msgid "Start with \"Log only\" to see what would be caught in the Log tab, then switch to \"Block\"."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:730
+#: includes/admin/class-feature-ui.php:830
+msgid "Off"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:730
+msgid "Log only"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:730
+msgid "Block"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:732
+msgid "Spam Comments"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:732
+msgid "What happens to comments and product reviews flagged as spam in Block mode."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:733
+msgid "Send to the Spam folder"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:733
+msgid "Hold for moderation"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:733
+msgid "Reject with an error"
+msgstr ""
+
+#. translators: %d: number of domains
+#: includes/admin/class-feature-ui.php:737
+msgid "Block Disposable Email Addresses"
+msgstr ""
+
+#. translators: %d: number of domains
+#: includes/admin/class-feature-ui.php:737
+#, php-format
+msgid "Checks email fields against %d known throwaway-inbox domains (plus your own list below)."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:740
+msgid "Extra Disposable Domains"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:740
+msgid "One domain per line."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:743
+msgid "Never Treat as Disposable"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:743
+msgid "One domain per line – overrides the lists above."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:746
+msgid "Maximum Links"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:746
+msgid "Submissions with more links than this are spam. 0 turns the check off."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:749
+msgid "Spam Keywords"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:749
+msgid "One word or phrase per line, case-insensitive. Single words match whole words only."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:752
+msgid "Also Use \"Disallowed Comment Keys\""
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:752
+msgid "Include the list from Settings → Discussion."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:755
+msgid "Submissions Allowed per Visitor"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:755
+msgid "Across all protected forms. 0 turns the check off."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:758
+msgid "…Within (minutes)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:761
+msgid "Blocklist"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:761
+msgid "One per line: IP addresses, CIDR ranges, full email addresses or @domain.com. A fleet hub can push this list to every connected site."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:765
+msgid "Save Content Spam"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:774
+msgid "Two-Factor Authentication & Passkeys"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:774
+msgid "Authenticator-app codes (TOTP) and passkeys / security keys for wp-login, with backup codes, per-role enforcement and a grace period. Users set it up from their Profile page."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:777
+msgid "Enable Two-Factor"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:777
+msgid "Turns on the Profile setup screen and the second sign-in step for users who have set it up."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:780
+msgid "Authenticator Apps (TOTP)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:783
+msgid "Passkeys & Security Keys"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:783
+msgid "WebAuthn – Touch ID / Face ID / Windows Hello, phones, YubiKeys. Needs HTTPS."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:786
+msgid "Passwordless \"Sign in with a passkey\""
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:786
+msgid "Adds a button to wp-login.php. A passkey sign-in with user verification counts as both factors."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:789
+msgid "Required for Roles"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:789
+msgid "Users with these roles must set up two-factor. After the grace period they are sent to their profile until they do."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:796
+msgid "Grace Period (days)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:796
+msgid "0 = enforce immediately."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:799
+msgid "\"Remember This Device\" (days)"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:799
+msgid "Let users skip the second step on a trusted browser for this many days. 0 = always ask."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:802
+msgid "Block XML-RPC Password Logins for 2FA Users"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:802
+msgid "XML-RPC can't ask for a second factor. Application Passwords keep working."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:806
+msgid "Save Two-Factor"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:811
+msgid "Adoption"
+msgstr ""
+
+#. translators: 1: enrolled users, 2: required users
+#: includes/admin/class-feature-ui.php:813
+#, php-format
+msgid "%1$d of %2$d users in required roles have set up two-factor."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:815
+#: includes/admin/class-feature-ui.php:847
+msgid "User"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:815
+msgid "Grace period left"
+msgstr ""
+
+#. translators: %d: days
+#: includes/admin/class-feature-ui.php:818
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: days
+#: includes/admin/class-feature-ui.php:818
+msgid "Expired – locked to profile"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:826
+msgid "Breached Password Protection"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:826
+msgid "Checks passwords against Have I Been Pwned's list of over a billion passwords from real data breaches – at sign-in and whenever a password is changed. Uses k-anonymity: only the first 5 characters of the password's SHA-1 hash ever leave your server, never the password."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:829
+msgid "\"Warn\" lets the user in and asks them to change it. \"Require reset\" refuses the sign-in and emails a reset link. Either way, breached passwords can't be chosen as new passwords."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:830
+msgid "Warn"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:830
+msgid "Require reset"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:832
+msgid "Check New Passwords"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:832
+msgid "Profile screen, password reset, WooCommerce account details and registration."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:835
+msgid "Minimum Breach Count"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:835
+msgid "Treat a password as breached once it appears this many times. 1 is safest."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:839
+msgid "Save Breached Passwords"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:843
+msgid "Compromised passwords right now"
+msgstr ""
+
+#. translators: 1: flagged users, 2: checked users, 3: total users
+#: includes/admin/class-feature-ui.php:845
+#, php-format
+msgid "%1$d flagged · %2$d of %3$d users checked so far (each user is checked the next time they sign in or change their password)."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:847
+msgid "Role"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:847
+msgid "Flagged"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:852
+msgid "Force password reset"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:867
+msgid "This Site in a Fleet"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:867
+msgid "Let an agency or host manage this site's Turnstile settings from their own \"hub\" site. Pairing uses a one-time code; after that every request is signed and time-limited."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:870
+msgid "Allow a Fleet Hub to Manage This Site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:873
+msgid "Accept Site Key & Secret Key from the Hub"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:873
+msgid "Turn off to keep this site's own Turnstile keys whatever the hub pushes."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:877
+#: includes/admin/class-settings-ui.php:2787
+msgid "Save"
+msgstr ""
+
+#. translators: 1: hub name, 2: hub URL, 3: date
+#: includes/admin/class-feature-ui.php:882
+#, php-format
+msgid "Managed by %1$s (%2$s) since %3$s."
+msgstr ""
+
+#. translators: 1: date, 2: list of groups
+#: includes/admin/class-feature-ui.php:886
+#, php-format
+msgid "Last update from the hub: %1$s (%2$s)."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:889
+msgid "Disconnect from hub"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:893
+msgid "Pairing code (valid for 10 minutes, single use):"
+msgstr ""
+
+#. translators: %s: this site's URL
+#: includes/admin/class-feature-ui.php:896
+#, php-format
+msgid "On the hub site, open Agency & Fleet → Add a site and enter %s with this code."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:899
+msgid "Generate pairing code"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:906
+msgid "Managed Sites"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:906
+msgid "Push this site's settings to other sites. Pair any site running this plugin (2.3.0+), and on Multisite every site in the network is listed automatically."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:909
+msgid "Add a Site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:909
+msgid "The site's URL and the pairing code shown on it. HTTPS is required."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:912
+msgid "Pairing code"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:913
+msgid "Pair"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:918
+msgid "No sites yet."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:923
+msgid "Site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:923
+msgid "Last push"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:929
+msgid "Network site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:929
+msgid "Paired site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:934
+msgid "keys set"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:934
+msgid "no keys"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:937
+msgid "2FA on"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:940
+msgid "adaptive risk"
+msgstr ""
+
+#. translators: %s: spam mode
+#: includes/admin/class-feature-ui.php:944
+#, php-format
+msgid "spam: %s"
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/class-feature-ui.php:948
+#, php-format
+msgid "seen %s"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:956
+msgid "Overrides"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:959
+msgid "Site Key for this site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:960
+msgid "Secret Key for this site"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:960
+msgid "saved – leave blank to keep"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:961
+msgid "Leave both empty to push this hub's own keys."
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:962
+msgid "Never push these groups to this site:"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:967
+msgid "Save overrides"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:971
+#: includes/core/two-factor/class-two-factor.php:920
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:978
+msgid "Push these settings groups to the ticked sites:"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:983
+msgid "Push to selected sites"
+msgstr ""
+
+#: includes/admin/class-feature-ui.php:986
+msgid "Refresh status"
 msgstr ""
 
 #: includes/admin/class-settings-transfer.php:25
@@ -190,7 +1213,7 @@ msgid "Copy shortcode"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:760
-#: kitgenix-captcha-for-cloudflare-turnstile.php:401
+#: includes/kitgenix-hub-core.php:123
 msgid "CAPTCHA for Cloudflare Turnstile"
 msgstr ""
 
@@ -199,1701 +1222,1666 @@ msgid "Site Keys"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:767
-msgid "Display"
+msgid "Forms"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:768
-msgid "Integrations"
+#: includes/admin/class-settings-ui.php:1005
+msgid "Appearance"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:770
-#: includes/admin/class-settings-ui.php:778
+#: includes/admin/class-settings-ui.php:771
+msgid "Tools"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:775
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:774
-#: includes/admin/class-settings-ui.php:1222
-#: includes/admin/class-site-health.php:135
-msgid "Security"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:774
-msgid "Rate limiting, IP handling and failure behaviour"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:778
+#: includes/admin/class-settings-ui.php:775
 msgid "Script loading, caching and developer options"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:782
-msgid "Portability"
+#: includes/admin/class-settings-ui.php:779
+msgid "Import & Export"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:782
+#: includes/admin/class-settings-ui.php:779
 msgid "Import and export your settings between sites"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:786
+#: includes/admin/class-settings-ui.php:784
 msgid "Log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:787
-msgid "Support"
+#: includes/admin/class-settings-ui.php:785
+msgid "Help"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:792
-#: includes/admin/class-settings-ui.php:795
+#: includes/admin/class-settings-ui.php:790
+#: includes/admin/class-settings-ui.php:793
 msgid "Search settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:795
+#: includes/admin/class-settings-ui.php:793
 msgid "Search settings…"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:797
+#: includes/admin/class-settings-ui.php:795
 msgid "Clear search"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:800
+#: includes/admin/class-settings-ui.php:798
 msgid "Toggle color theme"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:804
+#: includes/admin/class-settings-ui.php:802
 msgid "Kitgenix Hub"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:805
+#: includes/admin/class-settings-ui.php:803
 msgid "Toggle navigation"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:833
+#: includes/admin/class-settings-ui.php:831
 msgid "Cloudflare Turnstile Site Key & Secret Key"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:839
+#: includes/admin/class-settings-ui.php:837
 msgid "You can obtain your Site Key and Secret Key by visiting:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:847
+#: includes/admin/class-settings-ui.php:845
 msgid "One or more Turnstile keys are managed outside WordPress. Database values stay in place but are ignored while these overrides are active."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:855
+#: includes/admin/class-settings-ui.php:853
 msgid "Site Key"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:860
+#: includes/admin/class-settings-ui.php:858
 msgid "Update the host-level value to change the active site key."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:866
+#: includes/admin/class-settings-ui.php:864
 msgid "Secret Key"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:870
+#: includes/admin/class-settings-ui.php:868
 msgid "Managed outside WordPress"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:870
+#: includes/admin/class-settings-ui.php:868
 msgid "Saved (hidden)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:876
+#: includes/admin/class-settings-ui.php:874
 msgid "Clear saved secret"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:883
-#: includes/admin/class-settings-ui.php:888
+#: includes/admin/class-settings-ui.php:881
+#: includes/admin/class-settings-ui.php:886
 msgid "Reveal secret key"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:884
+#: includes/admin/class-settings-ui.php:882
 msgid "Hide secret key"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:885
-#: includes/admin/class-settings-ui.php:889
+#: includes/admin/class-settings-ui.php:883
+#: includes/admin/class-settings-ui.php:887
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:886
+#: includes/admin/class-settings-ui.php:884
 msgid "Hide"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:894
+#: includes/admin/class-settings-ui.php:892
 msgid "Copy secret key to clipboard"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:902
+#: includes/admin/class-settings-ui.php:900
 msgid "The active secret key cannot be revealed, copied, cleared, or edited from this screen. Update the host-level value to change it."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:904
+#: includes/admin/class-settings-ui.php:902
 msgid "Your Secret Key is sensitive. For safety this screen does not expose the stored secret. Enter a new secret to replace the stored value, or check \"Clear saved secret\" to remove it."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:915
+#: includes/admin/class-settings-ui.php:913
 msgid "Test Cloudflare Turnstile Response"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:918
+#: includes/admin/class-settings-ui.php:916
 msgid "Turnstile test widget"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:919
+#: includes/admin/class-settings-ui.php:917
 msgid "Widget challenge completed. Verifying setup with Cloudflare now..."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:923
-#: includes/core/class-turnstile-validator.php:1325
+#: includes/admin/class-settings-ui.php:921
+#: includes/core/class-turnstile-validator.php:1432
 msgid "Setup verification"
 msgstr ""
 
 #. translators: %s: localized date and time of the last successful or failed setup verification check.
-#: includes/admin/class-settings-ui.php:926
+#: includes/admin/class-settings-ui.php:924
 #, php-format
 msgid "Last checked: %s"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:930
+#: includes/admin/class-settings-ui.php:928
 msgid "This test must pass before login-sensitive flows such as WordPress auth, WooCommerce account auth, EDD account forms, and membership integrations become active on the frontend."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:935
+#: includes/admin/class-settings-ui.php:933
 msgid "Enter your Site Key above to test Turnstile."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:949
+#: includes/admin/class-settings-ui.php:947
 msgid "Managed Key Overrides"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:956
+#: includes/admin/class-settings-ui.php:954
 msgid "You can also manage keys outside WordPress using wp-config.php constants or environment variables."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:962
+#: includes/admin/class-settings-ui.php:960
 msgid "The same names are supported as environment variables, and any active override locks the matching admin field."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:973
+#: includes/admin/class-settings-ui.php:971
 msgid "Display Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:981
-#: includes/admin/class-settings-ui.php:1088
+#: includes/admin/class-settings-ui.php:979
+#: includes/admin/class-settings-ui.php:1086
 msgid "Theme"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:983
+#: includes/admin/class-settings-ui.php:1103
+#: includes/admin/class-settings-ui.php:2728
+msgid "Auto"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:984
+#: includes/admin/class-settings-ui.php:1104
+msgid "Light"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:985
 #: includes/admin/class-settings-ui.php:1105
-#: includes/admin/class-settings-ui.php:2730
-msgid "Auto"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:986
-#: includes/admin/class-settings-ui.php:1106
-msgid "Light"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:987
-#: includes/admin/class-settings-ui.php:1107
 msgid "Dark"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:989
+#: includes/admin/class-settings-ui.php:987
 msgid "Select the visual style for the widget."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:994
-#: includes/admin/class-settings-ui.php:1089
+#: includes/admin/class-settings-ui.php:992
+#: includes/admin/class-settings-ui.php:1087
 msgid "Widget Size"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:996
+#: includes/admin/class-settings-ui.php:1111
+msgid "Normal"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:997
+#: includes/admin/class-settings-ui.php:1112
+msgid "Compact"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:998
 #: includes/admin/class-settings-ui.php:1113
-msgid "Normal"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:999
-#: includes/admin/class-settings-ui.php:1114
-msgid "Compact"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:1000
-#: includes/admin/class-settings-ui.php:1115
 msgid "Flexible (100% width)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1002
+#: includes/admin/class-settings-ui.php:1000
 msgid "Select the size used when rendering the widget."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1007
-msgid "Appearance"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:1011
+#: includes/admin/class-settings-ui.php:1009
 msgid "Always"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1012
+#: includes/admin/class-settings-ui.php:1010
 msgid "Interaction Only"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1014
+#: includes/admin/class-settings-ui.php:1012
 msgid "Control how the widget is displayed."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1019
-#: includes/admin/class-settings-ui.php:1090
+#: includes/admin/class-settings-ui.php:1017
+#: includes/admin/class-settings-ui.php:1088
 msgid "Language"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1023
+#: includes/admin/class-settings-ui.php:1021
 msgid "Enter a language code (e.g. \"en\", \"fr\", \"zh-CN\") or use \"auto\" to detect. Common codes: en, es, fr, de, it, pt, ru, ja, ko, zh-CN, zh-TW."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1028
+#: includes/admin/class-settings-ui.php:1026
 msgid "Disable Submit Button"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1029
+#: includes/admin/class-settings-ui.php:1027
 msgid "Keep the submit button inactive until Turnstile is solved."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1040
+#: includes/admin/class-settings-ui.php:1038
 msgid "Lazy Render Widgets"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1041
+#: includes/admin/class-settings-ui.php:1039
 msgid "Only load and render a widget once its form scrolls near the viewport, instead of every widget on the page immediately. Reduces the Cloudflare script's up-front cost and layout shift on pages with below-the-fold forms."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1052
+#: includes/admin/class-settings-ui.php:1050
 msgid "Custom Error Message"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1056
+#: includes/admin/class-settings-ui.php:1054
 msgid "Override the default inline error shown to users when verification fails."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1061
+#: includes/admin/class-settings-ui.php:1059
 msgid "Extra Failure Message"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1065
+#: includes/admin/class-settings-ui.php:1063
 msgid "Optional extra text appended to error messages (e.g., support instructions)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1077
+#: includes/admin/class-settings-ui.php:1075
 msgid "Per-Integration Widget Overrides"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1082
+#: includes/admin/class-settings-ui.php:1080
 msgid "Override the Theme, Widget Size, and Language above for one integration at a time – for example a dark checkout page but a light Elementor popup. Leave a field on \"Inherit global setting\" to keep following the Display Settings above."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1087
-#: includes/admin/class-settings-ui.php:2688
-#: includes/admin/class-settings-ui.php:2840
+#: includes/admin/class-settings-ui.php:1085
+#: includes/admin/class-settings-ui.php:2686
+#: includes/admin/class-settings-ui.php:2838
 msgid "Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1104
-#: includes/admin/class-settings-ui.php:1112
-#: includes/admin/class-settings-ui.php:1120
+#: includes/admin/class-settings-ui.php:1102
+#: includes/admin/class-settings-ui.php:1110
+#: includes/admin/class-settings-ui.php:1118
 msgid "Inherit global setting"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1139
+#: includes/admin/class-settings-ui.php:1137
 msgid "Developer Mode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1147
+#: includes/admin/class-settings-ui.php:1145
 msgid "Development Mode (Warn-only)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1153
+#: includes/admin/class-settings-ui.php:1151
 msgid "Enable warn-only mode (do not block submissions)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1156
+#: includes/admin/class-settings-ui.php:1154
 msgid "Do not block submissions if Turnstile fails. Instead, log the failure and show an inline warning (admins only). Ideal for staging."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1162
+#: includes/admin/class-settings-ui.php:1160
 msgid "Test Mode (per integration)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1178
+#: includes/admin/class-settings-ui.php:1176
 msgid "Warn-only for just the selected integrations, without turning off enforcement everywhere else. Useful for rolling out a new integration or diagnosing one flow without going site-wide warn-only. Ctrl/Cmd-click to select more than one."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1191
+#: includes/admin/class-settings-ui.php:1189
 msgid "Reliability"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1199
+#: includes/admin/class-settings-ui.php:1197
 msgid "Cloudflare outage failsafe"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1206
+#: includes/admin/class-settings-ui.php:1204
 msgid "If Cloudflare Turnstile becomes unreachable, let protected forms submit instead of blocking every visitor."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1209
-msgid "Off by default. When enabled, this plugin independently checks Cloudflare's own status (server-side, cached for 2 minutes) before bypassing verification 2.2.0 – 30 October 2026 a visitor cannot trigger this themselves by simply omitting a token. While active, an alert appears on this settings page and submissions are logged distinctly so you can tell a genuine Cloudflare-verified pass apart from a failsafe bypass. Leave this off if you would rather block submissions entirely during a Cloudflare outage."
+#: includes/admin/class-settings-ui.php:1207
+msgid "Off by default. When enabled, this plugin independently checks Cloudflare's own status (server-side, cached for 2 minutes) before bypassing verification — a visitor cannot trigger this themselves by simply omitting a token. While active, an alert appears on this settings page and submissions are logged distinctly so you can tell a genuine Cloudflare-verified pass apart from a failsafe bypass. Leave this off if you would rather block submissions entirely during a Cloudflare outage."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1230
+#: includes/admin/class-settings-ui.php:1220
+#: includes/admin/class-site-health.php:135
+msgid "Security"
+msgstr ""
+
+#: includes/admin/class-settings-ui.php:1228
 msgid "Enable Replay Protection"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1231
+#: includes/admin/class-settings-ui.php:1229
 msgid "Rejects reused Turnstile tokens for a short period (default 10 minutes). Prevents replays and accidental double-submits."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1243
+#: includes/admin/class-settings-ui.php:1241
 msgid "Enable Honeypot Fallback Field"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1244
+#: includes/admin/class-settings-ui.php:1242
 msgid "Adds a hidden trap field alongside the widget on every integration. Real visitors never see or fill it; a bot that strips JavaScript and blindly fills every field gets blocked before Cloudflare is even contacted."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1263
+#: includes/admin/class-settings-ui.php:1261
 msgid "Account & Login Security"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1271
+#: includes/admin/class-settings-ui.php:1269
 msgid "Login Lockout"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1272
+#: includes/admin/class-settings-ui.php:1270
 msgid "Temporarily blocks further login attempts from an IP address or against a username after too many failures in a row (wrong password or failed Turnstile). Also rate-limits XML-RPC and Application Password logins, which use the same underlying check."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1284
+#: includes/admin/class-settings-ui.php:1282
 msgid "Max Failed Attempts"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1285
+#: includes/admin/class-settings-ui.php:1283
 msgid "Number of failures allowed (per IP and per username) before locking out further attempts."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1293
+#: includes/admin/class-settings-ui.php:1291
 msgid "Lockout Duration (minutes)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1294
+#: includes/admin/class-settings-ui.php:1292
 msgid "How long an IP address or username stays locked out once the limit above is reached."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1302
+#: includes/admin/class-settings-ui.php:1300
 msgid "Disable XML-RPC"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1303
-msgid "Turns off the xmlrpc.php endpoint entirely. Leave this off if you use the Jetpack or WordPress mobile app, or another service that relies on XML-RPC 2.2.0 – 30 October 2026 Login Lockout above still rate-limits any login attempt that comes through it."
+#: includes/admin/class-settings-ui.php:1301
+msgid "Turns off the xmlrpc.php endpoint entirely. Leave this off if you use the Jetpack or WordPress mobile app, or another service that relies on XML-RPC — Login Lockout above still rate-limits any login attempt that comes through it."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1315
+#: includes/admin/class-settings-ui.php:1313
 msgid "Block User Enumeration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1316
+#: includes/admin/class-settings-ui.php:1314
 msgid "Blocks two common ways to discover valid usernames without logging in: the REST API's users list/endpoint, and the legacy \"?author=&lt;id&gt;\" link. Logged-in requests are never affected. Leave this off if you intentionally expose author pages or rely on the users REST route from a logged-out context (e.g. a headless frontend)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1335
+#: includes/admin/class-settings-ui.php:1333
 msgid "Whitelist Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1343
+#: includes/admin/class-settings-ui.php:1341
 msgid "Skip for Logged-in Users"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1344
+#: includes/admin/class-settings-ui.php:1342
 msgid "Useful for membership sites or intranets. Applies to all integrations."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1355
+#: includes/admin/class-settings-ui.php:1353
 msgid "IP Address Whitelist"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1359
+#: includes/admin/class-settings-ui.php:1357
 msgid "One per line. Supports exact IPs, wildcards (e.g. 203.0.113.*) and CIDR (e.g. 203.0.113.0/24, 2001:db8::/32)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1364
+#: includes/admin/class-settings-ui.php:1362
 msgid "User Agent Whitelist"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1368
+#: includes/admin/class-settings-ui.php:1366
 msgid "One per line. Supports * wildcards. Matching agents skip loading the widget on page views (e.g. uptime monitors, crawlers). Because user agents can be spoofed, this never exempts a form submission from verification."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1380
+#: includes/admin/class-settings-ui.php:1378
 msgid "Reverse Proxy / Cloudflare"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1388
+#: includes/admin/class-settings-ui.php:1386
 msgid "Trust Cloudflare/Proxy Headers"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1389
+#: includes/admin/class-settings-ui.php:1387
 msgid "When enabled, the plugin will trust CF-Connecting-IP / X-Forwarded-For (etc.) only if the request comes from a trusted proxy below. Otherwise, REMOTE_ADDR is used."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1400
+#: includes/admin/class-settings-ui.php:1398
 msgid "Trusted Proxy IPs (one per line)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1405
+#: includes/admin/class-settings-ui.php:1403
 msgid "Accepts IPv4/IPv6 or CIDR ranges, e.g. 203.0.113.10 or 2001:db8::/32. Only when REMOTE_ADDR matches one of these will proxy headers be used."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1418
+#: includes/admin/class-settings-ui.php:1416
 msgid "WordPress Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1423
+#: includes/admin/class-settings-ui.php:1421
 msgid "Renders Turnstile on core WordPress forms:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1424
+#: includes/admin/class-settings-ui.php:1422
 msgid "Login, Register, Lost Password, Reset Password, and Comments."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1429
+#: includes/admin/class-settings-ui.php:1427
 msgid "Enable for WordPress Core Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1430
+#: includes/admin/class-settings-ui.php:1428
 msgid "Adds a Turnstile widget to the forms listed below and validates on POST only."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1442
+#: includes/admin/class-settings-ui.php:1440
 msgid "Injection Mode – WordPress Core"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1444
-#: includes/admin/class-settings-ui.php:1660
-#: includes/admin/class-settings-ui.php:1771
-#: includes/admin/class-settings-ui.php:1797
-#: includes/admin/class-settings-ui.php:1833
-#: includes/admin/class-settings-ui.php:1867
-#: includes/admin/class-settings-ui.php:1901
-#: includes/admin/class-settings-ui.php:1935
-#: includes/admin/class-settings-ui.php:1969
-#: includes/admin/class-settings-ui.php:2003
-#: includes/admin/class-settings-ui.php:2037
-#: includes/admin/class-settings-ui.php:2071
-#: includes/admin/class-settings-ui.php:2105
-#: includes/admin/class-settings-ui.php:2140
-#: includes/admin/class-settings-ui.php:2174
+#: includes/admin/class-settings-ui.php:1442
+#: includes/admin/class-settings-ui.php:1658
+#: includes/admin/class-settings-ui.php:1769
+#: includes/admin/class-settings-ui.php:1795
+#: includes/admin/class-settings-ui.php:1831
+#: includes/admin/class-settings-ui.php:1865
+#: includes/admin/class-settings-ui.php:1899
+#: includes/admin/class-settings-ui.php:1933
+#: includes/admin/class-settings-ui.php:1967
+#: includes/admin/class-settings-ui.php:2001
+#: includes/admin/class-settings-ui.php:2035
+#: includes/admin/class-settings-ui.php:2069
+#: includes/admin/class-settings-ui.php:2103
+#: includes/admin/class-settings-ui.php:2138
+#: includes/admin/class-settings-ui.php:2172
 msgid "Auto-inject (default)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1445
-#: includes/admin/class-settings-ui.php:1661
-#: includes/admin/class-settings-ui.php:1772
-#: includes/admin/class-settings-ui.php:1798
-#: includes/admin/class-settings-ui.php:1834
-#: includes/admin/class-settings-ui.php:1868
-#: includes/admin/class-settings-ui.php:1902
-#: includes/admin/class-settings-ui.php:1936
-#: includes/admin/class-settings-ui.php:1970
-#: includes/admin/class-settings-ui.php:2004
-#: includes/admin/class-settings-ui.php:2038
-#: includes/admin/class-settings-ui.php:2072
-#: includes/admin/class-settings-ui.php:2106
-#: includes/admin/class-settings-ui.php:2141
-#: includes/admin/class-settings-ui.php:2175
+#: includes/admin/class-settings-ui.php:1443
+#: includes/admin/class-settings-ui.php:1659
+#: includes/admin/class-settings-ui.php:1770
+#: includes/admin/class-settings-ui.php:1796
+#: includes/admin/class-settings-ui.php:1832
+#: includes/admin/class-settings-ui.php:1866
+#: includes/admin/class-settings-ui.php:1900
+#: includes/admin/class-settings-ui.php:1934
+#: includes/admin/class-settings-ui.php:1968
+#: includes/admin/class-settings-ui.php:2002
+#: includes/admin/class-settings-ui.php:2036
+#: includes/admin/class-settings-ui.php:2070
+#: includes/admin/class-settings-ui.php:2104
+#: includes/admin/class-settings-ui.php:2139
+#: includes/admin/class-settings-ui.php:2173
 msgid "Shortcode only"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1447
+#: includes/admin/class-settings-ui.php:1445
 msgid "When set to “Shortcode only”, automatic injection is disabled for WordPress core forms. Use the [kitgenix_turnstile] shortcode in any custom templates/forms that support shortcodes."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1454
-#: includes/admin/class-settings-ui.php:1621
-#: includes/admin/class-settings-ui.php:1732
+#: includes/admin/class-settings-ui.php:1452
+#: includes/admin/class-settings-ui.php:1619
+#: includes/admin/class-settings-ui.php:1730
 msgid "Login Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1455
+#: includes/admin/class-settings-ui.php:1453
 msgid "wp-login.php and wp_login_form()-powered custom login screens – below the password field."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1466
-#: includes/admin/class-settings-ui.php:1633
-#: includes/admin/class-settings-ui.php:1744
+#: includes/admin/class-settings-ui.php:1464
+#: includes/admin/class-settings-ui.php:1631
+#: includes/admin/class-settings-ui.php:1742
 msgid "Registration Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1467
+#: includes/admin/class-settings-ui.php:1465
 msgid "wp-login.php?action=register – above the submit button."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1478
-#: includes/admin/class-settings-ui.php:1756
+#: includes/admin/class-settings-ui.php:1476
+#: includes/admin/class-settings-ui.php:1754
 msgid "Password Reset Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1479
+#: includes/admin/class-settings-ui.php:1477
 msgid "Lost/Reset password screens – beneath email/new password fields."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1490
+#: includes/admin/class-settings-ui.php:1488
 msgid "Comments Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1491
+#: includes/admin/class-settings-ui.php:1489
 msgid "Below standard WordPress comment fields (for guests and logged-in users). WooCommerce product reviews have a separate setting below."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1513
+#: includes/admin/class-settings-ui.php:1511
 msgid "BuddyPress Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1518
+#: includes/admin/class-settings-ui.php:1516
 msgid "Adds Turnstile to BuddyPress registration and validates submissions server-side."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1522
+#: includes/admin/class-settings-ui.php:1520
 msgid "Enable for BuddyPress"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1549
+#: includes/admin/class-settings-ui.php:1547
 msgid "bbPress Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1554
+#: includes/admin/class-settings-ui.php:1552
 msgid "Adds Turnstile to bbPress topic and reply forms and validates submissions server-side."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1558
+#: includes/admin/class-settings-ui.php:1556
 msgid "Enable for bbPress"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1582
+#: includes/admin/class-settings-ui.php:1580
 msgid "Easy Digital Downloads Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1588
+#: includes/admin/class-settings-ui.php:1586
 msgid "Protects Easy Digital Downloads checkout and account-related forms (Login, Registration, Profile Editor) with Cloudflare Turnstile. Each toggle below covers both the classic shortcode and the matching Gutenberg block (e.g. the [edd_login] shortcode and the Login Form block)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1593
+#: includes/admin/class-settings-ui.php:1591
 msgid "Enable for Easy Digital Downloads"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1604
+#: includes/admin/class-settings-ui.php:1602
 msgid "Checkout & Account Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1605
+#: includes/admin/class-settings-ui.php:1603
 msgid "EDD Purchase form (checkout), Login / Register areas, and Profile Editor."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1609
+#: includes/admin/class-settings-ui.php:1607
 msgid "Checkout Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1610
+#: includes/admin/class-settings-ui.php:1608
 msgid "Purchase form (Complete Purchase button) on EDD checkout. Covers both the [download_checkout] shortcode and the Checkout block."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1622
+#: includes/admin/class-settings-ui.php:1620
 msgid "EDD login form (including the checkout login area). Covers both the [edd_login] shortcode and the Login Form block."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1634
+#: includes/admin/class-settings-ui.php:1632
 msgid "EDD registration form (standalone and at checkout). Covers both the [edd_register] shortcode and the Registration Form block."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1645
+#: includes/admin/class-settings-ui.php:1643
 msgid "Profile / Account Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1646
+#: includes/admin/class-settings-ui.php:1644
 msgid "EDD Profile Editor (account details form). Covers both the [edd_profile_editor] shortcode and the Profile Editor block."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1658
+#: includes/admin/class-settings-ui.php:1656
 msgid "Injection Mode – Easy Digital Downloads"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1663
+#: includes/admin/class-settings-ui.php:1661
 msgid "When set to \"Shortcode only\", automatic widget injection is skipped on EDD forms. Use the [kitgenix_turnstile] shortcode where your form allows custom HTML or shortcodes."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1679
+#: includes/admin/class-settings-ui.php:1677
 msgid "WooCommerce Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1685
+#: includes/admin/class-settings-ui.php:1683
 msgid "Manage protection for WooCommerce checkout, product reviews, and account flows. Use separate controls for Classic vs Blocks checkout."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1690
+#: includes/admin/class-settings-ui.php:1688
 msgid "Enable for WooCommerce Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1701
+#: includes/admin/class-settings-ui.php:1699
 msgid "WooCommerce Classic"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1702
+#: includes/admin/class-settings-ui.php:1700
 msgid "Classic Checkout, product review forms, and My Account screens (Login, Registration, Lost/Reset Password)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1706
+#: includes/admin/class-settings-ui.php:1704
 msgid "Checkout Form (Classic)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1707
+#: includes/admin/class-settings-ui.php:1705
 msgid "Classic checkout only: places the widget before the “Place order” button. This toggle does not control Blocks checkout."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1709
+#: includes/admin/class-settings-ui.php:1707
 msgid "For Blocks checkout, use the “Blocks Checkout” injection options below."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1720
+#: includes/admin/class-settings-ui.php:1718
 msgid "Product Reviews"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1721
+#: includes/admin/class-settings-ui.php:1719
 msgid "Single product review form, including themes or extensions that submit through the standard WooCommerce review/comment flow."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1733
+#: includes/admin/class-settings-ui.php:1731
 msgid "My Account → Login."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1745
+#: includes/admin/class-settings-ui.php:1743
 msgid "My Account → Register."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1757
+#: includes/admin/class-settings-ui.php:1755
 msgid "My Account → Lost/Reset password."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1769
+#: includes/admin/class-settings-ui.php:1767
 msgid "Injection Mode – Classic"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1775
+#: includes/admin/class-settings-ui.php:1773
 msgid "WooCommerce Pay for Order"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1776
+#: includes/admin/class-settings-ui.php:1774
 msgid "Order-payment links (Orders → Customer payment page, and failed or pending payment retries). Controlled separately from checkout."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1780
+#: includes/admin/class-settings-ui.php:1778
 msgid "Pay for Order Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1781
+#: includes/admin/class-settings-ui.php:1779
 msgid "Places the widget before the “Pay for order” button and verifies it before the payment gateway is contacted, helping stop card-testing through shared payment links. Works whether the checkout toggles above are on or off, and is always auto-injected because the payment page has no editable content for a shortcode."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1792
+#: includes/admin/class-settings-ui.php:1790
 msgid "WooCommerce Blocks (Store API)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1793
+#: includes/admin/class-settings-ui.php:1791
 msgid "Blocks Checkout is supported via a JS bridge that attaches the token to Store API requests, with validation via REST pre-dispatch."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1795
+#: includes/admin/class-settings-ui.php:1793
 msgid "Injection Mode – Blocks Checkout"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1800
+#: includes/admin/class-settings-ui.php:1798
 msgid "Unchecking “Checkout Form (Classic)” does not affect Blocks Checkout. Switch Blocks to “Shortcode only” to disable auto-injection."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1812
+#: includes/admin/class-settings-ui.php:1810
 msgid "Elementor Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1817
+#: includes/admin/class-settings-ui.php:1815
 msgid "Elementor Pro Forms: container renders after fields; server-side validation via Elementor hooks. Elementor (free): auto-injection above the submit button."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1821
+#: includes/admin/class-settings-ui.php:1819
 msgid "Enable for Elementor Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1836
+#: includes/admin/class-settings-ui.php:1834
 msgid "Use the shortcode in custom HTML to manually place the widget when Shortcode only is selected."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1847
+#: includes/admin/class-settings-ui.php:1845
 msgid "WPForms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1852
+#: includes/admin/class-settings-ui.php:1850
 msgid "Widget renders near the submit area; server-side validation uses WPForms process hook (works with AJAX)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1856
+#: includes/admin/class-settings-ui.php:1854
 msgid "Enable for WPForms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1870
+#: includes/admin/class-settings-ui.php:1868
 msgid "Place the shortcode in a custom HTML field or form content. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1881
+#: includes/admin/class-settings-ui.php:1879
 msgid "Fluent Forms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1886
+#: includes/admin/class-settings-ui.php:1884
 msgid "Widget is inserted before the submit button; AJAX-friendly validation via Fluent’s submit filter."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1890
+#: includes/admin/class-settings-ui.php:1888
 msgid "Enable for Fluent Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1904
+#: includes/admin/class-settings-ui.php:1902
 msgid "Add the shortcode to a custom HTML field or HTML block in your form. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1915
+#: includes/admin/class-settings-ui.php:1913
 msgid "Gravity Forms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1920
+#: includes/admin/class-settings-ui.php:1918
 msgid "Widget renders immediately before the submit button; server-side validation sets the top-level error container."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1924
+#: includes/admin/class-settings-ui.php:1922
 msgid "Enable for Gravity Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1938
+#: includes/admin/class-settings-ui.php:1936
 msgid "Place the shortcode inside an HTML block or custom HTML field in Gravity Forms when supported. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1949
+#: includes/admin/class-settings-ui.php:1947
 msgid "Formidable Forms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1954
+#: includes/admin/class-settings-ui.php:1952
 msgid "Widget renders before the submit button; validation runs during entry validation."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1958
+#: includes/admin/class-settings-ui.php:1956
 msgid "Enable for Formidable Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1972
+#: includes/admin/class-settings-ui.php:1970
 msgid "Insert the shortcode into a HTML field or custom content area in Formidable Forms. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1983
+#: includes/admin/class-settings-ui.php:1981
 msgid "Contact Form 7 Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1988
+#: includes/admin/class-settings-ui.php:1986
 msgid "Widget is injected before the first submit control; validation uses the CF7 validation filter (AJAX and non-AJAX)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:1992
+#: includes/admin/class-settings-ui.php:1990
 msgid "Enable for Contact Form 7"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2006
+#: includes/admin/class-settings-ui.php:2004
 msgid "While CF7 auto-inject remains the default, you can place the shortcode in a HTML field or form content to control widget placement. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2017
+#: includes/admin/class-settings-ui.php:2015
 msgid "Forminator Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2022
+#: includes/admin/class-settings-ui.php:2020
 msgid "Widget is added alongside the submit markup; validation uses Forminator’s submit errors filter (AJAX-safe)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2026
+#: includes/admin/class-settings-ui.php:2024
 msgid "Enable for Forminator Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2040
+#: includes/admin/class-settings-ui.php:2038
 msgid "Paste the shortcode into a custom HTML block or field in Forminator; when present the plugin will not auto-inject a second widget. When Shortcode only is selected, auto-inject is disabled for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2051
+#: includes/admin/class-settings-ui.php:2049
 msgid "Jetpack Forms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2056
+#: includes/admin/class-settings-ui.php:2054
 msgid "Widget is injected into Jetpack contact forms; validation occurs via the spam check hook and blocks submission with a surfaced error."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2060
+#: includes/admin/class-settings-ui.php:2058
 msgid "Enable for Jetpack Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2074
+#: includes/admin/class-settings-ui.php:2072
 msgid "Add the shortcode to a custom HTML area if Jetpack supports it. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2085
+#: includes/admin/class-settings-ui.php:2083
 msgid "Kadence Forms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2090
+#: includes/admin/class-settings-ui.php:2088
 msgid "Widget is prepended before the submit button in Kadence Blocks Form; validation returns a form-level error without killing AJAX."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2094
+#: includes/admin/class-settings-ui.php:2092
 msgid "Enable for Kadence Forms (Kadence Blocks)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2108
+#: includes/admin/class-settings-ui.php:2106
 msgid "Use the shortcode inside a custom HTML field or block in Kadence Forms. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2119
+#: includes/admin/class-settings-ui.php:2117
 msgid "JetFormBuilder Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2124
+#: includes/admin/class-settings-ui.php:2122
 msgid "Widget renders near the submit button; server-side validation runs during JetFormBuilder submit handling (AJAX compatible)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2125
+#: includes/admin/class-settings-ui.php:2123
 msgid "Note: JetFormBuilder can also enable its own CAPTCHA/Turnstile. If you enable both, you may see a “Turnstile is being loaded more than once” notice after saving. That notice is just a compatibility warning (two different components are enqueueing Cloudflare’s api.js). It’s safe to dismiss, but for best reliability you should use one Turnstile provider per form and disable the other loader to avoid occasional rendering/callback issues."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2129
+#: includes/admin/class-settings-ui.php:2127
 msgid "Enable for JetFormBuilder"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2143
+#: includes/admin/class-settings-ui.php:2141
 msgid "Place the shortcode in a custom HTML field or block in your form. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2154
+#: includes/admin/class-settings-ui.php:2152
 msgid "Ninja Forms Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2159
+#: includes/admin/class-settings-ui.php:2157
 msgid "Ninja Forms renders forms client-side, so the widget is injected via a small footer script rather than server-rendered HTML; server-side validation runs during Ninja Forms submission processing."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2163
+#: includes/admin/class-settings-ui.php:2161
 msgid "Enable for Ninja Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2177
+#: includes/admin/class-settings-ui.php:2175
 msgid "Place the shortcode in an HTML field in your form. When Shortcode only is selected, the plugin will not auto-inject for this integration."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2188
+#: includes/admin/class-settings-ui.php:2186
 msgid "MailPoet Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2193
+#: includes/admin/class-settings-ui.php:2191
 msgid "Injects Turnstile above the MailPoet submit button and validates newsletter subscriptions server-side before the subscriber is created."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2197
+#: includes/admin/class-settings-ui.php:2195
 msgid "Enable for MailPoet Forms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2217
+#: includes/admin/class-settings-ui.php:2215
 msgid "Ultimate Member Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2222
+#: includes/admin/class-settings-ui.php:2220
 msgid "Adds Turnstile to Ultimate Member login, registration, and password reset flows using Ultimate Member’s own validation hooks."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2226
+#: includes/admin/class-settings-ui.php:2224
 msgid "Enable for Ultimate Member"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2246
+#: includes/admin/class-settings-ui.php:2244
 msgid "MemberPress Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2251
+#: includes/admin/class-settings-ui.php:2249
 msgid "Protects MemberPress signup and checkout forms by rendering Turnstile before submission and validating the signup request server-side."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2252
+#: includes/admin/class-settings-ui.php:2250
 msgid "If you also use MemberPress login forms that rely on WordPress authentication, keep the WordPress Login integration enabled as well."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2256
+#: includes/admin/class-settings-ui.php:2254
 msgid "Enable for MemberPress"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2276
+#: includes/admin/class-settings-ui.php:2274
 msgid "Paid Memberships Pro Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2281
+#: includes/admin/class-settings-ui.php:2279
 msgid "Adds Turnstile to Paid Memberships Pro checkout and registration screens and blocks checkout when verification fails."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2285
+#: includes/admin/class-settings-ui.php:2283
 msgid "Enable for Paid Memberships Pro"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2305
+#: includes/admin/class-settings-ui.php:2303
 msgid "wpDiscuz Integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2310
+#: includes/admin/class-settings-ui.php:2308
 msgid "Protects wpDiscuz comment and reply forms with Turnstile using wpDiscuz-specific hooks, without relying on the standard WordPress comment form placement."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2314
+#: includes/admin/class-settings-ui.php:2312
 msgid "Enable for wpDiscuz"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2373
+#: includes/admin/class-settings-ui.php:2371
 msgid "Turnstile checks"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2375
+#: includes/admin/class-settings-ui.php:2373
 msgid "Verification attempts already processed on your site."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2378
+#: includes/admin/class-settings-ui.php:2376
 msgid "Verified users"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2380
+#: includes/admin/class-settings-ui.php:2378
 msgid "Legitimate visitors who cleared protection successfully."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2383
+#: includes/admin/class-settings-ui.php:2381
 msgid "Blocked attempts"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2385
+#: includes/admin/class-settings-ui.php:2383
 msgid "Genuinely rejected submissions – excludes routine retries below, which are not a security signal."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2388
+#: includes/admin/class-settings-ui.php:2386
 msgid "Retry events"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2390
+#: includes/admin/class-settings-ui.php:2388
 msgid "Stale page caches, slow widget loads, and resubmits – expected on any site, not blocked attempts."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2393
+#: includes/admin/class-settings-ui.php:2391
 msgid "Challenge friction"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2395
+#: includes/admin/class-settings-ui.php:2393
 msgid "Retry events as a share of total checks, useful for spotting conversion drag."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2402
+#: includes/admin/class-settings-ui.php:2400
 msgid "Protection health"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2403
+#: includes/admin/class-settings-ui.php:2401
 msgid "An at-a-glance status combining configuration checks, recent verification activity, and known failure patterns. More than one state can apply at once."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2422
+#: includes/admin/class-settings-ui.php:2420
 msgid "Active protection alerts"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2423
+#: includes/admin/class-settings-ui.php:2421
 msgid "Automatic alerts flag sudden verification failures, blocked siteverify calls, and duplicate Turnstile loaders before they turn into silent form outages."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2429
+#: includes/admin/class-settings-ui.php:2427
 msgid "No active Turnstile alert thresholds are currently breached. Recent verification activity looks healthy based on the stored diagnostic window."
 msgstr ""
 
 #. translators: %s: local date and time when the alert was detected.
-#: includes/admin/class-settings-ui.php:2441
+#: includes/admin/class-settings-ui.php:2439
 #, php-format
 msgid "Detected: %s"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2461
+#: includes/admin/class-settings-ui.php:2459
 msgid "Your site impact"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2462
+#: includes/admin/class-settings-ui.php:2460
 msgid "These stats show how CAPTCHA for Cloudflare Turnstile is currently working on your site:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2479
+#: includes/admin/class-settings-ui.php:2477
 msgid "Challenge performance"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2480
+#: includes/admin/class-settings-ui.php:2478
 msgid "How long Cloudflare takes to answer each server-side verification, and which forms are seeing more unsuccessful checks than before. Only daily counts, response times and Cloudflare error codes are kept – never tokens, IP addresses or anything a visitor typed – and data older than 60 days is deleted automatically."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2483
+#: includes/admin/class-settings-ui.php:2481
 msgid "Report period"
 msgstr ""
 
 #. translators: %d: number of days in the report period.
-#: includes/admin/class-settings-ui.php:2488
+#: includes/admin/class-settings-ui.php:2486
 #, php-format
 msgid "Last %d day"
 msgid_plural "Last %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings-ui.php:2499
+#: includes/admin/class-settings-ui.php:2497
 msgid "Reset all challenge performance data?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2499
+#: includes/admin/class-settings-ui.php:2497
 msgid "Reset performance data"
 msgstr ""
 
 #. translators: %s: duration in milliseconds.
-#: includes/admin/class-settings-ui.php:2515
+#: includes/admin/class-settings-ui.php:2513
 #, php-format
 msgid "Over %s ms"
 msgstr ""
 
 #. translators: %s: duration in milliseconds.
-#: includes/admin/class-settings-ui.php:2518
+#: includes/admin/class-settings-ui.php:2516
 #, php-format
 msgid "Under %s ms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2525
+#: includes/admin/class-settings-ui.php:2523
 msgid "No Turnstile checks recorded in this period yet. Figures appear here as soon as a protected form is submitted."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2529
+#: includes/admin/class-settings-ui.php:2527
 msgid "Average response time"
 msgstr ""
 
 #. translators: %s: number of timed Cloudflare verification calls.
-#: includes/admin/class-settings-ui.php:2534
+#: includes/admin/class-settings-ui.php:2532
 #, php-format
 msgid "Mean Cloudflare siteverify round trip across %s timed checks."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2539
+#: includes/admin/class-settings-ui.php:2537
 msgid "95% of responses"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2541
+#: includes/admin/class-settings-ui.php:2539
 msgid "The time 95% of verifications finished within, from grouped timings."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2544
+#: includes/admin/class-settings-ui.php:2542
 msgid "Slow responses"
 msgstr ""
 
 #. translators: 1: slow threshold in milliseconds, 2: percentage of timed checks, 3: slowest response in milliseconds.
-#: includes/admin/class-settings-ui.php:2549
+#: includes/admin/class-settings-ui.php:2547
 #, php-format
 msgid "Took longer than %1$s ms (%2$s%% of timed checks). Slowest: %3$s."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2555
+#: includes/admin/class-settings-ui.php:2553
 msgid "Unsuccessful checks"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2562
+#: includes/admin/class-settings-ui.php:2560
 msgid "Failures plus retries, as a share of all checks. No earlier period to compare against yet."
 msgstr ""
 
 #. translators: %s: failure rate percentage in the previous period.
-#: includes/admin/class-settings-ui.php:2565
+#: includes/admin/class-settings-ui.php:2563
 #, php-format
 msgid "Failures plus retries, as a share of all checks. Previous period: %s%%."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2574
+#: includes/admin/class-settings-ui.php:2572
 msgid "Average response time per day"
 msgstr ""
 
 #. translators: 1: average duration in milliseconds, 2: number of timed checks.
-#: includes/admin/class-settings-ui.php:2582
+#: includes/admin/class-settings-ui.php:2580
 #, php-format
 msgid "%1$s ms average (%2$s checks)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2583
+#: includes/admin/class-settings-ui.php:2581
 msgid "No timed checks"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2585
+#: includes/admin/class-settings-ui.php:2583
 msgid "Average Cloudflare response time per day"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2590
+#: includes/admin/class-settings-ui.php:2588
 msgid "Unsuccessful checks per day (%)"
 msgstr ""
 
 #. translators: 1: failure percentage, 2: unsuccessful checks, 3: total checks.
-#: includes/admin/class-settings-ui.php:2597
+#: includes/admin/class-settings-ui.php:2595
 #, php-format
 msgid "%1$s%% unsuccessful (%2$s of %3$s checks)"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2599
+#: includes/admin/class-settings-ui.php:2597
 msgid "Unsuccessful Turnstile checks per day"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2606
+#: includes/admin/class-settings-ui.php:2604
 msgid "Export performance CSV"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2607
+#: includes/admin/class-settings-ui.php:2605
 msgid "Forms are sorted by unsuccessful rate. Trend compares with the same number of days immediately before; changes under 5 percentage points count as steady."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2613
+#: includes/admin/class-settings-ui.php:2611
 msgid "Form"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2614
-#: includes/admin/class-settings-ui.php:2691
+#: includes/admin/class-settings-ui.php:2612
+#: includes/admin/class-settings-ui.php:2689
 msgid "Checks"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2615
-#: includes/admin/class-settings-ui.php:2693
+#: includes/admin/class-settings-ui.php:2613
+#: includes/admin/class-settings-ui.php:2691
 msgid "Failures"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2616
-#: includes/admin/class-settings-ui.php:2694
+#: includes/admin/class-settings-ui.php:2614
+#: includes/admin/class-settings-ui.php:2692
 msgid "Retries"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2617
+#: includes/admin/class-settings-ui.php:2615
 msgid "Unsuccessful"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2618
+#: includes/admin/class-settings-ui.php:2616
 msgid "Trend"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2619
+#: includes/admin/class-settings-ui.php:2617
 msgid "Avg response"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2620
+#: includes/admin/class-settings-ui.php:2618
 msgid "Slowest"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2621
+#: includes/admin/class-settings-ui.php:2619
 msgid "Top error codes"
 msgstr ""
 
 #. translators: %s: failure rate percentage in the previous period.
-#: includes/admin/class-settings-ui.php:2641
+#: includes/admin/class-settings-ui.php:2639
 #, php-format
 msgid "Previously %s%%"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2670
+#: includes/admin/class-settings-ui.php:2668
 msgid "Integration health matrix"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2671
+#: includes/admin/class-settings-ui.php:2669
 msgid "Whether each protected flow is enabled and how it injects the widget, alongside passes, failures, retry-driven friction, and the latest outcome – so you can spot broken or misconfigured rollouts quickly."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2674
+#: includes/admin/class-settings-ui.php:2672
 msgid "Export analytics CSV"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2675
+#: includes/admin/class-settings-ui.php:2673
 msgid "Retries count recoverable friction – stale nonces, expired, missing, duplicate, or replayed challenges – and are excluded from Failures. Friction is retries divided by total checks."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2678
+#: includes/admin/class-settings-ui.php:2676
 msgid "No integration analytics recorded yet. Submit a protected form to start building comparison data."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2682
+#: includes/admin/class-settings-ui.php:2680
 msgid "Search integrations…"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2689
-msgid "Protection"
-msgstr ""
-
 #: includes/admin/class-settings-ui.php:2690
-msgid "Mode"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:2692
 msgid "Passes"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2695
+#: includes/admin/class-settings-ui.php:2693
 msgid "Friction"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2696
+#: includes/admin/class-settings-ui.php:2694
 msgid "Latest outcome"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2715
+#: includes/admin/class-settings-ui.php:2713
 msgid "N/A"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2717
+#: includes/admin/class-settings-ui.php:2715
+#: includes/core/two-factor/class-two-factor.php:884
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2719
+#: includes/admin/class-settings-ui.php:2717
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2728
+#: includes/admin/class-settings-ui.php:2726
 msgid "Shortcode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2740
+#: includes/admin/class-settings-ui.php:2738
 msgid "Success"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2740
+#: includes/admin/class-settings-ui.php:2738
 msgid "Failure"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2753
+#: includes/admin/class-settings-ui.php:2751
 msgid "No matching integrations"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2761
+#: includes/admin/class-settings-ui.php:2759
 msgid "Recent diagnostic log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2762
+#: includes/admin/class-settings-ui.php:2760
 msgid "A privacy-safe record of recent Turnstile checks, with a plain-English note for each outcome. IP addresses, request URIs, and submitted values are never stored."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2772
+#: includes/admin/class-settings-ui.php:2770
 msgid "Clear all log entries?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2772
+#: includes/admin/class-settings-ui.php:2770
 msgid "Clear log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2783
+#: includes/admin/class-settings-ui.php:2781
 msgid "Auto-delete logs after"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2785
+#: includes/admin/class-settings-ui.php:2783
 msgid "7 days"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2786
+#: includes/admin/class-settings-ui.php:2784
 msgid "14 days"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2787
+#: includes/admin/class-settings-ui.php:2785
 msgid "30 days"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:2789
-msgid "Save"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:2791
 msgid "Log entries older than the selected period are removed automatically."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2795
+#: includes/admin/class-settings-ui.php:2793
 msgid "No events logged yet"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2796
+#: includes/admin/class-settings-ui.php:2794
 msgid "Turnstile verification activity will appear here as it happens."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2802
+#: includes/admin/class-settings-ui.php:2800
 msgid "Search log…"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2805
+#: includes/admin/class-settings-ui.php:2803
 msgid "Filter by integration"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2807
+#: includes/admin/class-settings-ui.php:2805
 msgid "All integrations"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2812
+#: includes/admin/class-settings-ui.php:2810
 msgid "Filter by result"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2814
+#: includes/admin/class-settings-ui.php:2812
 msgid "All results"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2815
-#: includes/admin/class-settings-ui.php:2861
+#: includes/admin/class-settings-ui.php:2813
+#: includes/admin/class-settings-ui.php:2859
 msgid "Passed"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2816
-#: includes/admin/class-settings-ui.php:2861
+#: includes/admin/class-settings-ui.php:2814
+#: includes/admin/class-settings-ui.php:2859
 msgid "Failed"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2818
+#: includes/admin/class-settings-ui.php:2816
 msgid "Filter by category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2820
+#: includes/admin/class-settings-ui.php:2818
 msgid "All categories"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2825
+#: includes/admin/class-settings-ui.php:2823
 msgid "Filter by time period"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2827
+#: includes/admin/class-settings-ui.php:2825
 msgid "All time"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2828
+#: includes/admin/class-settings-ui.php:2826
 msgid "Last hour"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:2829
-msgid "Last 24 hours"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:2830
-msgid "Last 7 days"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:2831
 msgid "Last 30 days"
 msgstr ""
 
 #: includes/admin/class-settings-ui.php:2839
-msgid "Time"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:2841
 msgid "Result"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2842
-#: includes/admin/class-settings-ui.php:2878
+#: includes/admin/class-settings-ui.php:2840
+#: includes/admin/class-settings-ui.php:2876
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2843
+#: includes/admin/class-settings-ui.php:2841
 msgid "Latency"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2844
+#: includes/admin/class-settings-ui.php:2842
 msgid "Note"
 msgstr ""
 
 #. translators: %d: siteverify round-trip time in milliseconds.
-#: includes/admin/class-settings-ui.php:2863
-#: includes/core/class-turnstile-validator.php:1829
+#: includes/admin/class-settings-ui.php:2861
+#: includes/core/class-turnstile-validator.php:1986
 #, php-format
 msgid "%dms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2870
+#: includes/admin/class-settings-ui.php:2868
 msgid "No matching log entries"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2879
+#: includes/admin/class-settings-ui.php:2877
 msgid "What it means"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2880
+#: includes/admin/class-settings-ui.php:2878
 msgid "Action needed?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2886
+#: includes/admin/class-settings-ui.php:2884
 msgid "Cloudflare verified the challenge – legitimate submission."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2887
+#: includes/admin/class-settings-ui.php:2885
 msgid "None."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2891
+#: includes/admin/class-settings-ui.php:2889
 msgid "A hidden trap field on the form was filled in."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2892
+#: includes/admin/class-settings-ui.php:2890
 msgid "Almost always an automated bot – real visitors never see this field. No action needed."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2896
+#: includes/admin/class-settings-ui.php:2894
 msgid "The WP security (nonce) token was stale. Most common on cached pages or after a login/session change."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2897
+#: includes/admin/class-settings-ui.php:2895
 msgid "Usually a false positive – NOT necessarily a bot. If frequent, exclude My Account and login pages from your page cache."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2901
+#: includes/admin/class-settings-ui.php:2899
 msgid "No Turnstile token reached the server. The widget may not have finished loading before the form was submitted, or JS was blocked."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2902
+#: includes/admin/class-settings-ui.php:2900
 msgid "If happening for real users, check for JS errors or a slow CDN. Could also be a bot posting the form directly."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2906
+#: includes/admin/class-settings-ui.php:2904
 msgid "A token was submitted but Cloudflare rejected it as invalid or malformed."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2907
+#: includes/admin/class-settings-ui.php:2905
 msgid "Likely a bot-crafted submission. No action needed – the block is working correctly."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2911
-#: includes/core/class-turnstile-validator.php:1782
+#: includes/admin/class-settings-ui.php:2909
+#: includes/core/class-turnstile-validator.php:1939
 msgid "Token expired before server verification, or was already used in a previous request."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2912
+#: includes/admin/class-settings-ui.php:2910
 msgid "Normal for users who leave the page open for a long time. The user can refresh and try again."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2916
+#: includes/admin/class-settings-ui.php:2914
 msgid "The same Turnstile token was submitted more than once."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2917
+#: includes/admin/class-settings-ui.php:2915
 msgid "Likely a replay attack. The block is working correctly."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2921
+#: includes/admin/class-settings-ui.php:2919
 msgid "Plugin secret key or site key is missing or incorrect."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2922
+#: includes/admin/class-settings-ui.php:2920
 msgid "Go to Settings → Cloudflare Turnstile and verify both keys match your Cloudflare dashboard."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2926
+#: includes/admin/class-settings-ui.php:2924
 msgid "Plugin could not reach Cloudflare's verify endpoint (timeout or DNS issue)."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2927
+#: includes/admin/class-settings-ui.php:2925
 msgid "Check your server's outbound connectivity to challenges.cloudflare.com. Usually transient."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2931
+#: includes/admin/class-settings-ui.php:2929
 msgid "Cloudflare's verification service returned a temporary error."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2932
+#: includes/admin/class-settings-ui.php:2930
 msgid "Usually resolves on its own. Monitor if it persists."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2937
+#: includes/admin/class-settings-ui.php:2935
 msgid "Copy recent log"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2938
+#: includes/admin/class-settings-ui.php:2936
 msgid "Export recent log CSV"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2939
+#: includes/admin/class-settings-ui.php:2937
 msgid "Stored recent events:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2952
+#: includes/admin/class-settings-ui.php:2950
 msgid "Copy plugin link:"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2957
+#: includes/admin/class-settings-ui.php:2955
 msgid "Support Kitgenix"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2958
+#: includes/admin/class-settings-ui.php:2956
 msgid "Help us keep building"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2959
+#: includes/admin/class-settings-ui.php:2957
 msgid "Every login, comment, checkout, and contact form on your site gets checked against Cloudflare Turnstile before it reaches you, filtering out bots and spam while genuine visitors barely notice it is there. If it is keeping junk out of your inbox, a donation goes straight back into keeping the plugin maintained and ready for the next Cloudflare or WordPress update."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2962
+#: includes/admin/class-settings-ui.php:2960
 msgid "Donate with PayPal"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2966
+#: includes/admin/class-settings-ui.php:2964
 msgid "Donations are entirely optional. Kitgenix plugins keep working whether you donate or not."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2973
+#: includes/admin/class-settings-ui.php:2971
+#: includes/kitgenix-hub-core.php:384
 msgid "Leave a review"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2977
+#: includes/admin/class-settings-ui.php:2975
 msgid "Read the docs"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2981
+#: includes/admin/class-settings-ui.php:2979
 msgid "Copy plugin link"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2989
+#: includes/admin/class-settings-ui.php:2987
 msgid "Save Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:2997
+#: includes/admin/class-settings-ui.php:3004
 msgid "Export Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3002
+#: includes/admin/class-settings-ui.php:3009
 msgid "Download your current database-backed plugin settings as JSON so you can reuse the same configuration on staging, client sites, or multisite rollouts."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3009
+#: includes/admin/class-settings-ui.php:3016
 msgid "Include Site Key and Secret Key in the export file"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3012
+#: includes/admin/class-settings-ui.php:3019
 msgid "Keep this unchecked unless you explicitly need to move keys too. Host-managed key overrides are not exported from the environment."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3013
+#: includes/admin/class-settings-ui.php:3020
 msgid "Download JSON Export"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3022
+#: includes/admin/class-settings-ui.php:3029
 msgid "Import Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3027
+#: includes/admin/class-settings-ui.php:3034
 msgid "Import a JSON export from this plugin to copy the same setup to another site. Unknown keys are ignored and active host-managed key overrides still take precedence."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3034
+#: includes/admin/class-settings-ui.php:3041
 msgid "Settings JSON File"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3043
+#: includes/admin/class-settings-ui.php:3050
 msgid "Import Mode"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3047
+#: includes/admin/class-settings-ui.php:3054
 msgid "Replace current settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3048
+#: includes/admin/class-settings-ui.php:3055
 msgid "Merge into current settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3050
+#: includes/admin/class-settings-ui.php:3057
 msgid "Replace is best when you want a site to match a known-good template exactly. Merge keeps existing settings for anything not present in the import file."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3054
+#: includes/admin/class-settings-ui.php:3061
 msgid "Import JSON Settings"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3055
+#: includes/admin/class-settings-ui.php:3062
 msgid "Choose a file above to preview what it contains before importing. Import stays disabled until a file is selected."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3062
-msgid "Unsaved changes"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:3063
-msgid "Save now"
-msgstr ""
-
-#: includes/admin/class-settings-ui.php:3136
+#: includes/admin/class-settings-ui.php:3141
 msgid "Rising"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3138
+#: includes/admin/class-settings-ui.php:3143
 msgid "Falling"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3140
+#: includes/admin/class-settings-ui.php:3145
 msgid "Steady"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3142
+#: includes/admin/class-settings-ui.php:3147
 msgid "New"
 msgstr ""
 
 #. translators: %s: duration in milliseconds.
-#: includes/admin/class-settings-ui.php:3155
+#: includes/admin/class-settings-ui.php:3160
 #, php-format
 msgid "%s ms"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3255
+#: includes/admin/class-settings-ui.php:3260
 msgid "Could not open export stream."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3301
+#: includes/admin/class-settings-ui.php:3306
 msgid "Help and links"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3304
+#: includes/admin/class-settings-ui.php:3309
 msgid "Need Help?"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3305
+#: includes/admin/class-settings-ui.php:3310
 msgid "Open the documentation for setup guidance or send us a support request if you need help configuring the plugin."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3307
+#: includes/admin/class-settings-ui.php:3312
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3308
+#: includes/admin/class-settings-ui.php:3313
 msgid "Request Support"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3309
-#: kitgenix-captcha-for-cloudflare-turnstile.php:640
+#: includes/admin/class-settings-ui.php:3314
+#: includes/kitgenix-hub-core.php:513
 msgid "Request a Feature"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3316
+#: includes/admin/class-settings-ui.php:3321
 msgid "Visit Our Official Facebook Group"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3317
+#: includes/admin/class-settings-ui.php:3322
 msgid "Join the Kitgenix community to ask questions, share feedback, and keep up with product updates."
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3319
+#: includes/admin/class-settings-ui.php:3324
 msgid "Join Group"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3326
+#: includes/admin/class-settings-ui.php:3331
 msgid "Follow Us"
 msgstr ""
 
-#: includes/admin/class-settings-ui.php:3327
+#: includes/admin/class-settings-ui.php:3332
 msgid "Keep up with new releases, tutorials, and product news across our channels."
 msgstr ""
 
@@ -1998,14 +2986,105 @@ msgstr ""
 msgid "No configuration problems, verification failures, or duplicate loaders currently detected."
 msgstr ""
 
+#: includes/core/class-breached-passwords.php:166
+msgid "Password reset required:"
+msgstr ""
+
+#: includes/core/class-breached-passwords.php:167
+msgid "The password for this account has appeared in a public data breach, so it can no longer be used to sign in. We have emailed you a link to choose a new password."
+msgstr ""
+
+#: includes/core/class-breached-passwords.php:196
+msgid "That password has appeared in a known data breach and can't be used. Please choose a different password."
+msgstr ""
+
+#: includes/core/class-breached-passwords.php:288
+msgid "Your password has appeared in a public data breach."
+msgstr ""
+
+#: includes/core/class-breached-passwords.php:290
+msgid "Anyone with that breach list can try it against your account. Please change it now."
+msgstr ""
+
+#: includes/core/class-breached-passwords.php:291
+msgid "Change password"
+msgstr ""
+
 #: includes/core/class-enumeration-guard.php:73
 msgid "Listing or viewing users via the REST API is disabled on this site."
+msgstr ""
+
+#: includes/core/class-fleet.php:98
+msgid "Turnstile Site Key & Secret Key"
+msgstr ""
+
+#: includes/core/class-fleet.php:99
+msgid "Display"
+msgstr ""
+
+#: includes/core/class-fleet.php:100
+msgid "Integrations"
+msgstr ""
+
+#: includes/core/class-fleet.php:101
+msgid "Security (lockout, XML-RPC, whitelist, proxies)"
+msgstr ""
+
+#: includes/core/class-fleet.php:102
+msgid "Adaptive risk"
+msgstr ""
+
+#: includes/core/class-fleet.php:103
+msgid "Content spam (incl. blocklist)"
+msgstr ""
+
+#: includes/core/class-fleet.php:104
+msgid "Breached passwords"
+msgstr ""
+
+#: includes/core/class-fleet.php:105
+msgid "Two-factor policy"
+msgstr ""
+
+#: includes/core/class-fleet.php:413
+msgid "Enter the site's full URL."
+msgstr ""
+
+#: includes/core/class-fleet.php:416
+msgid "The site must use HTTPS."
+msgstr ""
+
+#: includes/core/class-fleet.php:438
+msgid "The Turnstile plugin (2.3.0 or later) was not found on that site, or its fleet option is off."
+msgstr ""
+
+#: includes/core/class-fleet.php:444
+msgid "That site did not answer like a WordPress REST API. Check the URL."
+msgstr ""
+
+#: includes/core/class-fleet.php:469
+msgid "Pairing failed."
+msgstr ""
+
+#: includes/core/class-fleet.php:588
+#: includes/core/class-fleet.php:597
+msgid "skipped"
 msgstr ""
 
 #. translators: %s: human-readable time until the lockout clears, e.g. "15 minutes"
 #: includes/core/class-login-lockout.php:137
 #, php-format
 msgid "Too many failed login attempts. Please try again in %s."
+msgstr ""
+
+#: includes/core/class-risk-engine.php:235
+#: includes/core/class-turnstile-validator.php:2305
+msgid "Your request was blocked because it looks automated. Please try again later."
+msgstr ""
+
+#: includes/core/class-risk-engine.php:263
+#: includes/core/class-turnstile-validator.php:2306
+msgid "Additional verification is required. Please complete the challenge again."
 msgstr ""
 
 #: includes/core/class-script-handler.php:188
@@ -2020,118 +3099,118 @@ msgstr ""
 msgid "Dismiss notice"
 msgstr ""
 
-#: includes/core/class-script-handler.php:312
+#: includes/core/class-script-handler.php:315
 msgid "Your verification expired. Please complete the Turnstile challenge again."
 msgstr ""
 
-#: includes/core/class-script-handler.php:524
+#: includes/core/class-script-handler.php:545
 msgid "WordPress Core (login, register, lost password, comments)"
 msgstr ""
 
-#: includes/core/class-script-handler.php:525
+#: includes/core/class-script-handler.php:546
 msgid "WooCommerce (checkout, reviews, account)"
 msgstr ""
 
-#: includes/core/class-script-handler.php:526
+#: includes/core/class-script-handler.php:547
 msgid "WooCommerce Blocks (Checkout block)"
 msgstr ""
 
-#: includes/core/class-script-handler.php:527
-#: includes/core/class-turnstile-validator.php:1329
+#: includes/core/class-script-handler.php:548
+#: includes/core/class-turnstile-validator.php:1436
 msgid "Easy Digital Downloads"
 msgstr ""
 
-#: includes/core/class-script-handler.php:528
-#: includes/core/class-turnstile-validator.php:1332
+#: includes/core/class-script-handler.php:549
+#: includes/core/class-turnstile-validator.php:1439
 msgid "Elementor Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:529
-#: includes/core/class-turnstile-validator.php:1361
+#: includes/core/class-script-handler.php:550
+#: includes/core/class-turnstile-validator.php:1468
 msgid "WPForms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:530
-#: includes/core/class-turnstile-validator.php:1333
+#: includes/core/class-script-handler.php:551
+#: includes/core/class-turnstile-validator.php:1440
 msgid "Fluent Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:531
-#: includes/core/class-turnstile-validator.php:1336
+#: includes/core/class-script-handler.php:552
+#: includes/core/class-turnstile-validator.php:1443
 msgid "Gravity Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:532
-#: includes/core/class-turnstile-validator.php:1328
+#: includes/core/class-script-handler.php:553
+#: includes/core/class-turnstile-validator.php:1435
 msgid "Contact Form 7"
 msgstr ""
 
-#: includes/core/class-script-handler.php:533
-#: includes/core/class-turnstile-validator.php:1334
+#: includes/core/class-script-handler.php:554
+#: includes/core/class-turnstile-validator.php:1441
 msgid "Formidable Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:534
-#: includes/core/class-turnstile-validator.php:1335
+#: includes/core/class-script-handler.php:555
+#: includes/core/class-turnstile-validator.php:1442
 msgid "Forminator"
 msgstr ""
 
-#: includes/core/class-script-handler.php:535
-#: includes/core/class-turnstile-validator.php:1338
+#: includes/core/class-script-handler.php:556
+#: includes/core/class-turnstile-validator.php:1445
 msgid "Jetpack Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:536
-#: includes/core/class-turnstile-validator.php:1339
+#: includes/core/class-script-handler.php:557
+#: includes/core/class-turnstile-validator.php:1446
 msgid "Kadence Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:537
-#: includes/core/class-turnstile-validator.php:1337
+#: includes/core/class-script-handler.php:558
+#: includes/core/class-turnstile-validator.php:1444
 msgid "JetFormBuilder"
 msgstr ""
 
-#: includes/core/class-script-handler.php:538
-#: includes/core/class-turnstile-validator.php:1341
+#: includes/core/class-script-handler.php:559
+#: includes/core/class-turnstile-validator.php:1448
 msgid "Ninja Forms"
 msgstr ""
 
-#: includes/core/class-script-handler.php:539
-#: includes/core/class-turnstile-validator.php:1327
+#: includes/core/class-script-handler.php:560
+#: includes/core/class-turnstile-validator.php:1434
 msgid "BuddyPress"
 msgstr ""
 
-#: includes/core/class-script-handler.php:540
-#: includes/core/class-turnstile-validator.php:1326
+#: includes/core/class-script-handler.php:561
+#: includes/core/class-turnstile-validator.php:1433
 msgid "bbPress"
 msgstr ""
 
-#: includes/core/class-script-handler.php:541
-#: includes/core/class-turnstile-validator.php:1340
+#: includes/core/class-script-handler.php:562
+#: includes/core/class-turnstile-validator.php:1447
 msgid "MailPoet"
 msgstr ""
 
-#: includes/core/class-script-handler.php:542
-#: includes/core/class-turnstile-validator.php:1342
+#: includes/core/class-script-handler.php:563
+#: includes/core/class-turnstile-validator.php:1449
 msgid "MemberPress"
 msgstr ""
 
-#: includes/core/class-script-handler.php:543
-#: includes/core/class-turnstile-validator.php:1344
+#: includes/core/class-script-handler.php:564
+#: includes/core/class-turnstile-validator.php:1451
 msgid "Paid Memberships Pro"
 msgstr ""
 
-#: includes/core/class-script-handler.php:544
-#: includes/core/class-turnstile-validator.php:1346
+#: includes/core/class-script-handler.php:565
+#: includes/core/class-turnstile-validator.php:1453
 msgid "Ultimate Member"
 msgstr ""
 
-#: includes/core/class-script-handler.php:545
-#: includes/core/class-turnstile-validator.php:1360
+#: includes/core/class-script-handler.php:566
+#: includes/core/class-turnstile-validator.php:1467
 msgid "wpDiscuz"
 msgstr ""
 
-#: includes/core/class-script-handler.php:686
+#: includes/core/class-script-handler.php:707
 msgid "Leave this field empty"
 msgstr ""
 
@@ -2155,292 +3234,691 @@ msgstr ""
 msgid "Open the settings page to verify setup."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:872
-#: includes/core/class-turnstile-validator.php:981
+#: includes/core/class-spam-guard.php:328
+msgid "Your submission looks like spam and was not accepted. If this is a mistake, please contact the site owner."
+msgstr ""
+
+#: includes/core/class-spam-guard.php:397
+msgid "IP address is on the spam blocklist"
+msgstr ""
+
+#: includes/core/class-spam-guard.php:398
+msgid "Email address or domain is on the spam blocklist"
+msgstr ""
+
+#: includes/core/class-spam-guard.php:399
+msgid "Disposable (throwaway) email address"
+msgstr ""
+
+#: includes/core/class-spam-guard.php:400
+msgid "Too many links"
+msgstr ""
+
+#: includes/core/class-spam-guard.php:401
+msgid "Matched a spam keyword rule"
+msgstr ""
+
+#: includes/core/class-spam-guard.php:402
+msgid "Too many submissions from this visitor in a short time"
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:954
+#: includes/core/class-turnstile-validator.php:1078
 msgid "Submission blocked."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:895
-#: includes/core/class-turnstile-validator.php:1876
-#: includes/core/class-turnstile-validator.php:1881
+#: includes/core/class-turnstile-validator.php:977
+#: includes/core/class-turnstile-validator.php:2073
+#: includes/core/class-turnstile-validator.php:2078
 msgid "Security check failed. Please refresh and try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:912
-#: includes/core/class-turnstile-validator.php:990
-#: includes/core/class-turnstile-validator.php:1166
-#: includes/core/class-turnstile-validator.php:2086
-#: includes/core/class-turnstile-validator.php:2097
+#: includes/core/class-turnstile-validator.php:1001
+#: includes/core/class-turnstile-validator.php:1092
+#: includes/core/class-turnstile-validator.php:1273
+#: includes/core/class-turnstile-validator.php:2292
+#: includes/core/class-turnstile-validator.php:2303
 msgid "Please complete the Turnstile challenge."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:938
-#: includes/core/class-turnstile-validator.php:1006
-#: includes/core/class-turnstile-validator.php:2088
-#: includes/core/class-turnstile-validator.php:2098
+#: includes/core/class-turnstile-validator.php:1027
+#: includes/core/class-turnstile-validator.php:1108
+#: includes/core/class-turnstile-validator.php:2294
+#: includes/core/class-turnstile-validator.php:2304
 msgid "Verification expired. Please try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1064
+#: includes/core/class-turnstile-validator.php:1171
 msgid "Complete the Turnstile challenge to verify your setup."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1102
+#: includes/core/class-turnstile-validator.php:1209
 msgid "Server-side verification succeeded. Login-sensitive protections can now load with the current key pair."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1160
+#: includes/core/class-turnstile-validator.php:1267
 msgid "Your verification expired. Please complete the Turnstile challenge."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1278
+#: includes/core/class-turnstile-validator.php:1385
 msgid "Cloudflare outage failsafe is active"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1279
+#: includes/core/class-turnstile-validator.php:1386
 msgid "Cloudflare Turnstile appears unreachable, so this plugin is currently letting protected forms submit WITHOUT verification instead of blocking every visitor. This will clear automatically once Cloudflare is reachable again. Disable \"Cloudflare outage failsafe\" in Settings if you would rather block submissions during an outage."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1324
+#: includes/core/class-turnstile-validator.php:1431
 msgid "General"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1330
+#: includes/core/class-turnstile-validator.php:1437
 msgid "EDD account"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1331
+#: includes/core/class-turnstile-validator.php:1438
 msgid "EDD checkout"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1343
+#: includes/core/class-turnstile-validator.php:1450
 msgid "MemberPress signup"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1345
+#: includes/core/class-turnstile-validator.php:1452
 msgid "Paid Memberships Pro checkout"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1347
+#: includes/core/class-turnstile-validator.php:1454
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1348
+#: includes/core/class-turnstile-validator.php:1455
 msgid "WooCommerce My Account"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1349
+#: includes/core/class-turnstile-validator.php:1456
 msgid "WooCommerce checkout"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1350
+#: includes/core/class-turnstile-validator.php:1457
 msgid "WooCommerce login"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1351
+#: includes/core/class-turnstile-validator.php:1458
 msgid "WooCommerce pay for order"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1352
+#: includes/core/class-turnstile-validator.php:1459
 msgid "WooCommerce reviews"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1353
+#: includes/core/class-turnstile-validator.php:1460
 msgid "WooCommerce Blocks checkout"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1354
+#: includes/core/class-turnstile-validator.php:1461
 msgid "WordPress comments"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1355
+#: includes/core/class-turnstile-validator.php:1462
 msgid "WordPress login"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1356
+#: includes/core/class-turnstile-validator.php:1463
 msgid "WordPress lost password"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1357
+#: includes/core/class-turnstile-validator.php:1464
 msgid "WordPress registration"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1358
+#: includes/core/class-turnstile-validator.php:1465
 msgid "WordPress reset password"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1359
+#: includes/core/class-turnstile-validator.php:1466
 msgid "WordPress core"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1435
+#: includes/core/class-turnstile-validator.php:1542
 msgid "Verification failure spike detected"
 msgstr ""
 
 #. translators: 1: failed checks count, 2: sample size, 3: failure rate percentage, 4: rolling time window, 5: integration label
-#: includes/core/class-turnstile-validator.php:1438
+#: includes/core/class-turnstile-validator.php:1545
 #, php-format
 msgid "%1$s of the last %2$s Turnstile checks failed in the last %4$s (%3$s%% failure rate). %5$s is currently the most affected flow."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1483
+#: includes/core/class-turnstile-validator.php:1590
 msgid "Blocked verification requests detected"
 msgstr ""
 
 #. translators: 1: failed siteverify request count, 2: rolling time window, 3: integration label
-#: includes/core/class-turnstile-validator.php:1486
+#: includes/core/class-turnstile-validator.php:1593
 #, php-format
 msgid "Cloudflare siteverify requests failed %1$s times in the last %2$s. %3$s is the most affected flow, which usually means outbound HTTPS requests are being blocked, filtered, or timing out."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1707
+#: includes/core/class-turnstile-validator.php:1814
 msgid "Passed Cloudflare verification, but the action or hostname Cloudflare echoed back did not match what this form should have sent. Currently logged only (not blocked) – see \"Harden verification\" in the roadmap."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1713
+#: includes/core/class-turnstile-validator.php:1820
+msgid "Adaptive risk: a trusted returning visitor with a low risk score was let through without a challenge."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1827
+msgid "Passed Turnstile, but the content-spam layer flagged it. Content Spam is in \"Log only\" mode, so it was accepted."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1834
 msgid "Passed on the Turnstile token alone; the WP security nonce was stale or missing, which is expected on a page-cached form and was not treated as a failure."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1719
+#: includes/core/class-turnstile-validator.php:1840
 msgid "Challenge verified by Cloudflare – legitimate submission."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1728
+#: includes/core/class-turnstile-validator.php:1849
 msgid "Plugin secret key is not configured. Go to Settings → Cloudflare Turnstile to fix."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1732
+#: includes/core/class-turnstile-validator.php:1853
 msgid "Secret key is invalid. Check it in Settings → Cloudflare Turnstile."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1736
+#: includes/core/class-turnstile-validator.php:1857
 msgid "Site key and secret key belong to different Turnstile widgets. Verify both in your Cloudflare dashboard."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1742
+#: includes/core/class-turnstile-validator.php:1863
 msgid "Plugin could not reach Cloudflare to verify the token (timeout or connectivity issue). No user action blocked by this alone."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1746
+#: includes/core/class-turnstile-validator.php:1867
 msgid "Temporary error from Cloudflare's verification service. Should resolve on its own."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1750
+#: includes/core/class-turnstile-validator.php:1871
 msgid "Cloudflare rejected the verification request as malformed. May indicate a plugin conflict or proxy stripping POST fields."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1756
+#: includes/core/class-turnstile-validator.php:1877
 msgid "A hidden trap field was filled in. Real visitors never see or fill this field, so this is almost always an automated bot submitting the form blindly."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1762
+#: includes/core/class-turnstile-validator.php:1883
 msgid "Stale WP security token. Most common on cached pages or after a session/login change. Usually a false positive – NOT necessarily a bot or attack."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1768
+#: includes/core/class-turnstile-validator.php:1889
 msgid "No Turnstile token was in the form. Widget may not have loaded before submit (slow JS), JS may be blocked, or the form was posted directly (bot)."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1772
+#: includes/core/class-turnstile-validator.php:1893
 msgid "Cloudflare received no response token. Widget may not have rendered before submit, or JS was disabled/blocked."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1778
+#: includes/core/class-turnstile-validator.php:1899
+msgid "Adaptive risk: the visitor's risk score was above the hard-block threshold, so the submission was rejected before Turnstile was checked."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1903
+msgid "Adaptive risk: this visitor needed the step-up challenge, but the token came from the normal widget."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1909
+msgid "Content spam: the visitor's IP address is on the spam blocklist."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1913
+msgid "Content spam: the email address or its domain is on the spam blocklist."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1917
+msgid "Content spam: the submission used a disposable (throwaway) email address."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1921
+msgid "Content spam: the submission contained more links than allowed."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1925
+msgid "Content spam: the submission matched one of your spam keyword rules."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1929
+msgid "Content spam: too many submissions from this visitor in a short time."
+msgstr ""
+
+#: includes/core/class-turnstile-validator.php:1935
 msgid "Token present but rejected as invalid or malformed by Cloudflare. Likely a bot-crafted or tampered submission."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1786
+#: includes/core/class-turnstile-validator.php:1943
 msgid "Identical Turnstile token submitted more than once. Usually an ordinary double-click or back-button resubmit – a genuine replay attack looks the same, so treat this as informational unless it repeats from one visitor."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1798
+#: includes/core/class-turnstile-validator.php:1955
 msgid "Blocked – reason not mapped to a known category."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1805
+#: includes/core/class-turnstile-validator.php:1962
 msgid "No recent Turnstile diagnostic events recorded yet."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1823
+#: includes/core/class-turnstile-validator.php:1980
 msgid "none"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1830
+#: includes/core/class-turnstile-validator.php:1987
 msgid "n/a"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1837
+#: includes/core/class-turnstile-validator.php:1994
 msgid "Unknown time"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1911
+#: includes/core/class-turnstile-validator.php:2117
 msgid "Secret key missing."
 msgstr ""
 
 #. translators: %s: HTTP error detail returned when contacting Cloudflare's Turnstile verify endpoint
-#: includes/core/class-turnstile-validator.php:1965
+#: includes/core/class-turnstile-validator.php:2171
 #, php-format
 msgid "Verification request failed: %s"
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:1987
-#: includes/core/class-turnstile-validator.php:2087
+#: includes/core/class-turnstile-validator.php:2193
+#: includes/core/class-turnstile-validator.php:2293
 msgid "Verification failed. Please try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2081
+#: includes/core/class-turnstile-validator.php:2287
 msgid "Configuration error: secret key missing."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2082
+#: includes/core/class-turnstile-validator.php:2288
 msgid "Configuration error: invalid secret key."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2083
+#: includes/core/class-turnstile-validator.php:2289
 msgid "Configuration error: site key and secret mismatch."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2091
+#: includes/core/class-turnstile-validator.php:2297
 msgid "Verification request invalid. Please try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2092
+#: includes/core/class-turnstile-validator.php:2298
 msgid "Verification temporarily unavailable. Please try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2095
+#: includes/core/class-turnstile-validator.php:2301
 msgid "Verification request failed. Please try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2096
+#: includes/core/class-turnstile-validator.php:2302
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/core/class-turnstile-validator.php:2112
+#: includes/core/class-turnstile-validator.php:2320
 msgid "Turnstile verification failed. Please try again."
 msgstr ""
 
-#: includes/integrations/community/class-wpdiscuz.php:29
+#: includes/core/cloudflare/class-cloudflare-api.php:77
+msgid "No Cloudflare API token is configured."
+msgstr ""
+
+#: includes/core/cloudflare/class-cloudflare-api.php:103
+msgid "Cloudflare returned an unexpected response."
+msgstr ""
+
+#: includes/core/cloudflare/class-cloudflare-api.php:137
+msgid "Unknown Cloudflare API error."
+msgstr ""
+
+#: includes/core/cloudflare/class-cloudflare-api.php:163
+msgid "That doesn't look like a Cloudflare API token."
+msgstr ""
+
+#. translators: %s: hostname
+#: includes/core/cloudflare/class-cloudflare-api.php:185
+#, php-format
+msgid "Cloudflare zones need a public domain name, and this site's address (%s) isn't one. Connect from the live site instead."
+msgstr ""
+
+#: includes/core/cloudflare/class-cloudflare-api.php:196
+msgid "Cloudflare rejected the token (it is invalid, expired, or lacks Zone → Zone → Read)."
+msgstr ""
+
+#. translators: %s: hostname
+#: includes/core/cloudflare/class-cloudflare-api.php:217
+#, php-format
+msgid "No Cloudflare zone for %s is visible to this token. Check the token is scoped to the right zone."
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:57
+msgid "Block xmlrpc.php"
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:58
+msgid "Stops XML-RPC brute-force and pingback amplification at the edge. Leave off if you use Jetpack or the WordPress mobile app."
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:68
+msgid "Block REST API user enumeration"
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:69
+msgid "Blocks logged-out requests to /wp-json/wp/v2/users (and the ?rest_route= form), which leak usernames."
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:79
+msgid "Block ?author= enumeration"
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:80
+msgid "Blocks logged-out ?author=N requests, the classic way to discover usernames."
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:90
+msgid "Managed Challenge on wp-login.php"
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:91
+msgid "Cloudflare challenges every visitor to wp-login.php before the page loads (solved once per browser session). Strongest option, but an extra step for real users."
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:101
+msgid "Rate-limit login attempts"
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:102
+msgid "Blocks an IP for 10 seconds after more than 5 login POSTs in 10 seconds. Uses settings allowed on Cloudflare's Free plan (one rate-limiting rule)."
+msgstr ""
+
+#: includes/core/cloudflare/class-edge-rules.php:175
+#: includes/core/cloudflare/class-security-dashboard.php:59
+msgid "Connect a Cloudflare API token first."
+msgstr ""
+
+#: includes/core/cloudflare/class-security-dashboard.php:80
+msgid "Your Cloudflare plan may not keep security events for this long – try the 24-hour view."
+msgstr ""
+
+#: includes/core/cloudflare/class-security-dashboard.php:82
+msgid "Make sure the token has Zone → Analytics → Read."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:311
+msgid "Your two-factor sign-in expired. Please sign in again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:312
+msgid "Too many incorrect codes. Please sign in again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:313
+msgid "Passkey sign-in failed. Try again, or sign in with your password."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:403
+msgid "That code didn't work. Please try again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:445
+msgid "Two-factor authentication"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:452
+msgid "Enter the 6-digit code from your authenticator app, or one of your backup codes."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:454
+msgid "Use your passkey to finish signing in, or enter one of your backup codes."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:457
+msgid "Verification code"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/core/two-factor/class-two-factor.php:464
+#, php-format
+msgid "Don't ask again on this device for %d days"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:469
+msgid "Verify"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:472
+msgid "Use a passkey or security key"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:535
+msgid "Two-factor authentication is enabled for this account. Use an Application Password for XML-RPC."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:575
+msgid "Sign in with a passkey"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:692
+msgid "This browser doesn't support passkeys."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:693
+msgid "Passkey request was cancelled or timed out."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:694
+msgid "Waiting for your passkey…"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:695
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:697
+msgid "Name this passkey (e.g. \"MacBook Touch ID\")"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:698
+msgid "Saved."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:699
+#: includes/core/two-factor/class-two-factor.php:758
+msgid "That code didn't match. Check your device clock and try again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:725
+msgid "You are not allowed to change this user."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:729
+msgid "Only the account owner can set this up."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:744
+msgid "Authenticator setup QR code"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:753
+#: includes/core/two-factor/class-two-factor.php:810
+msgid "Setup expired. Please start again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:820
+msgid "The passkey could not be verified."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:825
+msgid "This passkey is already registered."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:827
+msgid "Passkey"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:874
+msgid "Two-Factor Authentication"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:876
+msgid "Your role requires two-factor authentication. Set up an authenticator app or a passkey below."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:881
+msgid "Authenticator app"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:885
+msgid "Turn off authenticator app"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:887
+msgid "Use Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden, Authy or any TOTP app."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:888
+msgid "Set up authenticator app"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:891
+msgid "Can't scan? Enter this key manually:"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:892
+msgid "Then enter the 6-digit code it shows:"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:894
+msgid "Verify and turn on"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:897
+msgid "Not set up. Only the user can set up an authenticator app."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:904
+msgid "Passkeys & security keys"
+msgstr ""
+
+#. translators: 1: date added, 2: date last used
+#: includes/core/two-factor/class-two-factor.php:914
+#, php-format
+msgid "added %1$s · last used %2$s"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:916
+msgid "never"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:926
+msgid "Add a passkey"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:928
+msgid "Passkeys can also be used to sign in without a password from the login screen."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:931
+msgid "None registered."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:937
+msgid "Backup codes"
+msgstr ""
+
+#. translators: %d: number of unused backup codes
+#: includes/core/two-factor/class-two-factor.php:942
+#, php-format
+msgid "%d unused backup code."
+msgid_plural "%d unused backup codes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/core/two-factor/class-two-factor.php:946
+msgid "Generate new backup codes"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:949
+msgid "Save these codes somewhere safe. Each works once, and they won't be shown again."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:956
+msgid "Reset"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:957
+msgid "Remove all two-factor methods for this user"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:958
+msgid "Use this if the user lost their device. They'll get a fresh grace period to set it up again."
+msgstr ""
+
+#. translators: %d: days left
+#: includes/core/two-factor/class-two-factor.php:1011
+#, php-format
+msgid "Two-factor authentication is required for your account. Set it up within %d day to keep access to the dashboard."
+msgid_plural "Two-factor authentication is required for your account. Set it up within %d days to keep access to the dashboard."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/core/two-factor/class-two-factor.php:1012
+msgid "Two-factor authentication is required for your account. Set it up now to continue using the dashboard."
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:1013
+msgid "Set up two-factor"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:1021
+msgid "2FA"
+msgstr ""
+
+#: includes/core/two-factor/class-two-factor.php:1036
+msgid "App"
+msgstr ""
+
+#. translators: %d: number of passkeys
+#: includes/core/two-factor/class-two-factor.php:1041
+#, php-format
+msgid "%d passkey"
+msgid_plural "%d passkeys"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/core/two-factor/class-two-factor.php:1047
+msgid "Required – not set up"
+msgstr ""
+
+#: includes/integrations/community/class-wpdiscuz.php:35
 #: includes/integrations/ecommerce/class-easy-digital-downloads.php:122
-#: includes/integrations/ecommerce/class-woocommerce.php:153
+#: includes/integrations/ecommerce/class-woocommerce.php:162
 #: includes/integrations/forms/jetformbuilder.php:63
 #: includes/integrations/forms/wpforms.php:96
 #: includes/integrations/forums/bbpress.php:140
-#: includes/integrations/forums/buddypress.php:41
+#: includes/integrations/forums/buddypress.php:177
 #: includes/integrations/membership/class-memberpress.php:29
 #: includes/integrations/membership/class-paid-memberships-pro.php:31
 #: includes/integrations/membership/class-ultimate-member.php:67
 #: includes/integrations/page-builder/class-elementor.php:82
-#: includes/integrations/wordpress/class-wp-core.php:155
+#: includes/integrations/wordpress/class-wp-core.php:154
 msgid "Cloudflare Turnstile site key is missing. Please configure it in plugin settings."
 msgstr ""
 
-#: includes/integrations/community/class-wpdiscuz.php:57
-#: includes/integrations/wordpress/class-wp-core.php:315
+#: includes/integrations/community/class-wpdiscuz.php:78
+#: includes/integrations/wordpress/class-wp-core.php:333
 msgid "Comment submission blocked"
 msgstr ""
 
-#: includes/integrations/ecommerce/class-woocommerce.php:363
+#: includes/integrations/ecommerce/class-woocommerce.php:445
 msgid "Error:"
 msgstr ""
 
@@ -2448,172 +3926,214 @@ msgstr ""
 msgid "Submission blocked"
 msgstr ""
 
-#: includes/integrations/wordpress/class-wp-core.php:314
+#: includes/integrations/wordpress/class-wp-core.php:332
 msgid "Review submission blocked"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:113
-msgid "Brand icons shared across Kitgenix plugins."
+#: includes/kitgenix-hub-core.php:95
+msgid "Kitgenix Plugins"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:389
-msgid "Sorry, you are not allowed to access this page."
+#: includes/kitgenix-hub-core.php:96
+msgid "All Plugins"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:405
+#: includes/kitgenix-hub-core.php:126
 msgid "Add Cloudflare Turnstile CAPTCHA to WordPress, WooCommerce, Elementor, and popular form plugins."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:409
-msgid "Custom Tabs for WooCommerce"
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:413
-msgid "Add custom WooCommerce product tabs with per-product content, global tabs, and lightweight controls."
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:417
-msgid "Document Manager"
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:421
-msgid "Manage document downloads with stable links, version history, and private file access."
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:425
-msgid "Order Tracking for WooCommerce"
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:429
-msgid "Add WooCommerce order tracking, multi-shipment support, email tracking links, and a public customer tracking page."
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:433
+#: includes/kitgenix-hub-core.php:130
 msgid "PDF Invoicing for WooCommerce"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:437
+#: includes/kitgenix-hub-core.php:133
 msgid "Generate WooCommerce PDF invoices, receipts, packing slips, and credit notes with secure downloads and configurable email attachments."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:441
+#: includes/kitgenix-hub-core.php:137
+msgid "Order Tracking for WooCommerce"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:140
+msgid "Add WooCommerce order tracking, multi-shipment support, email tracking links, and a public customer tracking page."
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:144
+msgid "Custom Tabs for WooCommerce"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:147
+msgid "Add custom WooCommerce product tabs with per-product content, global tabs, and lightweight controls."
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:151
 msgid "Stock Sync for WooCommerce"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:445
+#: includes/kitgenix-hub-core.php:154
 msgid "Sync WooCommerce stock between stores with secure master-child inventory updates and signed REST requests."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:449
+#: includes/kitgenix-hub-core.php:158
 msgid "MultiStore for WooCommerce"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:453
+#: includes/kitgenix-hub-core.php:161
 msgid "Sync WooCommerce products, prices, media, and metadata between multiple stores with a secure master-child architecture."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:457
+#: includes/kitgenix-hub-core.php:165
+msgid "Document Manager"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:168
+msgid "Manage document downloads with stable links, version history, and private file access."
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:172
 msgid "Image Optimizer"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:461
+#: includes/kitgenix-hub-core.php:175
 msgid "Optimize, compress, and resize images in your WordPress media library with automatic on-upload processing and bulk optimization tools."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:465
+#: includes/kitgenix-hub-core.php:179
 msgid "Affiliate Link Manager"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:469
+#: includes/kitgenix-hub-core.php:182
 msgid "Manage affiliate short links, branded redirects, and click tracking from one WordPress dashboard."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:473
+#: includes/kitgenix-hub-core.php:186
 msgid "Database Cleaner"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:477
+#: includes/kitgenix-hub-core.php:189
 msgid "Scan and clean your WordPress database safely, with plugin/theme attribution for every item found and a built-in recycle bin so nothing is ever deleted without a way back."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:501
-msgid "Install, activate, open, and review Kitgenix plugins."
+#: includes/kitgenix-hub-core.php:345
+msgid "Not installed"
 msgstr ""
 
-#. translators: %s is the number of active installs and may include a thousands separator, e.g. "1,234". The "+" suffix is literal.
-#: kitgenix-captcha-for-cloudflare-turnstile.php:540
-#, php-format
-msgid "%s+ installs"
+#: includes/kitgenix-hub-core.php:347
+msgid "Active"
 msgstr ""
 
-#. translators: %s is the average rating out of 5 with one decimal place, e.g. "4.5". The star symbol (★) precedes the number.
-#: kitgenix-captcha-for-cloudflare-turnstile.php:549
+#: includes/kitgenix-hub-core.php:349
+msgid "Inactive"
+msgstr ""
+
+#. translators: %s: average rating out of 5 with one decimal place, e.g. "4.5".
+#: includes/kitgenix-hub-core.php:356
 #, php-format
 msgid "★ %s/5"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:554
-msgid "Not installed"
+#. translators: %s: number of active installs, e.g. "1,000".
+#: includes/kitgenix-hub-core.php:360
+#, php-format
+msgid "%s+ installs"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:556
-msgid "Active"
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:558
-msgid "Installed (Inactive)"
-msgstr ""
-
-#: kitgenix-captcha-for-cloudflare-turnstile.php:578
+#: includes/kitgenix-hub-core.php:367
 msgid "Install"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:585
+#: includes/kitgenix-hub-core.php:372
 msgid "Activate"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:587
+#: includes/kitgenix-hub-core.php:374
 msgid "You do not have permission to activate plugins."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:592
+#: includes/kitgenix-hub-core.php:377
 msgid "Open"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:597
+#: includes/kitgenix-hub-core.php:381
 msgid "Details"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:601
-msgid "Review"
+#: includes/kitgenix-hub-core.php:383
+msgid "Support forum"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:602
-msgid "Support Forum"
+#: includes/kitgenix-hub-core.php:420
+msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:637
+#: includes/kitgenix-hub-core.php:458
+msgid "Website"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:459
+msgid "Facebook Community"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:481
+msgid "Open, activate and discover Kitgenix plugins."
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:495
+msgid "Your plugins"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:503
+msgid "More from Kitgenix"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:511
 msgid "Have an idea for a new feature?"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:638
+#: includes/kitgenix-hub-core.php:512
 msgid "Browse the roadmap, vote on ideas, and submit feature requests for any Kitgenix plugin."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:777
+#: includes/kitgenix-hub-core.php:549
+msgid "On this page"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:550
+msgid "Save changes"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:551
+msgid "Discard changes"
+msgstr ""
+
+#: includes/kitgenix-hub-core.php:552
+msgid "You have unsaved changes"
+msgstr ""
+
+#. translators: %s: the text typed into the settings search box.
+#: includes/kitgenix-hub-core.php:554
+#, php-format
+msgid "No settings match \"%s\" in this section."
+msgstr ""
+
+#: kitgenix-captcha-for-cloudflare-turnstile.php:53
+msgid "Brand icons shared across Kitgenix plugins."
+msgstr ""
+
+#: kitgenix-captcha-for-cloudflare-turnstile.php:177
 msgid "Kitgenix Turnstile: core loader not found. Please reinstall the plugin."
 msgstr ""
 
 #. translators: 1: PHP version, 2: WordPress version
-#: kitgenix-captcha-for-cloudflare-turnstile.php:795
+#: kitgenix-captcha-for-cloudflare-turnstile.php:195
 #, php-format
 msgid "Kitgenix Turnstile requires PHP %1$s+ and WordPress %2$s+."
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:801
+#: kitgenix-captcha-for-cloudflare-turnstile.php:201
 msgid "Plugin Activation Error"
 msgstr ""
 
-#: kitgenix-captcha-for-cloudflare-turnstile.php:858
+#: kitgenix-captcha-for-cloudflare-turnstile.php:261
 msgid "Settings"
 msgstr ""

@@ -118,7 +118,6 @@ class WP_Core {
             );
         }
 
-        // Hidden token input
         echo '<input type="hidden" name="cf-turnstile-response" value="" />';
         echo \KitgenixCaptchaForCloudflareTurnstile\Core\Script_Handler::render_honeypot_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped markup from Script_Handler.
 
@@ -271,6 +270,14 @@ class WP_Core {
         if ( self::is_non_browser_auth_request() ) {
             return;
         }
+        // `lostpassword_post` also fires for other plugins' lost-password forms that call
+        // retrieve_password() (e.g. WooCommerce My Account). Those are protected by their
+        // own integration toggles; only enforce here for wp-login.php itself, or for a form
+        // that actually carries the Turnstile widget. Otherwise turning this on would block
+        // every reset request from a form that never showed a widget.
+        if ( ! self::is_wordpress_login_request() && ! self::has_turnstile_login_fields() ) {
+            return;
+        }
         if ( ! Turnstile_Validator::is_valid_submission( true, 'wordpress-lostpassword' ) ) {
             $errors->add( 'turnstile_failed', esc_html( Turnstile_Validator::get_error_message( 'wp_core' ) ) );
         }
@@ -293,6 +300,11 @@ class WP_Core {
         if ( is_admin() && current_user_can('edit_users') ) {
             return;
         }
+        // Same scoping as validate_lostpassword(): other plugins' reset forms (e.g.
+        // WooCommerce My Account) fire this action too.
+        if ( ! self::is_wordpress_login_request() && ! self::has_turnstile_login_fields() ) {
+            return;
+        }
         if ( ! Turnstile_Validator::is_valid_submission( true, 'wordpress-resetpassword' ) ) {
             $errors->add( 'turnstile_failed', esc_html( Turnstile_Validator::get_error_message( 'wp_core' ) ) );
         }
@@ -307,6 +319,12 @@ class WP_Core {
         }
         $commentdata = is_array( $commentdata ) ? $commentdata : [];
         if ( ! self::should_handle_comment_form( $commentdata, [] ) ) {
+            return $commentdata;
+        }
+        // wpDiscuz submissions (including WooCommerce product reviews it handles) are
+        // validated by the wpDiscuz integration before wpDiscuz inserts the comment.
+        // Checking the same single-use token again here would reject it as a replay.
+        if ( self::is_wpdiscuz_submission() ) {
             return $commentdata;
         }
         $error_context = self::is_product_review_form( $commentdata, [] ) ? 'woocommerce' : 'wp_core';
@@ -508,6 +526,22 @@ class WP_Core {
         return class_exists( 'WooCommerce' )
             && ! empty( $settings['enable_woocommerce'] )
             && ! empty( $settings['wc_reviews_form'] );
+    }
+
+    /**
+     * Whether the current request is a wpDiscuz comment submission that the wpDiscuz
+     * integration has already validated.
+     */
+    private static function is_wpdiscuz_submission(): bool {
+        if ( ! self::wpdiscuz_comments_enabled( (array) get_option( 'kitgenix_captcha_for_cloudflare_turnstile_settings', [] ) ) ) {
+            return false;
+        }
+        if ( ! function_exists( 'wp_doing_ajax' ) || ! wp_doing_ajax() ) {
+            return false;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- routing check only; wpDiscuz verifies its own nonce.
+        $action = isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
+        return 'wpdaddcomment' === $action;
     }
 
     /**
